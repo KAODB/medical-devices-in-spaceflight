@@ -210,7 +210,7 @@ function revealHash(){
 }
 window.addEventListener('hashchange',revealHash);
 document.querySelector('a[href="#sample"]').addEventListener('click',()=>{$('sample').open=true});
-revealHash();
+window.addEventListener('load',revealHash);
 
 function showRecord(id){
   const entry=byId.get(id);
