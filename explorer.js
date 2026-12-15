@@ -1,0 +1,357 @@
+'use strict';
+
+// A comparison can draw on a separate publication without changing a v0.1 verdict.
+const updates = {
+  'A-05': {
+    source: 'Radiology · July 2026',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/42446357/',
+    text: 'After four hours of training, the crew took X-rays in orbit. Radiologists scored seven preflight and seven in-flight images. Overall image quality was similar. A post hoc analysis found lower positioning scores in flight for chest, abdominal and pelvic images. Only two participants underwent imaging in orbit.'
+  },
+  'H-10': {
+    source: 'Polaris Program · April 30, 2025',
+    url: 'https://polarisprogram.com/polaris-dawn-crew-meets-with-principal-investigators-of-science-and-research-experiments-to-discuss-initial-findings/',
+    text: 'Polaris Dawn reported that the crew collected vital signs and ran a medical simulation. The interface and number of cables made the device difficult to use. The report gives no diagnostic accuracy or Starlink performance measurements.'
+  }
+};
+
+const comparisons = [
+  {
+    title:'What can a crew do with limited training?',
+    question:'Which steps in the procedure still need a specialist, and how could a crew check the result?',
+    sides:[
+      ['D-03','Ground simulation · ISS emergency kit','A revised cue card saved about three minutes in a drill.',
+       'Across three ground studies, 34 people without medical training used the Respiratory Support Pack in simulations. The redesigned card put the steps in order and added pictures.', 'NASA study'],
+      ['A-05','In orbit · Fram2','The crew took X-rays after four hours of training.',
+       'Radiologists reviewed seven in-flight images and seven preflight images. A small subgroup analysis found lower positioning scores in orbit for chest, abdominal and pelvic X-rays.', 'Radiology study']
+    ]
+  },
+  {
+    title:'Can the crew capture an image and get it to a reader?',
+    question:'How would a crew member verify image quality before the chance to repeat a scan has passed?',
+    sides:[
+      ['A-03','Ultrasound · ISS','The crew could scan without live coaching.',
+       'Onboard instructions helped the crew capture the requested images. Without cloud access, the team used a different transfer procedure. The test covered a shortened imaging protocol.', 'NASA slides 4 & 9'],
+      ['A-05','X-ray · Fram2','The images met quality thresholds, but positioning varied.',
+       'Only two participants had X-rays in orbit. In a subset of images, radiologists scored positioning lower than on the ground. The study did not measure diagnostic accuracy across clinical conditions.', 'Radiology study']
+    ]
+  },
+  {
+    title:'Did the team change the instrument or the procedure?',
+    question:'Which steps in sample handling would change in orbit, and which changes have actually been tested?',
+    sides:[
+      ['C-03','Hardware · ISS','Copper tape went inside the analyzer.',
+       'The rHEALTH ONE team added copper tape inside the plastic housing to reduce electromagnetic interference. NASA also documented changes to fluid handling.', 'NASA report'],
+      ['C-04','Sample handling · ISS','Kapton tape held the cuvette in place.',
+       'During the HemoCue demonstration, the team temporarily fastened the cuvette to the tray. The slide documents a handling step. It cannot establish whether the analyzer itself was redesigned.', 'NASA slide 9']
+    ]
+  },
+  {
+    title:'Where did remote care become difficult?',
+    question:'Which tasks require a live connection, and what work remains for the person beside the patient?',
+    sides:[
+      ['H-10','Monitoring · Polaris Dawn','Cables and controls complicated a medical simulation.',
+       'The crew collected vital signs and tested Tempus Pro in a simulation. The mission update described usability problems but gave no measurements of diagnostic accuracy or link performance.', 'Polaris update'],
+      ['D-09','Telerobotics · ISS','A command took roughly 0.7 seconds to arrive.',
+       'The spaceMIRA team tested how movements at the ground console translated to robot motion. Surgeons worked with rubber bands as simulated tissue. The delay applies to this demonstration.', 'University report']
+    ]
+  }
+];
+
+// Each question is an editorial prompt, kept separate from the study findings.
+const questions = {
+  'A-03':'Which parts of image capture, storage and review still work offline?',
+  'A-05':'How could the crew recognize a positioning error while there is still time for another image?',
+  'B-01':'Which readings must be visible live, and which can wait for a later downlink?',
+  'B-11':'Which measurements would reveal interference during a monitoring session?',
+  'C-03':'Which changes affected the analyzer, and which affected the crew’s sampling procedure?',
+  'C-04':'At what point in sample handling does the crew need a free hand?',
+  'D-01':'What evidence connects transport conditions to the device’s performance after launch?',
+  'D-03':'Which setup steps cost the most time for someone who rarely uses the equipment?',
+  'D-09':'Which operator tasks were tested under delay, and how were errors measured?',
+  'D-12':'Do the mass estimates include the same supplies for the same clinical task?',
+  'E-05':'Which parts of the device did the team test, and which risks did each test address?',
+  'F-01':'Which positioning steps depend on gravity, and how was alignment checked?',
+  'F-08':'Did changing the response control affect how reliably the crew completed the test?',
+  'G-23':'Was the change in the hardware or in the timing of measurements?',
+  'H-04':'How much of the result can be explained by storage conditions before use?',
+  'H-06':'Which measurements have stability data under the reported storage conditions?',
+  'H-10':'Which steps in a remote consultation still need hands-on help inside the cabin?',
+  'H-13':'Which results came from orbit and which came from the earlier suborbital test?'
+};
+const keywords = {
+  'C-01':'blood tests', 'C-05':'blood tests', 'C-07':'glucose CGM', 'B-02':'ECG wearable',
+  'A-03':'offline imaging ultrasound cloud dicom guidance remote coaching', 'A-05':'X-ray xray crew training radiography imaging',
+  'D-03':'emergency crew training cue card human factors respiratory kit instructions usability',
+  'C-03':'blood tests lab equipment analyzer interference tape','C-04':'blood tests lab equipment sample handling tape',
+  'H-10':'cables remote care telemedicine usability','D-09':'remote care telemedicine surgery delay latency',
+  'B-01':'wearable offline data connectivity remote monitoring', 'H-04':'blood tests humidity storage', 'H-06':'blood tests sampling'
+};
+const highlights={
+  'A-03':'Cloud access was unavailable during the ISS ultrasound demonstration.',
+  'A-05':'After four hours of training, crew members acquired X-rays in orbit.',
+  'B-01':'Live readings and later data transfer served different purposes.',
+  'B-11':'The design used separate ground connections to limit interference.',
+  'C-03':'The team added copper tape inside the housing to reduce interference.',
+  'C-04':'Kapton tape held the cuvette in its tray during the demonstration.',
+  'D-01':'A spring maintained pressure on the resin bed to limit gaps.',
+  'D-03':'A redesigned cue card shortened a ground simulation by about three minutes.',
+  'D-09':'The robot demonstration tested motion scaling under command delay.',
+  'D-12':'The two mass estimates treated cables differently.',
+  'E-05':'Safety work covered battery heating and broken glass.',
+  'F-01':'The team changed the alignment stage for microgravity.',
+  'F-08':'The computer’s space bar replaced a separate response button.',
+  'G-23':'The study changed the recording schedule.',
+  'H-04':'The authors linked test failures to moisture during storage.',
+  'H-06':'The study describes packaging, with no stability result.',
+  'H-10':'The crew reported problems with cables and controls.',
+  'H-13':'The dose accuracy demonstration took place on a suborbital flight.'
+};
+const byId = new Map(DATA.map(r=>[r.id,r]));
+const notes = new Map();
+function el(tag, text, cls) {
+  const e=document.createElement(tag);
+  if(text!==undefined) e.textContent=text;
+  if(cls) e.className=cls;
+  return e;
+}
+function action(label, click, cls='text-btn'){
+  const b=el('button',label,cls);
+  b.type='button';
+  b.addEventListener('click',click);
+  return b;
+}
+function source(label, url){
+  const a=el('a',label+' ↗','source');
+  a.href=url; a.target='_blank'; a.rel='noopener noreferrer';
+  return a;
+}
+
+const analysisDialog=$('analysis-dialog');
+const mail=analysisDialog.querySelector('a[href^="mailto:"]');
+const mailBase=mail.href;
+const draft=$('brief');
+const drafts=new Map();
+let draftKey;
+function setMail(){
+  mail.href=mailBase+'&body='+encodeURIComponent(draft.value);
+  $('copy-result').textContent='';
+}
+function ask(ids=[], question='', device=''){
+  const refs=ids.map(id=>notes.get(id)?.name||id+' · '+byId.get(id).entry);
+  draftKey=JSON.stringify([ids,question,device]);
+  draft.value=drafts.get(draftKey)??[
+    'Device or product type: '+device,
+    'Intended user and task: ',
+    'Review question: '+question,
+    refs.length?'\nReference records:\n'+refs.join('\n'):''
+  ].join('\n').trimEnd();
+  setMail();
+  draft.setSelectionRange(0,0);
+  analysisDialog.showModal();
+  draft.scrollTop=0;
+}
+$('sample-request').addEventListener('click',()=>ask(['A-03','A-05'],comparisons[1].question));
+draft.addEventListener('input',()=>{drafts.set(draftKey,draft.value);setMail()});
+$('copy-draft').addEventListener('click',async()=>{
+  try {
+    await navigator.clipboard.writeText(draft.value);
+    $('copy-result').textContent=' Copied';
+  } catch {
+    draft.focus();draft.select();
+    $('copy-result').textContent=' Text selected. Use Copy.';
+  }
+});
+document.querySelectorAll('[aria-controls="analysis-dialog"]').forEach(b=>b.addEventListener('click',()=>ask()));
+for(const dialog of document.querySelectorAll('dialog')){
+  dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close()});
+}
+$('record').querySelector('.dialog-close').addEventListener('click',()=>$('record').close());
+
+function promptFor(id){
+  const box=el('div',undefined,'question');
+  box.append(el('div',questions[id]),action('Request an analysis →',()=>ask([id],questions[id])));
+  return box;
+}
+function caseNote(id){
+  const n=notes.get(id), update=updates[id], box=el('div',undefined,'note');
+  if(update){
+    box.append(el('h4','Supplemental evidence · outside v0.1'),el('p',update.text),source(update.source,update.url));
+  }
+  box.append(el('h4',update?'Original v0.1 finding':'Finding'),el('p',n.finding));
+  n.sources.forEach(a=>box.append(source(a.textContent,a.href)));
+  const review=el('details',undefined,'review');
+  review.append(el('summary','Original claims and review notes'),n.original.cloneNode(true));
+  box.append(promptFor(id),review);
+  return box;
+}
+
+for(const item of document.querySelectorAll('details.ev')){
+  const id=item.id.slice(5), original=item.querySelector('.evb');
+  const finding=original.querySelector('.lbl:last-of-type').nextElementSibling.textContent;
+  const sources=[...original.querySelectorAll('a')];
+  const name=item.querySelector('summary b').textContent;
+  notes.set(id,{original,finding,sources,name});
+  const summary=item.querySelector('summary');
+  const badges=summary.querySelectorAll('.chip');
+  if(badges.length>1){
+    badges.forEach(b=>b.remove());
+    summary.append(el('span',badges.length+' claims','chip'));
+  }
+  const panel=caseNote(id);
+  panel.classList.add('evb');
+  original.replaceWith(panel);
+}
+function revealHash(){
+  const target=document.getElementById(location.hash.slice(1));
+  if(target?.matches('details.ev, #sample')){
+    target.open=true;
+    target.scrollIntoView({block:'start'});
+  }
+}
+window.addEventListener('hashchange',revealHash);
+document.querySelector('a[href="#sample"]').addEventListener('click',()=>{$('sample').open=true});
+revealHash();
+
+function showRecord(id){
+  const entry=byId.get(id);
+  const title=el('h2',entry.entry);
+  title.id='record-title';
+  const box=$('record-body');
+  box.replaceChildren(el('div',id+' · '+entry.section,'kicker'),title);
+  box.append(el('div',[entry.platform,entry.years,entry.status].join(' · ')+'\n'+
+    entry.sources+(entry.sources===1?' source record · ':' source records · ')+entry.claims_checked+' claims reviewed','record-meta'));
+  if(entry.claims_checked){
+    box.append(el('p',VC.map(([key,label])=>label+' '+entry['claims_'+key]).join('  ·  '),'small'));
+  }
+  if(notes.has(id)) box.append(caseNote(id));
+  else {
+    box.append(el('p',entry.claims_checked?'The public index lists review totals for this entry. Detailed source notes are available on request.':'This entry has no reviewed change claims. The record alone cannot establish whether the device was modified.'));
+    box.append(action('Request a comparison →',()=>ask([id],'Which comparable devices have flight evidence for this task?'),'btn btn-blue'));
+  }
+  $('record').showModal();
+  $('record').scrollTop=0;
+}
+
+for (const select of [$('first'),$('second')]){
+  for(const id of [...notes.keys()].sort()) select.add(new Option(notes.get(id).name,id));
+  select.addEventListener('change',()=>compare(4));
+}
+$('first').value='D-03';
+$('second').value='A-05';
+function customComparison(){
+  const left=$('first'), right=$('second');
+  for(const select of [left,right]){
+    const other=select===left?right:left;
+    for(const option of select.options) option.disabled=option.value===other.value;
+  }
+  return {
+    title:'Evidence by device',
+    question:'Which of these findings apply to the intended clinical task, and what still needs testing?',
+    sides:[left.value,right.value].map(id=>{
+      const note=notes.get(id), update=updates[id];
+      return [id,id+' · '+(update?'Supplemental evidence':'v0.1 finding'),
+        note.name.slice(7),update?.text||note.finding,update?.source||'Original source'];
+    })
+  };
+}
+
+const choices=[...document.querySelectorAll('.choices button')];
+function compare(index){
+  choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  $('custom').hidden=index!==4;
+  const pair=comparisons[index]||customComparison(), sides=el('div',undefined,'sides');
+  for(const [id,context,title,detail,citation] of pair.sides){
+    const side=el('article',undefined,'side');
+    const links=el('div',undefined,'note-links');
+    links.append(action('View case '+id+' →',()=>showRecord(id)),source(citation,updates[id]?.url||notes.get(id).sources[0].href));
+    side.append(el('div',context,'kicker'),el('h4',title),el('p',detail),links);
+    sides.append(side);
+  }
+  const row=el('div',undefined,'links-row');
+  row.append(el('strong',pair.question),action('Request a comparison →',()=>ask(pair.sides.map(a=>a[0]),pair.question),'btn'));
+  const brief=el('a','See a sample brief ↓','text-btn sample-link');
+  brief.href='#sample';
+  brief.addEventListener('click',()=>{$('sample').open=true});
+  const actions=el('div',undefined,'actions');
+  actions.append(row.lastChild,brief);
+  row.append(actions);
+  $('pair').replaceChildren(el('h3',pair.title),sides,row);
+}
+choices.forEach((button,i)=>button.addEventListener('click',()=>compare(i)));
+compare(0);
+
+function normalize(value){
+  return value.toLowerCase().replace(/[‐‑–—-]/g,' ').replace(/\s+/g,' ').trim();
+}
+const searchable=DATA.map(r=>{
+  const note=notes.get(r.id);
+  const primary=normalize([r.id,r.entry,r.platform,r.years,r.status,keywords[r.id]].join(' '));
+  const extra=normalize([note?.name,note?.finding,questions[r.id],updates[r.id]?.text,highlights[r.id]].join(' '));
+  return {r,primary,extra,note};
+});
+const size=10;
+let page=0;
+const labels=[...document.querySelectorAll('th')].map(t=>t.textContent);
+function render(){
+  const query=normalize($('q').value), sec=$('sec').value, rel=$('rel').value;
+  const tokens=query.split(' ');
+  const exactId=/^[a-h] ?[0-9]{2}$/.test(query)?query.replace(' ',''):null;
+  function has(value,token){
+    if(token==='iss') return /\biss\b/.test(value);
+    return value.includes(token);
+  }
+  const matches=searchable.filter(({r,primary,extra,note})=>
+    (!sec||r.section===sec)&&(!rel||r.ground_device.startsWith(rel))&&
+    (!$('has-notes').checked||note)&&(exactId?r.id.toLowerCase().replace('-','')===exactId:tokens.every(t=>has(primary+' '+extra,t))));
+  function rank({r,note,primary}){
+    if(normalize(r.id)===query) return 3;
+    return (note?1:0)+(query&&primary.includes(query)?1:0);
+  }
+  matches.sort((a,b)=>rank(b)-rank(a));
+  const total=matches.length, start=page*size, end=Math.min(total,start+size);
+  $('rows').replaceChildren(...matches.slice(start,end).map(({r,note})=>{
+    const tr=el('tr'), entry=cell(''), claims=cell(''), mini=el('div',String(r.claims_checked),'mini');
+    entry.append(action(r.entry,()=>showRecord(r.id),'record-link'));
+    if(note){
+      entry.firstChild.append(el('span',highlights[r.id],'highlight'),el('span','Case notes →','flag'));
+    }
+    if(r.see_also) entry.append(el('span','See also '+r.see_also,'see'));
+    if(r.claims_checked){
+      const bar=el('div',undefined,'bar');
+      fillBar(bar,VC.map(([k,label,color])=>[label,r['claims_'+k],color]));
+      mini.append(bar);
+    }
+    claims.append(mini);
+    tr.append(cell(r.id,'id'),entry,cell(r.platform),cell(r.years),cell(r.ground_device),cell(r.status),claims);
+    [...tr.cells].forEach((c,i)=>c.dataset.label=labels[i]);
+    return tr;
+  }));
+  $('clear').hidden=!(query||sec||rel||$('has-notes').checked);
+  $('count').textContent=total?'Showing '+(start+1)+'–'+end+' of '+total+' matching entries':'0 matching entries';
+  $('prev').disabled=!page; $('next').disabled=end>=total;
+  $('page').textContent=(page+1)+' / '+Math.ceil(total/size);
+  $('pages').hidden=total<=size;
+  $('empty').hidden=!!total;
+  document.querySelector('.table-wrap').hidden=!total;
+}
+function fresh(){page=0;render()}
+function search(value){
+  $('query').value=value; $('q').value=value;
+  $('sec').value='';$('rel').value='';$('has-notes').checked=false;fresh();
+  $('database').scrollIntoView();
+  if(!matchMedia('(pointer: coarse)').matches) $('q').focus({preventScroll:true});
+  else document.activeElement.blur();
+}
+$('lookup').addEventListener('submit',e=>{e.preventDefault();search($('query').value.trim())});
+document.querySelectorAll('.try button').forEach(b=>b.addEventListener('click',()=>search(b.textContent)));
+$('clear').addEventListener('click',()=>search(''));
+$('reset').addEventListener('click',()=>search(''));
+$('ask-missing').addEventListener('click',()=>ask([], 'Which devices with a similar clinical use have flown?', $('q').value));
+$('q').addEventListener('input',()=>{$('query').value=$('q').value;fresh()});
+for(const key of ['sec','rel','has-notes']) $(key).addEventListener('change',fresh);
+for(const key of ['next','prev']) $(key).addEventListener('click',()=>{
+  page+=key==='next'?1:-1;
+  render();
+  $('database').scrollIntoView();
+});
+render();
