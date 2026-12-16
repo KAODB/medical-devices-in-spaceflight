@@ -196,7 +196,7 @@ function revealHash(){
   document.body.classList.toggle('landing',!view);
   document.querySelector('.hero').hidden=!!view;
   document.querySelector('main').hidden=!view;
-  document.querySelector('footer').hidden=!['report','method'].includes(view);
+  document.querySelector('footer').hidden=!view;
   for(const name of views) $(name).hidden=view!==name;
   document.querySelector('.limits').hidden=view!=='method';
   $('note-pages').hidden=view!=='cases';
@@ -267,6 +267,14 @@ function reviewTotals(entry){
   const parts=VC.map(([key,label])=>[entry['claims_'+key],label.toLowerCase()]).filter(([n])=>n);
   return entry.claims_checked+(entry.claims_checked===1?' change claim':' change claims')+' reviewed: '+parts.map(([n,label])=>n+' '+label).join(', ')+'. ';
 }
+const citation=({id,entry})=>'Kao, Jui-Chang (2026). '+entry+' ['+id+']. Medical Devices in Spaceflight, version 0.1. CC BY 4.0. https://kaodb.github.io/medical-devices-in-spaceflight/#record-'+id;
+async function copyText(text,status){
+  try{
+    await navigator.clipboard.writeText(text);
+    status.textContent='Copied';
+  }catch{status.textContent=text}
+}
+$('copy-credit').onclick=()=>copyText($('credit-line').textContent,$('credit-status'));
 function showRecord(id){
   const entry=byId.get(id), note=RECORD_NOTES[id];
   const title=el('h2',entry.entry);
@@ -283,6 +291,9 @@ function showRecord(id){
   box.append(sourceList(id),totals);
   const actions=el('div',undefined,'more-actions');
   if(!notes.has(id)) actions.append(guideLink(id),action('Ask about this device →',()=>ask([id],'Which comparable devices have flight evidence for this task?')));
+  const copied=el('span',undefined,'small');
+  copied.setAttribute('role','status');
+  actions.append(action('Copy citation',()=>copyText(citation(entry),copied)),copied);
   box.append(actions);
   if(!location.hash.startsWith('#record-')) recordReturn=location.hash||'#database';
   history.replaceState(null,'','#record-'+id);
@@ -329,7 +340,7 @@ function compare(index){
     sides.append(side);
   }
   const row=el('div',undefined,'links-row');
-  row.append(el('strong',pair.question),action('Request a consultation →',()=>ask(pair.sides.map(a=>a[0]),pair.question),'btn'));
+  row.append(el('strong',pair.question),action('Ask about these cases →',()=>ask(pair.sides.map(a=>a[0]),pair.question),'btn'));
   const brief=el('a','See a sample brief ↓','text-btn sample-link');
   brief.href='#sample';
   brief.addEventListener('click',()=>{$('sample').open=true});

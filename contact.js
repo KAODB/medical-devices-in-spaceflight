@@ -8,7 +8,7 @@ analysisDialog.innerHTML=`
 <button type="button" class="dialog-close" aria-label="Close">×</button>
 <h2 id="analysis-title" tabindex="-1" autofocus>Request an appointment</h2>
 <div id="compose">
-<p>A physician can review clinical evidence and compare flight providers. You’ll receive a proposed time, scope and fee before you confirm.</p>
+<p>Ivan Kao, MD, compiled this database. Ivan can review clinical evidence and compare flight providers with you, and will reply with a proposed time and scope.</p>
 <label>Device or product<input id="product" maxlength="120" placeholder="Wearable ECG monitor"></label>
 <label>Who will use it, and for what?<input id="operator" maxlength="180" placeholder="A crew member tracking heart rhythm"></label>
 <label>What would you like to know?<textarea id="brief" rows="3" maxlength="550" placeholder="Which validation steps would change if we switched flight providers?"></textarea></label>
@@ -17,7 +17,7 @@ analysisDialog.innerHTML=`
 <button type="submit" class="btn btn-blue">Review request →</button>
 </div>
 <div id="send" hidden>
-<p>Send this request by email or LinkedIn. Your appointment is pending until you both confirm a time and fee.</p>
+<p>Send this request by email or LinkedIn. Your appointment is pending until you both confirm a time.</p>
 <div id="message" role="region" tabindex="0" aria-label="Inquiry draft"></div>
 <div class="draft-tools"><button type="button" class="text-btn" id="edit">← Edit</button><button type="button" class="text-btn" id="copy-draft">Copy message</button></div>
 <div id="copy-result" class="small" role="status"></div>
@@ -49,7 +49,7 @@ $('inquiry').oninput=()=>drafts.set(draftKey,inquiryFields.map(field=>field.valu
 $('inquiry').onsubmit=e=>{
   e.preventDefault();
   const [device,task,question,availability]=inquiryFields.map(field=>field.value.trim());
-  const lines=['Could we schedule a consultation about a space medical device? Please suggest a time and outline the scope and fee.',device&&'Device: '+device,task&&'User and task: '+task,
+  const lines=['Could we schedule a consultation about a space medical device? Please suggest a time and outline the scope.',device&&'Device: '+device,task&&'User and task: '+task,
     question,availability&&'Preferred time and time zone: '+availability];
   if(references.length) lines.push('References\n'+references.join('\n'));
   const text=lines.filter(Boolean).join('\n\n');

@@ -1,5 +1,9 @@
 # Spaceflight device review
 
+- Monitoring & wearables
+
+Which measurements need to reach a clinician in real time?
+
 - Device or task — Monitoring & wearables
 - Station or flight — Tiangong · China Space Station (CSS)
 - Proposed activity — Research involving people
@@ -82,8 +86,8 @@ National sources
 
 These records illustrate specific circumstances. They do not establish a rule for another flight.
 
-- [B-01 · Bio-Monitor · ISS](https://kaodb.github.io/medical-devices-in-spaceflight/#case-B-01) — Crew could view readings during a session and transfer data through a base afterward. [Source](https://www.asc-csa.gc.ca/eng/sciences/bio-monitor.asp)
-- [G-23 · Holter monitoring · ISS](https://kaodb.github.io/medical-devices-in-spaceflight/#case-G-23) — The study varied recording duration. A protocol change alone cannot establish a hardware change. [Source](https://humans-in-space.jaxa.jp/en/biz-lab/experiment/theme/detail/000917.html)
+- [B-01 · Bio-Monitor · ISS](https://kaodb.github.io/medical-devices-in-spaceflight/#case-B-01) — shared task group · Monitoring & wearables. Crew could view readings during a session and transfer data through a base afterward. [Source](https://www.asc-csa.gc.ca/eng/sciences/bio-monitor.asp)
+- [G-23 · Holter monitoring · ISS](https://kaodb.github.io/medical-devices-in-spaceflight/#case-G-23) — shared task group · Monitoring & wearables. The study varied recording duration. A protocol change alone cannot establish a hardware change. [Source](https://humans-in-space.jaxa.jp/en/biz-lab/experiment/theme/detail/000917.html)
 
 ## All 10 review items
 
@@ -168,3 +172,5 @@ Ask the mission organizer which launch permission covers the project. Tiangong u
 Which operator, activity and territory bring this mission within the scope of the current law?
 
 [Reopen this scenario](https://kaodb.github.io/medical-devices-in-spaceflight/requirements/?device=monitor&platform=tiangong&activity=research&market=cn&study=cn&manufacture=unknown)
+
+Source: [Medical Devices in Spaceflight](https://kaodb.github.io/medical-devices-in-spaceflight/) by Jui-Chang Kao, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep this line when you share or adapt the brief.

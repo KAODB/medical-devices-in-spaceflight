@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this database, its worksheets or a brief made with it, please credit it as below."
+title: "Medical Devices in Spaceflight: database and report"
+type: dataset
+authors:
+  - family-names: "Kao"
+    given-names: "Jui-Chang"
+version: "0.1"
+date-released: "2026-12-15"
+license: CC-BY-4.0
+url: "https://kaodb.github.io/medical-devices-in-spaceflight/"
+repository-code: "https://github.com/KAODB/medical-devices-in-spaceflight"

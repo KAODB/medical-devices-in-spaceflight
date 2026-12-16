@@ -1,12 +1,20 @@
 # Medical devices in spaceflight
 
-A public index of 136 device and procedure records, with 18 detailed case notes and a planning tool for clinical, regulatory and flight teams.
+A public index of 136 device and procedure records. Each one states what the sources report, what they leave out and where to read them. It also has 18 detailed case notes and a planning tool for clinical, regulatory and flight teams.
 
 [Search the index](https://kaodb.github.io/medical-devices-in-spaceflight/#database) · [Build a review brief](https://kaodb.github.io/medical-devices-in-spaceflight/requirements/) · [Browse the source library](https://kaodb.github.io/medical-devices-in-spaceflight/requirements/#library)
 
-Search the index, check requirements or compare cases. The public report, CSV, review questions and source links are free to download. Choose any indexed record or start with a task, then choose the mission and jurisdictions. You can leave undecided fields open.
+Search the index, check requirements or compare cases. The public report, CSV, review questions and source links are free to download and use with credit. Choose any indexed record or start with a task, then choose the mission and jurisdictions. You can leave undecided fields open.
 
 [Download the nine free worksheets](worksheets/Spaceflight-preparation-kit.zip) or [inspect the classification of each entry](inventory.csv). Filter the worksheet CSV by ID. Each task group has six shared planning steps.
+
+## Use and credit
+
+Everything here is free to use, adapt and share, including commercially, under [CC BY 4.0](LICENSE). Credit the source wherever you use it:
+
+> Medical Devices in Spaceflight by Jui-Chang Kao, CC BY 4.0, https://kaodb.github.io/medical-devices-in-spaceflight/
+
+Say so if you changed something. For papers and reports, [CITATION.cff](CITATION.cff) has the full citation. Each record has a **Copy citation** button and its own link, for example [D-02](https://kaodb.github.io/medical-devices-in-spaceflight/#record-D-02). The license does not cover the NASA photograph, the Manrope font (SIL Open Font License) or the third-party documents that the records link to.
 
 ## What the count means
 
@@ -20,7 +28,7 @@ There are 136 searchable records. The editorial inventory counts 118 equipment g
 
 Use **Describe a device** to search by function. Matching uses a local keyword list and task groups. Ties follow editorial order. If a name is unfamiliar, add function words or select a task. The site makes no AI calls. Descriptions stay in the browser unless you choose to share them. The scenario link omits free text. A saved scenario JSON includes it.
 
-At the end of a brief you can preview a rule-based device and mission report or request a consultation. The preview uses the selected record or description, mission, partners and jurisdictions. Its review prompts are editorial questions. Checkout is unavailable. You review and send any appointment request yourself by email or LinkedIn. A time and fee must be agreed separately.
+At the end of a brief you can preview a rule-based report or ask for an appointment. The preview uses the selected record or description, mission, partners and jurisdictions. Its review prompts are editorial questions. A personalized report is in development. You review and send any appointment request yourself by email or LinkedIn.
 
 ## Can the crew tell when to repeat a scan?
 
@@ -71,10 +79,11 @@ For the web interface, run `python3 -m http.server 8000 --bind 127.0.0.1` in the
 ## Coverage and corrections
 
 - [Index CSV](medical-devices-in-spaceflight-index-v0.1.csv) and [report PDF](medical-devices-in-spaceflight-report-v0.1.pdf) are version 0.1. Records can refer to the same model, ground work, plans or a procedure. The count does not measure unique devices flown.
+- [records.js](records.js) holds the findings, open questions and numbered sources for all 136 records. Opening a record shows them with a link for each source.
 - The [shared reference file](skills/space-medtech-review/references/guide.json) contains task suggestions for the 136 records and a selection of examples. Opening a record leaves the new mission, market and study jurisdiction for the reader to specify.
 - Select a station separately from the study jurisdiction, market and manufacturing location. The ISS partner field includes NASA, ESA, JAXA, CSA and Roscosmos. Tiangong has a separate program route. Station projects are planning references. Historical records for Mir, Salyut and Skylab are available through the device index. The index lists reported platforms, including inferred and mixed records.
 - The 249 locations use [ISO 3166-1](https://www.iso.org/standard/72482.html) codes and English display names. Use lowercase two-letter codes in the CLI, for example `--market jp --study cn --manufacture de`. Market and study also accept `eu`. Use `--space jp` for a space activity jurisdiction or `--platform iss --partner jaxa --service dragon` for a partner and transport service. [See the national source table](coverage.md) for market access, studies and manufacturing. Of 249 locations, 73 have a national market source, 69 have a national study source and 70 have a national manufacturing or operator source. Regional references and WHO profiles are counted separately. The picker and brief show coverage for each role. Verify local rules directly with the competent authority.
 - The guide shows three questions across different topics and a **View all** control for the full list, four entries per page. The download contains the full list. The ordering of questions is editorial. Check the current law, adopted editions and operator documents for each mission. The guide cannot establish authorization, ethical approval or flight readiness.
 - [Report a correction](https://github.com/KAODB/medical-devices-in-spaceflight/issues) with the record or source title, primary link, document revision and a page or section. Keep proprietary and personal information out of public issues.
 
-ISS photograph by [NASA, STS-133](https://images.nasa.gov/details/s133e011159).
+Compiled by [Ivan Kao, MD](https://kaodb.github.io/) (Jui-Chang Kao), Kaohsiung, Taiwan. ISS photograph by [NASA, STS-133](https://images.nasa.gov/details/s133e011159).
