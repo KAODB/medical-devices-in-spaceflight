@@ -44,6 +44,17 @@ Document the protocol, training, reference images and who confirms scan quality 
 - Identify the manufacturing site and any cross-border supply steps.
 - Confirm the study jurisdictions and ethics review bodies with the sponsor, independently of the sales market.
 
+## Flight environment
+
+### ISS · facility unassigned
+
+Power, data, crew time and safety review depend on the assigned segment and rack.
+
+Name the facility, integration team and transport vehicle before selecting tests.
+
+[ISS · International partners and responsibilities](https://www.nasa.gov/international-space-station/space-station-international-cooperation/)
+
+
 ## Sources by location
 
 Check scope, current amendments and applicability for each role.
@@ -101,7 +112,7 @@ Which assumptions in the risk file change with a new user, storage condition or 
 
 *ISS program document* · ISS payload integrator
 
-The public record is the baseline edition. Confirm the controlled revision and requirements for this payload before relying on it.
+Use the public ISS safety document to identify issues for discussion. Verify the relevant segment, current revision and applicable requirements with the assigned integrator.
 
 Which hazards must be addressed for the proposed configuration, including batteries, loose parts and containment?
 
@@ -117,7 +128,7 @@ Who submits the safety evidence, which reviews apply and when is the first submi
 
 *Agency standard* · Program human factors lead
 
-Volume 1 addresses crew health and care. Volume 2 addresses design and operations. NASA tailors applicability by program and procurement strategy.
+Check whether the mission contract invokes NASA-STD-3001 and which provisions flow down to this equipment. ISS participation alone cannot establish applicability to every partner segment.
 
 Which requirements flow into the contract, and how is performance by the intended operator assessed?
 
@@ -149,7 +160,7 @@ Which launch and cabin conditions matter for this configuration? What evidence w
 
 *Agency process* · Research sponsor and NASA IRB as appropriate
 
-For NASA involvement, ask the responsible research office to determine oversight, including studies using identifiable data or specimens.
+Confirm NASA involvement and the responsible ethics review with the sponsor. Other partner institutions may also require review.
 
 What activities involve individuals or identifiable private data? Which institution is responsible for the determination?
 

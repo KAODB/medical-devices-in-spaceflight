@@ -124,3 +124,16 @@ fieldset p,#context{font-size:14px;color:var(--muted)}
 #country-list a{overflow-wrap:anywhere;font-size:15px}
 #country-list .regional{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:10px}
 #country-list .regional a{font-size:13px}
+#flight-alert{padding:12px;background:#fff4d8;color:#704809;border-left:3px solid #bd8120;font-size:14px}
+#flight-extra{margin-top:18px;padding:0;border:0}
+#flight-extra summary,#brief-panel #flight-checks>summary{font-size:15px;font-weight:700;color:var(--blue);padding-block:10px;overflow-wrap:anywhere}
+#brief-panel #flight-checks{margin:0 0 8px;border:0;padding:0}
+#brief-panel #flight-checks>summary:after{top:8px}
+#flight-checks[open] ~ :is(#first-check,#highlights-title){display:none}
+#flight-details section{border-top:1px solid var(--line);padding:16px 0}
+#flight-details h3{font-size:18px;margin:0 0 6px}
+#flight-details p{margin:6px 0 10px}
+#flight-details a{font-size:15px;overflow-wrap:anywhere}
+#flight-options .choose-option{white-space:normal;text-align:left}
+#flight-options label{display:block;margin-top:15px}
+#flight-options .source-status{display:none}

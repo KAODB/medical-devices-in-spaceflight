@@ -43,6 +43,17 @@ Document the protocol, training, reference images and who confirms scan quality 
 - Identify the ISS partner and facility responsible for integrating the payload.
 - Confirm the role of the site in Germany, the legal manufacturer and any export obligations. These can involve different authorities.
 
+## Flight environment
+
+### ISS · facility unassigned
+
+Power, data, crew time and safety review depend on the assigned segment and rack.
+
+Name the facility, integration team and transport vehicle before selecting tests.
+
+[ISS · International partners and responsibilities](https://www.nasa.gov/international-space-station/space-station-international-cooperation/)
+
+
 ## Sources by location
 
 Check scope, current amendments and applicability for each role.
@@ -65,6 +76,7 @@ National sources
 - [EU MDR 2017/745 and IVDR 2017/746](https://health.ec.europa.eu/medical-devices-new-regulations/overview_en)
 - [European Commission · National device authorities](https://health.ec.europa.eu/medical-devices-sector/contacts_en)
 - [EU MDR · 2017/745](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32017R0745)
+- [EU · national study requirements by country](https://health.ec.europa.eu/medical-devices-clinical-investigations-and-performance-studies/national-requirements-clinical-studies_en)
 
 ### Manufacturing location · Germany
 
@@ -82,7 +94,7 @@ These records illustrate specific circumstances. They do not establish a rule fo
 - [A-03 · Butterfly iQ · ISS](https://kaodb.github.io/medical-devices-in-spaceflight/#case-A-03) — The crew captured images with onboard instructions. The usual cloud workflow was unavailable in this demonstration. [Source](https://ntrs.nasa.gov/citations/20220000520)
 - [A-05 · SpaceXray · Fram2](https://kaodb.github.io/medical-devices-in-spaceflight/#case-A-05) — The crew trained for four hours. Only two participants underwent imaging in orbit. [Source](https://pubmed.ncbi.nlm.nih.gov/42446357/)
 
-## All 18 review items
+## All 19 review items
 
 ### [EU MDR 2017/745 and IVDR 2017/746](https://health.ec.europa.eu/medical-devices-new-regulations/overview_en)
 
@@ -112,7 +124,7 @@ Which assumptions in the risk file change with a new user, storage condition or 
 
 *ISS program document* · ISS payload integrator
 
-The public record is the baseline edition. Confirm the controlled revision and requirements for this payload before relying on it.
+Use the public ISS safety document to identify issues for discussion. Verify the relevant segment, current revision and applicable requirements with the assigned integrator.
 
 Which hazards must be addressed for the proposed configuration, including batteries, loose parts and containment?
 
@@ -128,7 +140,7 @@ Who submits the safety evidence, which reviews apply and when is the first submi
 
 *Agency standard* · Program human factors lead
 
-Volume 1 addresses crew health and care. Volume 2 addresses design and operations. NASA tailors applicability by program and procurement strategy.
+Check whether the mission contract invokes NASA-STD-3001 and which provisions flow down to this equipment. ISS participation alone cannot establish applicability to every partner segment.
 
 Which requirements flow into the contract, and how is performance by the intended operator assessed?
 
@@ -152,7 +164,7 @@ Which launch and cabin conditions matter for this configuration? What evidence w
 
 *Agency process* · Research sponsor and NASA IRB as appropriate
 
-For NASA involvement, ask the responsible research office to determine oversight, including studies using identifiable data or specimens.
+Confirm NASA involvement and the responsible ethics review with the sponsor. Other partner institutions may also require review.
 
 What activities involve individuals or identifiable private data? Which institution is responsible for the determination?
 
@@ -227,5 +239,13 @@ Which device classification, conformity procedure and investigation category fit
 The national provision addresses submission to the ethics committee. Confirm the competent committee and route for the proposed sites.
 
 Who files the ethics application and how does it relate to the authority submission?
+
+### [EU · national study requirements by country](https://health.ec.europa.eu/medical-devices-clinical-investigations-and-performance-studies/national-requirements-clinical-studies_en)
+
+*Regional regulatory reference* · Study sponsor
+
+The Commission links country-specific investigation and performance study requirements. Check the relevant national annexes and confirm the current route with the study authority.
+
+Which local annex, language and ethics procedures apply at the selected sites?
 
 [Reopen this scenario](https://kaodb.github.io/medical-devices-in-spaceflight/requirements/?device=ultrasound&platform=iss&partner=unknown&activity=research&market=de&study=de&manufacture=de)

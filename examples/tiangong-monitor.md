@@ -42,6 +42,25 @@ Describe sensor contact, data gaps and which alerts the crew can interpret witho
 - Ask the operator for the launch and operating environments, applicable tests and accepted evidence. The operator’s controlled documents are outside this library.
 - Identify the manufacturing site and any cross-border supply steps.
 
+## Flight environment
+
+### CMSA · Tiangong
+
+The selected Chinese host and facility determine stowage, crew time and available data services. The public call is a programme example.
+
+Request the current call, approved host, rack interface and data transfer procedure.
+
+[CMSA · China Space Station research program](https://www.cmse.gov.cn/xwzx/202607/t20260720_57699.html)
+
+### China · Programme context only
+
+Confirm jurisdiction separately for the operator, launch and return. Device market and study rules are assessed independently.
+
+Space legislation · [China · Civil space launch project licensing](https://gjzwfw.www.gov.cn/fwmh/item/v3/item_1110000000001922XJ1000161007000.do)
+
+Ask the mission organizer which launch permission covers the project. Tiangong utilization is a separate decision.
+
+
 ## Sources by location
 
 Check scope, current amendments and applicability for each role.
@@ -66,7 +85,7 @@ These records illustrate specific circumstances. They do not establish a rule fo
 - [B-01 · Bio-Monitor · ISS](https://kaodb.github.io/medical-devices-in-spaceflight/#case-B-01) — Crew could view readings during a session and transfer data through a base afterward. [Source](https://www.asc-csa.gc.ca/eng/sciences/bio-monitor.asp)
 - [G-23 · Holter monitoring · ISS](https://kaodb.github.io/medical-devices-in-spaceflight/#case-G-23) — The study varied recording duration. A protocol change alone cannot establish a hardware change. [Source](https://humans-in-space.jaxa.jp/en/biz-lab/experiment/theme/detail/000917.html)
 
-## All 9 review items
+## All 10 review items
 
 ### [ISO 13485:2016 · Quality management](https://www.iso.org/standard/13485)
 
@@ -139,5 +158,13 @@ Which institution reviews the use of participants, samples or identifiable infor
 The registration provisions describe technical review for trials requiring approval. This regulatory question is separate from institutional research ethics.
 
 Does the proposed trial fall within a category requiring NMPA approval, and who documents that determination?
+
+### [China · Civil space launch project licensing](https://gjzwfw.www.gov.cn/fwmh/item/v3/item_1110000000001922XJ1000161007000.do)
+
+*Space legislation* · China · mission legal lead
+
+Ask the mission organizer which launch permission covers the project. Tiangong utilization is a separate decision.
+
+Which operator, activity and territory bring this mission within the scope of the current law?
 
 [Reopen this scenario](https://kaodb.github.io/medical-devices-in-spaceflight/requirements/?device=monitor&platform=tiangong&activity=research&market=cn&study=cn&manufacture=unknown)

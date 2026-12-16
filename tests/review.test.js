@@ -41,6 +41,8 @@ test('Source metadata, decision coverage and share links', () => {
   for(const device in data.flow) for(const platform in data.options.platform)
     for(const activity in data.options.activity) check({device,platform,activity});
   for(const partner in data.options.partner) check({platform:'iss',partner});
+  for(const service in data.options.service) check({platform:'iss',service});
+  for(const space in data.countries) check({space});
   assert.equal(Object.keys(data.countries).length,249);
   for(const code of [...Object.keys(data.countries),'eu']){
     check({market:code,study:code,manufacture:code,device:'lab',activity:'research'});
@@ -90,7 +92,7 @@ test('Station, local device jurisdiction and manufacturing remain independent',(
   assert.ok(!ids({manufacture:'cn'}).includes('CN'));
   assert.ok(!ids({market:'us',manufacture:'us'}).includes('IMPORT'));
   assert.equal(plan({taiwan:'1'}).chosen.manufacture,'tw');
-  assert.ok(plan({market:'br'}).coverage.includes('Brazil'));
+  assert.ok(ids({market:'br'}).includes('MD_BR_M'));
   assert.ok(!ids({market:'br'}).includes('FDA'));
   for(const platform in data.stationRefs){
     const p=plan({platform});
@@ -111,12 +113,12 @@ test('Each role independently resolves all 249 locations and the 20 programme co
       assert.equal(j.role,role);
       assert.equal(j.code,code);
       counts[j.level]++;
-      if(programmes.includes(code)||code==='tw') {
+      if(programmes.includes(code)||code==='tw'||data.countrySources[code]?.[role].length) {
         assert.equal(j.level,'national');
         assert.ok(j.national.length);
         assert.equal(p.coverage,'');
       } else {
-        assert.equal(j.level,data.eu.includes(code)?'regional':'missing');
+        assert.equal(j.level,(data.eu.includes(code)||data.eaeu.includes(code))?'regional':'missing');
         assert.ok(p.coverage.includes(j.name));
       }
       assert.equal(j.regional.includes('MDR'),data.eu.includes(code));
@@ -126,7 +128,11 @@ test('Each role independently resolves all 249 locations and the 20 programme co
         assert.ok(markdown(p).includes(ref.url));
       }
     }
-    assert.deepEqual(counts,{national:21,regional:16,missing:212});
+    assert.deepEqual(counts,{
+      market:{national:73,regional:2,missing:174},
+      study:{national:69,regional:2,missing:178},
+      manufacture:{national:70,regional:3,missing:176}
+    }[role]);
   }
 });
 
@@ -137,4 +143,41 @@ test('Cross-border role selection keeps station and national routes separate',()
   assert.ok(ids({study:'at',device:'lab'}).includes('IVDR'));
   assert.deepEqual(plan({platform:'tiangong'}).jurisdictionChecks,[]);
   assert.equal(plan({study:'eu'}).jurisdictionChecks[0].level,'regional');
+});
+
+test('Space activity sources retain their legal status independently of device roles',()=>{
+  assert.equal(new Set(data.catalogueCountries).size,50);
+  assert.equal(new Set(data.esaCountries).size,23);
+  assert.equal(Object.keys(data.spaceSources).length,77);
+  for(const code of [...data.catalogueCountries,...data.esaCountries,'in','ae','cn','us','ru','jp','tw']){
+    const p=plan({space:code});
+    assert.ok(p.spaceCheck.explicit);
+    assert.equal(p.spaceCheck.ref.group,'space');
+    assert.ok(p.spaceCheck.ref.title.includes(data.countries[code]));
+    assert.equal(p.jurisdictionChecks.length,0);
+    assert.ok(markdown(p).includes(p.spaceCheck.ref.url));
+  }
+  assert.equal(plan({space:'sa'}).spaceCheck.ref.type,'Proposal or consultation');
+  assert.equal(plan({space:'al'}).spaceCheck.ref,undefined);
+  assert.equal(Object.keys(data.atlasPages).length,194);
+  assert.equal(plan({market:'ir'}).jurisdictionChecks[0].level,'missing');
+  assert.match(markdown(plan({market:'ir'})),/pdf#page=178/);
+  assert.match(markdown(plan({market:'by'})),/EAEU sources only/);
+});
+
+test('Provider, segment and mission phase determine the operating assumptions',()=>{
+  const p=plan({platform:'iss',partner:'jaxa',market:'us',study:'de',activity:'research',service:'dragon'});
+  assert.deepEqual(p.environment.map(e=>e.source),['DRAGON','KIBO']);
+  assert.equal(p.spaceCheck.country,'jp');
+  assert.equal(p.spaceCheck.explicit,false);
+  for(const id of ['JPETH','JPSAFE','US_STUDY','DE_STUDY','DRAGON','JP_MARKET','IRB','HRMRB'])
+    assert.equal(p.references.some(r=>r.id===id),!['US_STUDY','JP_MARKET','IRB'].includes(id),id);
+  const rus=ids({platform:'iss',partner:'roscosmos',activity:'research'});
+  for(const id of ['RSEG','RORG','HRMRB','SPACE_RU']) assert.ok(rus.includes(id));
+  for(const id of ['ISS','NASA','REVIEW','IRB','ROS','JPETH']) assert.ok(!rus.includes(id));
+  assert.equal(plan({platform:'iss',service:'spacebd',activity:'care'}).gaps[0].startsWith('External'),true);
+  assert.match(markdown(plan({platform:'haven1'})),/100 W/);
+  assert.match(markdown(plan({platform:'shepard'})),/paused/);
+  assert.ok(!ids({platform:'tiangong',service:'dragon'}).includes('DRAGON'));
+  assert.ok(!ids({platform:'axiom'}).includes('AXISS'));
 });

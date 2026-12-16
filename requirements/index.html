@@ -37,7 +37,9 @@ Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><detail
 <div id="task-field"></div>
 </fieldset>
 <fieldset id="mission-step" hidden><legend>Where and how will it be used?</legend>
-<p>Choose the station or flight first. Projects are for planning only. Verify access with the operator.</p></fieldset>
+<p>Search for a station, agency or service. Try JAXA, Roscosmos or SpaceX. Confirm project availability with the operator.</p>
+<details id="flight-extra"><summary id="flight-toggle">Space activity jurisdiction</summary>
+<p>Choose the country whose space activities rules you want to check. Launch, operation and return may involve different countries. Check each separately.</p><div id="flight-options"></div></details></fieldset>
 <fieldset id="market-step" hidden><legend>Which rules should you check?</legend>
 <p id="location-help"></p></fieldset>
 <div class="row controls"><button type="button" id="back" class="text-btn">← Back</button><button id="continue" class="btn btn-blue">Next →</button></div>
@@ -48,6 +50,8 @@ Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><detail
 <article id="brief-panel" hidden>
 <div class="row"><h2 id="brief-heading" tabindex="-1">Your review brief</h2><button class="text-btn" id="edit-plan">Edit scenario</button></div>
 <p id="context"></p>
+<p id="flight-alert" hidden></p>
+<details id="flight-checks" name="source-view"><summary id="flight-summary"></summary><div id="flight-details"></div></details>
 <p id="coverage" hidden></p>
 <details id="local-checks" name="source-view" hidden><summary id="country-title"></summary>
 <div id="country-list"></div>
@@ -66,7 +70,7 @@ Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><detail
 </article></div>
 <section id="library" hidden><div class="kicker">All scenarios</div>
 <h2>Source library</h2>
-<p>Search by authority, document number or topic. The questions are editorial prompts. Check current editions and contract terms with the responsible team.</p>
+<p>Search by authority, document number or topic. The questions are editorial prompts. Check current editions and contract terms with the responsible team. <a href="https://github.com/KAODB/medical-devices-in-spaceflight/blob/main/coverage.md">Compare 77 country profiles and flight environments ↗</a></p>
 <div class="tools"><input type="search" id="search" placeholder="Search FDA, HRMRB, SSP 51721…" aria-label="Search sources"><select id="group" aria-label="Source topic"><option value="">All topics</option></select><span id="matches" role="status"></span></div>
 <div id="all"></div>
 <div class="pager"><button id="library-prev">← Previous</button><span id="library-page"></span><button id="library-next">Next →</button></div>

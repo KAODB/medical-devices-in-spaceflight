@@ -19,7 +19,7 @@ function external(title,url){
 function entry(r,topic=''){
   const row=create('details'), summary=create('summary');
   summary.append(create('small',topic?topic+' · '+r.type:r.type),create('strong',r.title));
-  row.append(summary,create('p',r.scope),create('p',r.question,'question-line'),create('p','Discuss with · '+r.owner,'owner'),external(r.id==='ROS'?'Interview via TASS':'Official source',r.url));
+  row.append(summary,create('p',r.scope),create('p',r.question,'question-line'),create('p','Discuss with · '+r.owner,'owner'),external(r.group==='space'?'Source text':'Open source',r.url));
   return row;
 }
 async function copy(text,node){
@@ -30,11 +30,20 @@ $('copy-command').onclick=()=>copy($('command').textContent,$('copy-command'));
 function start(data){
   let plan,record;
   const options=SpaceReview.optionsFor(data);
-  $('location-help').textContent='Search by name or country code. '+Object.keys(data.countrySources).length+' of '+Object.keys(data.countries).length+' locations have national sources. Check each role separately.';
+  $('location-help').textContent='Search by name or country code. '+Object.keys(data.countrySources).length+' locations have at least one national device source. Coverage varies by role.';
   const aliases={us:'USA United States of America 美國',jp:'日本',tw:'台灣 臺灣',cn:'PRC 中國 中国',gb:'UK Britain 英國',in:'印度',kr:'Korea',eu:'EU 歐盟',ru:'Russia 俄羅斯',ca:'加拿大',de:'德國',fr:'法國',ch:'瑞士',iss:'International Space Station 國際太空站',tiangong:'China CMSA CSS 天宮 天宫',bas:'ISRO India',ros:'Roscosmos Russia',reef:'Blue Origin',haven1:'Vast',haven2:'Vast',jaxa:'Kibō'};
   const params=Object.fromEntries(new URLSearchParams(location.search));
   const families=[['ultrasound','imaging','monitor'],['lab','care','fluid'],['human','software','other']];
   const steps=['device-step','mission-step','market-step'];
+  const shortcuts={
+    kibo:['iss','jaxa','unknown','JAXA · Japan / Kibo (ISS)'],
+    russian:['iss','roscosmos','unknown','Roscosmos · Russia / ISS segment'],
+    columbus:['iss','esa','unknown','ESA · Columbus (ISS)'],
+    american:['iss','nasa','unknown','NASA · United States (ISS)'],
+    canadian:['iss','csa','unknown','CSA · Canada (ISS)'],
+    ...Object.fromEntries(Object.entries(data.options.service).filter(([k])=>k!=='unknown').map(([k,v])=>['via_'+k,['iss','unknown',k,v+' (ISS)']]))
+  };
+  Object.assign(aliases,{kibo:'日本 宇宙航空研究開発機構 きぼう Kibō',russian:'俄羅斯 俄國 Роскосмос РС МКС',ros:'Russian Orbital Station 俄羅斯',shepard:'Blue Origin suborbital',ru:'Roscosmos Russia 俄羅斯 俄國',jp:'JAXA Japan 日本',kr:'Korea 韓國',in:'ISRO India 印度',us:'USA NASA United States 美國',cn:'China CMSA 中國 中国',via_spacebd:'JAXA external 日本',via_ice:'ESA Columbus'});
   let step=0, example=false;
   const family=$('family');
   function populateDevice(value){
@@ -50,6 +59,11 @@ function start(data){
     select.id=key;
     const locationField=['market','study','manufacture'].includes(key);
     const rows=key==='device'?[]:Object.entries(options[key]);
+    if(key==='platform') rows.splice(2,0,...Object.entries(shortcuts).map(([id,v])=>[id,v[3]]));
+    if(key==='space'){
+      const rank=code=>code==='unknown'?0:data.spaceSources[code]?1:2;
+      rows.sort(([a],[b])=>rank(a)-rank(b));
+    }
     if(locationField){
       const rank=code=>code==='unknown'?0:data.countrySources[code]?.[key]?.length?1:code==='eu'?2:3;
       rows.sort(([a],[b])=>rank(a)-rank(b));
@@ -61,11 +75,14 @@ function start(data){
         const check=SpaceReview.jurisdiction(data,key,value);
         if(check) item.dataset.note=check.status;
       }
+      if(key==='space'&&value!=='unknown')
+        item.dataset.note=data.references.find(r=>r.id===data.spaceSources[value])?.type||'No space source yet';
       select.add(item);
     }
-    if(locationField) select.dataset.prompt='Country, territory or two-letter code';
+    if(locationField||key==='space') select.dataset.prompt='Country, territory or two-letter code';
+    if(key==='platform') select.dataset.prompt='ISS, JAXA, Russia, SpaceX, Vast…';
     label.append(select);
-    $(key==='device'?'task-field':['platform','partner','activity'].includes(key)?'mission-step':'market-step').append(label);
+    $(['space','service'].includes(key)?'flight-options':key==='device'?'task-field':['platform','partner','activity'].includes(key)?'mission-step':'market-step').append(label);
     limitChoices(select,title);
   }
   family.required=true;
@@ -75,9 +92,17 @@ function start(data){
     tick.type='checkbox';tick.id=key;
     label.append(tick,' '+title);$('mission-step').append(label);
   }
+  $('mission-step').append($('flight-extra'));
+  function assign(key,value){
+    $(key).value=value;
+    $(key).dispatchEvent(new Event('refresh'));
+  }
   function missionFields(){
     const platform=$('platform').value;
     $('partner').parentElement.hidden=platform!=='iss';
+    $('service').parentElement.hidden=platform!=='iss';
+    if(platform!=='iss') assign('service','unknown');
+    $('flight-toggle').textContent=$('space').value!=='unknown'?$('space').selectedOptions[0].textContent+' · Space jurisdiction':platform==='iss'?'ISS service & space jurisdiction':'Space activity jurisdiction';
     $('nasa').parentElement.hidden=platform==='iss'||platform==='nasa';
     if($('nasa').parentElement.hidden) $('nasa').checked=false;
     if(platform!=='iss'){
@@ -85,7 +110,17 @@ function start(data){
       $('partner').dispatchEvent(new Event('refresh'));
     }
   }
-  $('platform').addEventListener('change',missionFields);
+  $('platform').addEventListener('change',()=>{
+    const shortcut=shortcuts[$('platform').value];
+    $('flight-extra').open=false;
+    if(shortcut){
+      assign('platform',shortcut[0]);
+      assign('partner',shortcut[1]);
+      assign('service',shortcut[2]);
+      $('flight-extra').open=shortcut[2]!=='unknown';
+    }
+    missionFields();
+  });
   function load(input){
     const values=SpaceReview.build(data,input).chosen;
     record=values.record;
@@ -98,6 +133,7 @@ function start(data){
     }
     for(const key in SpaceReview.flags) $(key).checked=!!values[key];
     missionFields();
+    $('flight-extra').open=!!(values.space||values.service);
     $('record-name').hidden=!record;
     if(record) $('record-name').textContent=record+' · '+data.records[record][1]+'. Change the suggested task if needed.';
   }
@@ -137,6 +173,42 @@ function start(data){
       c.partner?('ISS partner: '+options.partner[c.partner]):c.nasa?'NASA involvement':'',
       ['market','study','manufacture'].map(k=>SpaceReview.fields[k]+': '+options[k][c[k]]).join(' · ')
     ];
+    const flight=$('flight-details');
+    $('flight-summary').textContent='Flight environment · '+plan.environment[0].stage+
+      (plan.spaceCheck?.explicit?' · '+plan.spaceCheck.name:'');
+    flight.replaceChildren(...plan.environment.map(env=>{
+      const section=create('section'),r=plan.references.find(row=>row.id===env.source);
+      section.append(create('h3',env.stage),create('p',env.change),create('p',env.request,'question-line'),external(r.title,r.url));
+      const companion={VAST:'VASTOLD',PAUSE:'NS',KIBO:'JPSAFE',RSEG:'RORG',CUBES:'ICE',SPACEBD:'SEEP'}[r.id];
+      const next=plan.references.find(row=>row.id===companion);
+      if(next){
+        const link=create('p');
+        link.append(external(next.title,next.url));
+        section.append(link);
+      }
+      return section;
+    }));
+    if(plan.spaceCheck){
+      const {name,explicit,ref}=plan.spaceCheck,section=create('section');
+      section.append(create('h3',name+' · '+(explicit?'Space jurisdiction':'Programme context only')));
+      if(ref){
+        section.append(create('small',ref.type),create('p',ref.scope),external(ref.title,ref.url));
+        if(ref.catalogue&&ref.catalogue!==ref.url){
+          const catalogue=create('p');
+          catalogue.append(external('UN source index',ref.catalogue));
+          section.append(catalogue);
+        }
+      }else section.append(create('p','No national space activity source in this guide.'));
+      section.append(create('p','Confirm jurisdiction for launch, control and return separately. The device may be sold, studied and manufactured elsewhere.','owner'));
+      flight.append(section);
+    }
+    const warning=c.platform==='shepard'||(c.platform==='rider'&&c.activity!=='bench')||(c.service==='spacebd'&&c.activity!=='bench');
+    $('flight-alert').hidden=!warning;
+    $('flight-alert').textContent=warning?plan.gaps.find(q=>/^(External exposure|Space Rider|New Shepard)/.test(q)):'';
+    if(plan.spaceCheck?.explicit&&!plan.spaceCheck.ref){
+      $('flight-alert').hidden=false;
+      $('flight-alert').textContent=[$('flight-alert').textContent,'No national space activity source for '+plan.spaceCheck.name+' in this guide.'].filter(Boolean).join(' ');
+    }
     $('coverage').hidden=!plan.coverage;
     $('coverage').textContent=plan.coverage;
     const checks=plan.jurisdictionChecks;
@@ -152,17 +224,18 @@ function start(data){
         block.append(create('p',r.scope),external(r.title,r.url));
       }
       if(check.level==='missing') block.append(create('p','Ask the local authority which rules cover this activity. This guide has no national reference for it.'));
+      if(check.background) block.append(external('WHO profile · 2022 background only',check.background));
+      if(check.regional.length){
+        const links=create('div',null,'regional');
+        const labels={MDR:'EU MDR',IVDR:'EU IVDR',EUCONTACT:'EU authorities',EAEU:'EAEU rules',EUCST:'Study annexes'};
+        for(const key of check.regional.filter(id=>id!=='EU')){
+          const r=plan.references.find(item=>item.id===key);
+          links.append(external(labels[key],r.url));
+        }
+        block.append(links);
+      }
       return block;
     }));
-    const regional=checks.find(item=>item.regional.length);
-    if(regional){
-      const links=create('div',null,'regional');
-      for(const key of regional.regional.filter(id=>id!=='EU')){
-        const r=plan.references.find(item=>item.id===key);
-        links.append(external({MDR:'EU MDR',IVDR:'EU IVDR',EUCONTACT:'EU national authorities'}[key],r.url));
-      }
-      $('country-list').append(links);
-    }
     if(record) overview.unshift(plan.labels[0]);
     $('context').textContent=overview.filter(Boolean).join('\n');
     for(const el of document.querySelectorAll('#brief-panel details')) el.open=false;
@@ -261,7 +334,7 @@ function start(data){
   function filter(){
     const terms=$('search').value.toLowerCase().trim().split(/\s+/);
     const rows=data.references.filter(r=>{
-      const content=[data.groups[r.group],r.title,r.scope,r.question,r.owner,r.type].join(' ').toLowerCase();
+      const content=[data.groups[r.group],r.title,r.scope,r.question,r.owner,r.type,r.id].join(' ').toLowerCase();
       return (!$('group').value||r.group===$('group').value)&&terms.every(t=>content.includes(t));
     });
     $('matches').textContent=rows.length+' of '+data.references.length;
@@ -280,6 +353,12 @@ function start(data){
     libraryPage+=id==='library-next'?1:-1;
     filter();$('library').scrollIntoView();
   };
+  $('flight-extra').addEventListener('toggle',()=>{
+    if(!$('flight-extra').open){
+      const labels=[$('service'),$('space')].filter(s=>s.value!=='unknown').map(s=>s.selectedOptions[0].textContent);
+      $('flight-toggle').textContent=labels.length?labels.join(' · '):$('platform').value==='iss'?'ISS service & space jurisdiction':'Space activity jurisdiction';
+    }
+  });
   $('status').hidden=true;
   filter();
   load(params);

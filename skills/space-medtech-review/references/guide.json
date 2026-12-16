@@ -6,7 +6,8 @@
     "flight": "Stations & mission safety",
     "human": "Human factors",
     "test": "Environmental verification",
-    "research": "Human research"
+    "research": "Human research",
+    "space": "National space activities"
   },
   "flow": {
     "ultrasound": {
@@ -714,7 +715,9 @@
       "starlab": "Starlab (project)",
       "reef": "Orbital Reef (project)",
       "haven1": "Haven-1 (project)",
-      "haven2": "Haven-2 (project)"
+      "haven2": "Haven-2 (project)",
+      "shepard": "Blue Origin · New Shepard (suborbital, paused)",
+      "rider": "ESA · Space Rider (uncrewed project)"
     },
     "partner": {
       "unknown": "Not yet identified",
@@ -729,6 +732,13 @@
       "research": "Research involving people",
       "bench": "Equipment test only",
       "care": "Clinical use by crew"
+    },
+    "service": {
+      "unknown": "No service selected",
+      "axiom": "Axiom Space · private ISS mission",
+      "ice": "Space Applications Services · ICE Cubes",
+      "spacebd": "Space BD · Kibo i-SEEP (external)",
+      "dragon": "SpaceX · Cargo Dragon transport"
     }
   },
   "references": [
@@ -807,7 +817,7 @@
       "group": "flight",
       "type": "ISS program document",
       "title": "SSP 51721 · ISS safety requirements",
-      "scope": "The public record is the baseline edition. Confirm the controlled revision and requirements for this payload before relying on it.",
+      "scope": "Use the public ISS safety document to identify issues for discussion. Verify the relevant segment, current revision and applicable requirements with the assigned integrator.",
       "question": "Which hazards must be addressed for the proposed configuration, including batteries, loose parts and containment?",
       "owner": "ISS payload integrator",
       "url": "https://ntrs.nasa.gov/citations/20210009936"
@@ -837,7 +847,7 @@
       "group": "human",
       "type": "Agency standard",
       "title": "NASA-STD-3001 · Volumes 1 and 2",
-      "scope": "Volume 1 addresses crew health and care. Volume 2 addresses design and operations. NASA tailors applicability by program and procurement strategy.",
+      "scope": "Check whether the mission contract invokes NASA-STD-3001 and which provisions flow down to this equipment. ISS participation alone cannot establish applicability to every partner segment.",
       "question": "Which requirements flow into the contract, and how is performance by the intended operator assessed?",
       "owner": "Program human factors lead",
       "url": "https://www.nasa.gov/ochmo/human-spaceflight-and-aviation-standards/"
@@ -887,7 +897,7 @@
       "group": "research",
       "type": "Agency process",
       "title": "NASA IRB · Human subjects research",
-      "scope": "For NASA involvement, ask the responsible research office to determine oversight, including studies using identifiable data or specimens.",
+      "scope": "Confirm NASA involvement and the responsible ethics review with the sponsor. Other partner institutions may also require review.",
       "question": "What activities involve individuals or identifiable private data? Which institution is responsible for the determination?",
       "owner": "Research sponsor and NASA IRB as appropriate",
       "url": "https://www.nasa.gov/irb-submission-guidance/"
@@ -987,8 +997,8 @@
       "group": "flight",
       "type": "Program information",
       "title": "JAXA · Kibo handbook",
-      "scope": "Kibo is the Japanese Experiment Module on the ISS. Check current interface documents with the team.",
-      "question": "Which Kibo facility and payload interfaces suit this device and its operator?",
+      "scope": "Kibo is the Japanese Experiment Module on the ISS. Identify the rack and interfaces in the handbook, then obtain current requirements for the assigned facility.",
+      "question": "Which Kibo facility, crew tasks and equipment interfaces have been assigned to the experiment?",
       "owner": "Kibo utilization team",
       "url": "https://humans-in-space.jaxa.jp/kibouser/library/item/kibo_handbook_en.pdf"
     },
@@ -1035,12 +1045,12 @@
     {
       "id": "ROS",
       "group": "flight",
-      "type": "Station project · TASS reporting",
-      "title": "Russian Orbital Station · Chief designer interview",
-      "scope": "Planning reference only. Confirm project status, access and current requirements with the operator before relying on a proposed capability.",
+      "type": "Station project · Roscosmos",
+      "title": "Roscosmos · Russian Orbital Station project",
+      "scope": "This is the proposed Russian station. For research on the existing ISS Russian segment, select ISS and Roscosmos. Request a current schedule and payload interface package for the project.",
       "question": "Which station configuration and integration office would handle this project?",
       "owner": "Russian station program contact",
-      "url": "https://tass.com/science/2113799"
+      "url": "https://www.roscosmos.ru/tag/rossiyskaja-orbital_naja-stancija/"
     },
     {
       "id": "AXIOM",
@@ -1057,7 +1067,7 @@
       "group": "flight",
       "type": "Station project",
       "title": "Starlab · Payload handbook",
-      "scope": "Planning reference only. Confirm project status, access and current requirements with the operator before relying on a proposed capability.",
+      "scope": "The handbook presents several candidate research facilities, including human research and glovebox work. Confirm the facility, containment, power budget and revision agreed for this project.",
       "question": "Which handbook revision and technical interfaces apply to the proposed payload?",
       "owner": "Starlab payload team",
       "url": "https://starlab-space.com/wp-content/uploads/Starlab-Payload-Handbook-Main-file-.pdf"
@@ -1247,10 +1257,10 @@
       "group": "market",
       "type": "Global directory",
       "title": "WHO · Global atlas of medical devices",
-      "scope": "Country profiles provide starting points. Coverage varies and this directory does not establish local law.",
+      "scope": "Background only. The 2022 country profiles can help identify authorities. Verify all current rules independently.",
       "question": "Who regulates devices in this location and where are the current local rules published?",
       "owner": "Local regulatory lead",
-      "url": "https://www.who.int/teams/health-product-and-policy-standards/assistive-and-medical-technology/medical-devices/global-atlas-of-medical-devices"
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/medical-devices/global-atlas-of-medical-devices"
     },
     {
       "id": "CNMAKE",
@@ -1801,6 +1811,2106 @@
       "question": "Which manufacturing sites and quality records are covered by the chosen conformity route?",
       "owner": "UK · manufacturer and quality lead",
       "url": "https://www.gov.uk/guidance/medical-devices-how-to-comply-with-the-legal-requirements"
+    },
+    {
+      "id": "SPACE_DZ",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Algeria · Space Activities Law 19-06",
+      "scope": "Identify any Algerian space activity and the entity responsible for seeking authorization.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Algeria · mission legal lead",
+      "url": "https://www.joradp.dz/FTP/jo-francais/2019/F2019047.pdf#page=17",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Algeria"
+    },
+    {
+      "id": "SPACE_AR",
+      "group": "space",
+      "type": "Registration instrument",
+      "title": "Argentina · Decree 125/1995 · national registry",
+      "scope": "Ask whether the operator registers the vehicle or a separately deployed object.",
+      "question": "Who is responsible for any registry entry for this mission?",
+      "owner": "Argentina · mission legal lead",
+      "url": "https://www.boletinoficial.gob.ar/detalleAviso/primera/7152296/19950725?busqueda=1",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Argentina"
+    },
+    {
+      "id": "SPACE_AM",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Armenia · Space-related Activities Act HO-152-N",
+      "scope": "Identify the organization conducting the activity and verify its licensing position.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Armenia · mission legal lead",
+      "url": "https://www.arlis.am/DocumentView.aspx?DocID=140629",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Armenia"
+    },
+    {
+      "id": "SPACE_AU",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Australia · Space (Launches and Returns) Act 2018",
+      "scope": "Separate launch from return and overseas arrangements. Ask which permit holder covers the payload at each handover.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Australia · mission legal lead",
+      "url": "https://www.legislation.gov.au/Details/C2019C00246",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Australia"
+    },
+    {
+      "id": "SPACE_AT",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Austria · Outer Space Act",
+      "scope": "Review authorization and registration with the Austrian operator, including any transfer of control.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Austria · mission legal lead",
+      "url": "https://www.unoosa.org/documents/doc/spacelaw/national/Austrian_Outer_Space_Act_Inofficial_English_Translation_07_June_2022.docx",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Austria"
+    },
+    {
+      "id": "SPACE_AZ",
+      "group": "space",
+      "type": "Institutional background",
+      "title": "Azerbaijan · Azercosmos charter",
+      "scope": "Use the agency mandate to identify a contact. Obtain the applicable activity rules separately.",
+      "question": "Which authority can confirm the current rules and approvals for this operation?",
+      "owner": "Azerbaijan · mission legal lead",
+      "url": "https://api.azercosmos.az/files/nizamname.pdf",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Azerbaijan"
+    },
+    {
+      "id": "SPACE_BY",
+      "group": "space",
+      "type": "Institutional background",
+      "title": "Belarus · Presidential Decree 609 of 2004",
+      "scope": "This older institutional reference needs current confirmation of the competent body.",
+      "question": "Which authority can confirm the current rules and approvals for this operation?",
+      "owner": "Belarus · mission legal lead",
+      "url": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Belarus",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Belarus"
+    },
+    {
+      "id": "SPACE_BE",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Belgium · Space activities law of 2005",
+      "scope": "Identify who directs the flight operations and whether Belgium supervises that activity.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Belgium · mission legal lead",
+      "url": "https://www.belspo.be/belspo/space/doc/beLaw/Loi_en.pdf#page=3",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Belgium"
+    },
+    {
+      "id": "SPACE_BR",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Brazil · Law 14.946 of 2024",
+      "scope": "Map operator, launch and space activities before identifying the applicable Brazilian authorization.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Brazil · mission legal lead",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14946.htm",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Brazil"
+    },
+    {
+      "id": "SPACE_CA",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Canada · Civil International Space Station Agreement Implementation Act",
+      "scope": "For a Canadian ISS project, confirm scope with CSA and identify the partner responsible for the hardware.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Canada · mission legal lead",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/C-31.3/FullText.html",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Canada"
+    },
+    {
+      "id": "SPACE_CN",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "China · Civil space launch project licensing",
+      "scope": "Ask the mission organizer which launch permission covers the project. Tiangong utilization is a separate decision.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "China · mission legal lead",
+      "url": "https://gjzwfw.www.gov.cn/fwmh/item/v3/item_1110000000001922XJ1000161007000.do",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=China"
+    },
+    {
+      "id": "SPACE_CO",
+      "group": "space",
+      "type": "Institutional background",
+      "title": "Colombia · Decree 2442 of 2006",
+      "scope": "The commission decree identifies coordination functions. Verify the current authority for the activity.",
+      "question": "Which authority can confirm the current rules and approvals for this operation?",
+      "owner": "Colombia · mission legal lead",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=66645",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Colombia"
+    },
+    {
+      "id": "SPACE_CR",
+      "group": "space",
+      "type": "Registration instrument",
+      "title": "Costa Rica · Law 9770 · registry of space objects",
+      "scope": "Ask which entity files the registration and whether an attached experiment has a separate identity.",
+      "question": "Who is responsible for any registry entry for this mission?",
+      "owner": "Costa Rica · mission legal lead",
+      "url": "https://www.pgrweb.go.cr/scij/Busqueda/Normativa/Normas/nrm_texto_completo.aspx?param1=NRTC&nValor1=1&nValor2=90186&nValor3=118666&strTipM=TC",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Costa%20Rica"
+    },
+    {
+      "id": "SPACE_DJ",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Djibouti · Decree 2023-209 · authorization of space operations",
+      "scope": "Ask the operator which authorization procedure covers its role.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Djibouti · mission legal lead",
+      "url": "https://www.journalofficiel.dj/texte-juridique/decret-n2023-209-pr-mensur-fixant-la-procedure-dautorisation-doperations-de-lancement-ou-de-guidage-dobjets-spatiaux/",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Djibouti"
+    },
+    {
+      "id": "SPACE_DK",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Denmark · Danish Outer Space Act 409 of 2016",
+      "scope": "Confirm which operator has control and handles authorization and registration.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Denmark · mission legal lead",
+      "url": "https://ufsn.dk/media/xragv1p5/outer-space-act.pdf",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Denmark"
+    },
+    {
+      "id": "SPACE_EC",
+      "group": "space",
+      "type": "Institutional background",
+      "title": "Ecuador · Executive Decree 1246 · space institute",
+      "scope": "This historical institutional record does not identify a current permit issuer. Verify the successor authority.",
+      "question": "Which authority can confirm the current rules and approvals for this operation?",
+      "owner": "Ecuador · mission legal lead",
+      "url": "https://www.gob.ec/sites/default/files/regulations/2018-10/ANEXO%20R.%20OFICIAL%20759%20DECRETO%201246%20CREACI%C3%93N%20IEE%2002-08-2012.pdf",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Ecuador"
+    },
+    {
+      "id": "SPACE_FI",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Finland · Act on Space Activities 63/2018",
+      "scope": "Review the operator and control location before identifying authorization and reporting duties.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Finland · mission legal lead",
+      "url": "https://tem.fi/documents/1410877/3227301/Act+on+Space+Activities/",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Finland"
+    },
+    {
+      "id": "SPACE_FR",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "France · Space Operations Act 2008-518",
+      "scope": "Identify who controls launch, orbital operations and return. Request the applicable technical rules from the operator.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "France · mission legal lead",
+      "url": "https://www.legifrance.gouv.fr/loda/id/LEGITEXT000018939303/",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=France"
+    },
+    {
+      "id": "SPACE_DE",
+      "group": "space",
+      "type": "Institutional background",
+      "title": "Germany · Delegation of space responsibilities",
+      "scope": "Use the statutory assignment of responsibilities to identify the relevant public body. Confirm any mission-specific controls separately.",
+      "question": "Which authority can confirm the current rules and approvals for this operation?",
+      "owner": "Germany · mission legal lead",
+      "url": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/germany/raueg_1998G.html",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Germany"
+    },
+    {
+      "id": "SPACE_GH",
+      "group": "space",
+      "type": "Policy or programme",
+      "title": "Ghana · Ghana Space Policy",
+      "scope": "Obtain current implementation rules and the name of the agency handling access.",
+      "question": "Which binding instruments implement this policy for the proposed activity?",
+      "owner": "Ghana · mission legal lead",
+      "url": "https://astro.unoosa.org/astro/uploads/res/definitions/law/data/ghana-space-policy_html/Ghana_Space_Policy-17_24.10.24.pdf",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Ghana"
+    },
+    {
+      "id": "SPACE_ID",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Indonesia · Law 21 of 2013 on Space Activities",
+      "scope": "Clarify which activity LAPAN or its successor authority oversees and who operates the spacecraft.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Indonesia · mission legal lead",
+      "url": "https://www.unoosa.org/documents/pdf/spacelaw/national/UU_Nomor_21_Tahun_2013.pdf",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Indonesia"
+    },
+    {
+      "id": "SPACE_IT",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Italy · Law 89 of 2025 · space economy",
+      "scope": "Check authorization of the operator and whether foreign permissions are recognized for the planned activity.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Italy · mission legal lead",
+      "url": "https://www.gazzettaufficiale.it/eli/id/2025/06/24/25G00095/sg",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Italy"
+    },
+    {
+      "id": "SPACE_JP",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Japan · Space Activities Act · launch and spacecraft control",
+      "scope": "Separate the launch provider and spacecraft controller from the user of a Kibo experiment slot. Check the applicable licensing scope with the operator.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Japan · mission legal lead",
+      "url": "https://astro.unoosa.org/astro/en/national-law-details-page.html?page=/definitions/law/data/japan_-_act_no._76.html",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Japan"
+    },
+    {
+      "id": "SPACE_KZ",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Kazakhstan · Space Activities Law 528-IV",
+      "scope": "Identify launch site, operator and any international arrangements governing access to the facility.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Kazakhstan · mission legal lead",
+      "url": "https://www.unoosa.org/documents/pdf/spacelaw/national/kazakhstan/528-IV_2012-01-06E.pdf",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Kazakhstan"
+    },
+    {
+      "id": "SPACE_KE",
+      "group": "space",
+      "type": "Policy or programme",
+      "title": "Kenya · Kenya Space Policy 2015",
+      "scope": "Verify later instruments and current Kenya Space Agency arrangements before assigning any approval.",
+      "question": "Which binding instruments implement this policy for the proposed activity?",
+      "owner": "Kenya · mission legal lead",
+      "url": "https://www.unoosa.org/documents/pdf/spacelaw/national/Kenya_Space_Policy-_Signed.pdf",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Kenya"
+    },
+    {
+      "id": "SPACE_LI",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Liechtenstein · Space Act of 2023",
+      "scope": "Review authorization and registry duties with the entity controlling the object.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Liechtenstein · mission legal lead",
+      "url": "https://gesetze.li/konso/2023443000?search_text=wrg&search_loc=text&lrnr=&lgblid_von=&observe_date=18.02.2024",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Liechtenstein"
+    },
+    {
+      "id": "SPACE_LU",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Luxembourg · Space Activities Law of 15 December 2020",
+      "scope": "Check the operator, place of establishment and any planned transfer of space activities.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Luxembourg · mission legal lead",
+      "url": "https://legilux.public.lu/eli/etat/leg/loi/2020/12/15/a1086/jo",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Luxembourg"
+    },
+    {
+      "id": "SPACE_NA",
+      "group": "space",
+      "type": "Policy or programme",
+      "title": "Namibia · Space Science and Technology Policy 2021",
+      "scope": "Confirm whether an implementing rule or mission agreement governs the proposed work.",
+      "question": "Which binding instruments implement this policy for the proposed activity?",
+      "owner": "Namibia · mission legal lead",
+      "url": "https://astro.unoosa.org/astro/uploads/res/definitions/law/data/namibia---space-sandt-policy_html/NCRST_Policy_Book_02.06.2021.pdf",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Namibia"
+    },
+    {
+      "id": "SPACE_NL",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Netherlands · Space Activities Act and registry",
+      "scope": "Ask where command is exercised and who maintains any operator licence and registry entry.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Netherlands · mission legal lead",
+      "url": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/netherlands/space_activities_actE.html",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Netherlands"
+    },
+    {
+      "id": "SPACE_NZ",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "New Zealand · Outer Space and High-altitude Activities Act 2017",
+      "scope": "Ask about a payload permit independently of the launch licence. Identify overseas activity and the person responsible for the payload.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "New Zealand · mission legal lead",
+      "url": "https://www.legislation.govt.nz/act/public/2017/0029/latest/DLM6966275.html?src=qs",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=New%20Zealand"
+    },
+    {
+      "id": "SPACE_NG",
+      "group": "space",
+      "type": "Institutional background",
+      "title": "Nigeria · NASRDA Act 2010",
+      "scope": "Use the agency mandate to identify who can confirm current licensing and registration rules.",
+      "question": "Which authority can confirm the current rules and approvals for this operation?",
+      "owner": "Nigeria · mission legal lead",
+      "url": "https://www.unoosa.org/documents/pdf/spacelaw/national/NASRDA_ACT_2010.pdf",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Nigeria"
+    },
+    {
+      "id": "SPACE_NO",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Norway · Space Act 128 of 2025",
+      "scope": "Check the current authorization regime, commencement and transitional arrangements with the supervisory authority.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Norway · mission legal lead",
+      "url": "https://www.regjeringen.no/no/aktuelt/offisielt-fra-statsrad-22.-desember-2025/id3144030/",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Norway"
+    },
+    {
+      "id": "SPACE_PK",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Pakistan · Pakistan Space Activities Rules 2024",
+      "scope": "Ask the operator which authorization and registration steps it handles through PSARB.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Pakistan · mission legal lead",
+      "url": "https://psarb.gov.pk/assets/client/pdf/6943-23-Ex-II-National%20Command%20Authority.pdf#page=1",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Pakistan"
+    },
+    {
+      "id": "SPACE_PE",
+      "group": "space",
+      "type": "Registration instrument",
+      "title": "Peru · National registry of space objects",
+      "scope": "Verify registration responsibilities for the vehicle and any separately operated instrument.",
+      "question": "Who is responsible for any registry entry for this mission?",
+      "owner": "Peru · mission legal lead",
+      "url": "https://cdn.www.gob.pe/uploads/document/file/177773/178920_DS_20008_2016.pdf20180802-3903-bb2l91.pdf",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Peru"
+    },
+    {
+      "id": "SPACE_PH",
+      "group": "space",
+      "type": "Institutional background",
+      "title": "Philippines · Philippine Space Act 11363",
+      "scope": "PhilSA’s mandate identifies a national entry point. Verify any operational permission separately.",
+      "question": "Which authority can confirm the current rules and approvals for this operation?",
+      "owner": "Philippines · mission legal lead",
+      "url": "https://www.officialgazette.gov.ph/2019/08/08/republic-act-no-11363/",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Philippines"
+    },
+    {
+      "id": "SPACE_PL",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Poland · Space Activities Act of 13 February 2026",
+      "scope": "Check commencement, implementing measures and the responsibilities of the operator before assigning filings.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Poland · mission legal lead",
+      "url": "https://eli.gov.pl/eli/DU/2026/465/ogl/pol",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Poland"
+    },
+    {
+      "id": "SPACE_PT",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Portugal · Decree-Law 16/2019 as amended",
+      "scope": "Confirm which activity is licensed, how the operator registers it and which authority handles the application.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Portugal · mission legal lead",
+      "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2019-840258296",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Portugal"
+    },
+    {
+      "id": "SPACE_KR",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "South Korea · Space Development Promotion Act",
+      "scope": "Check launch approval and object registration with the Korean operator. Confirm amendments and agency responsibilities.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "South Korea · mission legal lead",
+      "url": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/republic_of_korea/space_development_promotions_actE.html",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Republic%20of%20Korea"
+    },
+    {
+      "id": "SPACE_RU",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Russia · Law 5663-I on Space Activities",
+      "scope": "Check the licensed activity and contracting organization. The Russian ISS segment has a separate experiment preparation process.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Russia · mission legal lead",
+      "url": "https://astro.unoosa.org/astro/uploads/res/definitions/law/data/rf-5663-i_html/Law_On_Space_Activities_dated_20.08.1993_No._5663-I.pdf",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Russian%20Federation"
+    },
+    {
+      "id": "SPACE_ZA",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "South Africa · Space Affairs Act 84 of 1993",
+      "scope": "Confirm amended licence and oversight provisions with the South African Council for Space Affairs.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "South Africa · mission legal lead",
+      "url": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/south_africa/space_affairs_act_1993E.html",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=South%20Africa"
+    },
+    {
+      "id": "SPACE_SK",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Slovakia · Space Activities Act 378/2024",
+      "scope": "Identify the responsible operator and check the proposed activity against national authorization provisions.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Slovakia · mission legal lead",
+      "url": "https://astro.unoosa.org/astro/uploads/res/definitions/law/data/slovakia-act_no_378_html/ACT_Regulation_of_Space_Activities_English_version.pdf",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Slovakia"
+    },
+    {
+      "id": "SPACE_SI",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Slovenia · Space Activities Act · ZVDej",
+      "scope": "Confirm who applies for authorization and supplies space object registration details.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Slovenia · mission legal lead",
+      "url": "https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2022-01-0831?sop=2022-01-0831",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Slovenia"
+    },
+    {
+      "id": "SPACE_ES",
+      "group": "space",
+      "type": "Registration instrument",
+      "title": "Spain · Royal Decree 278/1995 · registry",
+      "scope": "Identify who provides registry information if equipment becomes an independently deployed space object.",
+      "question": "Who is responsible for any registry entry for this mission?",
+      "owner": "Spain · mission legal lead",
+      "url": "https://www.boe.es/buscar/pdf/1995/BOE-A-1995-6058-consolidado.pdf",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Spain"
+    },
+    {
+      "id": "SPACE_SE",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Sweden · Act on Space Activities 1982:963",
+      "scope": "Ask the Swedish operator about permission for each activity and the territorial reach of the current law.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Sweden · mission legal lead",
+      "url": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/sweden/act_on_space_activities_1982E.html",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Sweden"
+    },
+    {
+      "id": "SPACE_TN",
+      "group": "space",
+      "type": "Institutional background",
+      "title": "Tunisia · Law 88-83 · mapping and remote sensing",
+      "scope": "This institutional instrument concerns remote sensing. Obtain separate authority guidance for human spaceflight.",
+      "question": "Which authority can confirm the current rules and approvals for this operation?",
+      "owner": "Tunisia · mission legal lead",
+      "url": "https://extwprlegs1.fao.org/docs/pdf/tun93237.pdf",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Tunisia"
+    },
+    {
+      "id": "SPACE_TR",
+      "group": "space",
+      "type": "Institutional background",
+      "title": "Türkiye · Presidential Decree establishing the Turkish Space Agency",
+      "scope": "Confirm the agency contact and request any mission-specific activity rules.",
+      "question": "Which authority can confirm the current rules and approvals for this operation?",
+      "owner": "Türkiye · mission legal lead",
+      "url": "https://mevzuat.gov.tr/MevzuatMetin/19.5.23.pdf",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=T%C3%BCrkiye"
+    },
+    {
+      "id": "SPACE_UA",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Ukraine · 1996 space legislation · historical text",
+      "scope": "Confirm current amendments, responsible entities and applicable permissions with the competent authority.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Ukraine · mission legal lead",
+      "url": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/ukraine/ordinance_on_space_activity_1996E.html",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Ukraine"
+    },
+    {
+      "id": "SPACE_GB",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "United Kingdom · Space Industry Act 2018",
+      "scope": "Identify licensed activities and whether the Outer Space Act also needs consideration for overseas operations.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "United Kingdom · mission legal lead",
+      "url": "https://www.legislation.gov.uk/ukpga/2018/5/contents/2018-11-26",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=United%20Kingdom%20of%20Great%20Britain%20and%20Northern%20Ireland"
+    },
+    {
+      "id": "SPACE_US",
+      "group": "space",
+      "type": "Agency guidance",
+      "title": "United States · FAA payload review · 14 CFR 450.43",
+      "scope": "Confirm the launch or reentry operator’s payload review, any exceptions and separate agency responsibilities. An FAA review does not clear a clinical protocol.",
+      "question": "Which authorization covers the proposed activity and who holds it?",
+      "owner": "United States · mission legal lead",
+      "url": "https://www.faa.gov/space/licenses/payload_reviews",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=United%20States%20of%20America"
+    },
+    {
+      "id": "SPACE_UZ",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Uzbekistan · Law on Space Activities",
+      "scope": "Identify the operator and confirm the applicable authorization and supervisory roles under current implementing rules.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Uzbekistan · mission legal lead",
+      "url": "https://www.unoosa.org/documents/doc/spacelaw/national/Uzbekistan_Law_on_Space_Activities_unofficial_translation.docx",
+      "catalogue": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/nationalspacelaw/index.html#:~:text=Uzbekistan"
+    },
+    {
+      "id": "SPACE_IN",
+      "group": "space",
+      "type": "Agency guidance",
+      "title": "India · IN-SPACe authorization norms under Indian Space Policy 2023",
+      "scope": "Identify who applies for authorization, the role of the Indian entity and whether that route covers each proposed activity.",
+      "question": "Which authorization covers the proposed activity and who holds it?",
+      "owner": "India · mission legal lead",
+      "url": "https://www.inspace.gov.in/sys_attachment.do?sys_id=5d532e37877102503b0f0d060cbb35cf&sysparm_viewer_id=467b1e9a87cd3550de76a8660cbb35d0&sysparm_viewer_table=kb_knowledge#page=3"
+    },
+    {
+      "id": "SPACE_AE",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "United Arab Emirates · Cabinet Resolution 203 of 2025",
+      "scope": "Confirm which space activity or related activity is authorized and the scope of the operator’s authorization.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "United Arab Emirates · mission legal lead",
+      "url": "https://uaelegislation.gov.ae/en/legislations/3990"
+    },
+    {
+      "id": "SPACE_TW",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Taiwan · Space Development Act",
+      "scope": "Identify the entity responsible for launch and vehicle registrations. Do not infer these duties solely from manufacturing in Taiwan.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Taiwan · mission legal lead",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160078"
+    },
+    {
+      "id": "SPACE_CH",
+      "group": "space",
+      "type": "Proposal or consultation",
+      "title": "Switzerland · Swiss space legislation project",
+      "scope": "Check the legislative status, commencement and any transitional provisions with the federal authority.",
+      "question": "Has the proposal entered into force, and what currently governs the activity?",
+      "owner": "Switzerland · mission legal lead",
+      "url": "https://www.swiss-space-law.admin.ch/en/objectives-and-guidelines-for-future-legislation-on-space-operations"
+    },
+    {
+      "id": "SPACE_SG",
+      "group": "space",
+      "type": "Agency guidance",
+      "title": "Singapore · Guidelines for Singapore-related space activities",
+      "scope": "Determine whether the operator or object has a Singapore connection. Confirm applicable legislation separately.",
+      "question": "Which authorization covers the proposed activity and who holds it?",
+      "owner": "Singapore · mission legal lead",
+      "url": "https://www.space.gov.sg/files/V2_2024_05_Guidelines_for_Singapore_related_Space_Activities.pdf#page=1"
+    },
+    {
+      "id": "SPACE_IL",
+      "group": "space",
+      "type": "Institutional background",
+      "title": "Israel · Israel Space Agency · civil programme",
+      "scope": "Identify the programme sponsor and obtain the relevant regulatory and operator contacts separately.",
+      "question": "Which authority can confirm the current rules and approvals for this operation?",
+      "owner": "Israel · mission legal lead",
+      "url": "https://www.space.gov.il/en/about"
+    },
+    {
+      "id": "SPACE_MY",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Malaysia · Malaysian Space Board Act 2022 · Act 834",
+      "scope": "Check activity, permit or licence scope and the current implementing regulations with the Malaysian Space Board.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Malaysia · mission legal lead",
+      "url": "https://www.mysa.gov.my/siaran-media-akta-lembaga-angkasa-malaysia-2022-akta-834/"
+    },
+    {
+      "id": "SPACE_MX",
+      "group": "space",
+      "type": "Institutional background",
+      "title": "Mexico · Mexican Space Agency creation law · historical",
+      "scope": "Verify the current successor body and governing instruments before approaching an agency.",
+      "question": "Which authority can confirm the current rules and approvals for this operation?",
+      "owner": "Mexico · mission legal lead",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf_mov/Ley_que_crea_la_Agencia_Espacial_Mexicana.pdf#page=2"
+    },
+    {
+      "id": "SPACE_EG",
+      "group": "space",
+      "type": "Institutional background",
+      "title": "Egypt · Egyptian Space Agency · Law 3 of 2018",
+      "scope": "The agency presentation describes its founding law. Verify the programme and applicable operational requirements.",
+      "question": "Which authority can confirm the current rules and approvals for this operation?",
+      "owner": "Egypt · mission legal lead",
+      "url": "https://www.unoosa.org/documents/pdf/psa/activities/2019/UNJordanWorkshop/Presentations/1.10_OS-UN-J-25-3-2019-f.pdf#page=7"
+    },
+    {
+      "id": "SPACE_SA",
+      "group": "space",
+      "type": "Proposal or consultation",
+      "title": "Saudi Arabia · CST space-sector consultation",
+      "scope": "A consultation is a proposal. Check for an adopted instrument and operator authorization before relying on it.",
+      "question": "Has the proposal entered into force, and what currently governs the activity?",
+      "owner": "Saudi Arabia · mission legal lead",
+      "url": "https://www.cst.gov.sa/en/media-center/news/CST-Published-a-Public-Consultation-on-the-Space-Sector-Regulations-and-Guidelines-Document-Dec"
+    },
+    {
+      "id": "SPACE_TH",
+      "group": "space",
+      "type": "Proposal or consultation",
+      "title": "Thailand · GISTDA · space affairs legislative project",
+      "scope": "Confirm enactment and effective dates before treating any provision as binding.",
+      "question": "Has the proposal entered into force, and what currently governs the activity?",
+      "owner": "Thailand · mission legal lead",
+      "url": "https://gistda.or.th/about/space-act/"
+    },
+    {
+      "id": "SPACE_IR",
+      "group": "space",
+      "type": "Proposal or consultation",
+      "title": "Iran · National statement to the UN on space legislation",
+      "scope": "This statement discusses draft legislation. Verify whether an enacted law supersedes it.",
+      "question": "Has the proposal entered into force, and what currently governs the activity?",
+      "owner": "Iran · mission legal lead",
+      "url": "https://www.unoosa.org/documents/pdf/copuos/lsc/2022/Statements/1AprAM/Item8/8_IRAN_ver.1_1_April_AM.pdf#page=3"
+    },
+    {
+      "id": "SPACE_VN",
+      "group": "space",
+      "type": "Policy or programme",
+      "title": "Vietnam · Space technology strategy to 2030",
+      "scope": "Identify the competent body and request any subsequent authorizing legislation.",
+      "question": "Which binding instruments implement this policy for the proposed activity?",
+      "owner": "Vietnam · mission legal lead",
+      "url": "https://www.unoosa.org/documents/pdf/copuos/lsc/2025/Statements/Monday5PM/3_Viet_Nam.pdf#page=1"
+    },
+    {
+      "id": "SPACE_BD",
+      "group": "space",
+      "type": "Institutional background",
+      "title": "Bangladesh · SPARRSO · national programme",
+      "scope": "Confirm whether the research organization or another authority handles the proposed mission.",
+      "question": "Which authority can confirm the current rules and approvals for this operation?",
+      "owner": "Bangladesh · mission legal lead",
+      "url": "https://mod.gov.bd/pages/static-pages/6940329a35ce18e1c055f384"
+    },
+    {
+      "id": "SPACE_CL",
+      "group": "space",
+      "type": "Policy or programme",
+      "title": "Chile · National space policy · Decree 30",
+      "scope": "Identify the implementing authority and confirm current operational rules.",
+      "question": "Which binding instruments implement this policy for the proposed activity?",
+      "owner": "Chile · mission legal lead",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=1215119"
+    },
+    {
+      "id": "SPACE_RO",
+      "group": "space",
+      "type": "Registration instrument",
+      "title": "Romania · Accession to the Registration Convention",
+      "scope": "Confirm which authority maintains the national register and handles any filings for this object.",
+      "question": "Who is responsible for any registry entry for this mission?",
+      "owner": "Romania · mission legal lead",
+      "url": "https://rosa.ro/docs/legislatie/Legea_380_28.12.2022_ConventieObiecteSpatiale.pdf#page=1"
+    },
+    {
+      "id": "SPACE_GR",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Greece · Space activities authorization and registry",
+      "scope": "Ask the operator which national authority reviews permission and registration.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Greece · mission legal lead",
+      "url": "https://ypen.gov.gr/wp-content/uploads/2020/11/%CE%A6%CE%95%CE%9A-%CE%91_200_2017.pdf#page=2"
+    },
+    {
+      "id": "SPACE_EE",
+      "group": "space",
+      "type": "Treaty reference",
+      "title": "Estonia · Outer Space Treaty · Estonian publication",
+      "scope": "Article VIII addresses jurisdiction and control. Ask which state registered the relevant object and verify Estonia’s domestic rules separately.",
+      "question": "Which domestic provisions implement the relevant treaty obligations?",
+      "owner": "Estonia · mission legal lead",
+      "url": "https://www.riigiteataja.ee/akt/13321129.pdf#page=2"
+    },
+    {
+      "id": "SPACE_CZ",
+      "group": "space",
+      "type": "Policy or programme",
+      "title": "Czechia · National Space Plan 2026–2032",
+      "scope": "The transport ministry describes programme priorities. Confirm contracting and regulatory routes separately.",
+      "question": "Which binding instruments implement this policy for the proposed activity?",
+      "owner": "Czechia · mission legal lead",
+      "url": "https://md.gov.cz/Media/Media-a-tiskove-zpravy/Ceska-republika-posiluje-svou-roli-v-Evropske-kosm"
+    },
+    {
+      "id": "SPACE_IE",
+      "group": "space",
+      "type": "Policy or programme",
+      "title": "Ireland · Irish space enterprise programme",
+      "scope": "Ask which national body and ESA programme support the project and obtain any applicable regulatory directions.",
+      "question": "Which binding instruments implement this policy for the proposed activity?",
+      "owner": "Ireland · mission legal lead",
+      "url": "https://enterprise.gov.ie/en/news-and-events/department-news/2026/september/20260910.html"
+    },
+    {
+      "id": "SPACE_HU",
+      "group": "space",
+      "type": "Policy or programme",
+      "title": "Hungary · Space strategy and HUNOR programme",
+      "scope": "HUNOR identifies a national research route. Confirm sponsor selection and integration requirements for the specific mission.",
+      "question": "Which binding instruments implement this policy for the proposed activity?",
+      "owner": "Hungary · mission legal lead",
+      "url": "https://hunor.gov.hu/index.php/en/the-hunor-mission/"
+    },
+    {
+      "id": "SPACE_LV",
+      "group": "space",
+      "type": "Policy or programme",
+      "title": "Latvia · Space Strategy 2021–2027",
+      "scope": "Confirm the programme lead and any implementing licensing or registration requirements.",
+      "question": "Which binding instruments implement this policy for the proposed activity?",
+      "owner": "Latvia · mission legal lead",
+      "url": "https://www.izm.gov.lv/en/space-strategy-latvia-2021-2027"
+    },
+    {
+      "id": "SPACE_LT",
+      "group": "space",
+      "type": "Policy or programme",
+      "title": "Lithuania · National space policy",
+      "scope": "Identify the ministry or implementing body and verify which permissions apply to the operator.",
+      "question": "Which binding instruments implement this policy for the proposed activity?",
+      "owner": "Lithuania · mission legal lead",
+      "url": "https://eimin.lrv.lt/en/sector-activities/innovation/space-policy/"
+    },
+    {
+      "id": "SPACE_BG",
+      "group": "space",
+      "type": "Policy or programme",
+      "title": "Bulgaria · Ministry of Innovation and Growth · space policy",
+      "scope": "Confirm the national point of contact and the rules of the specific European or domestic programme.",
+      "question": "Which binding instruments implement this policy for the proposed activity?",
+      "owner": "Bulgaria · mission legal lead",
+      "url": "https://www.mig.government.bg/policies-and-strategies/space-policy/?lang=en"
+    },
+    {
+      "id": "SPACE_HR",
+      "group": "space",
+      "type": "Institutional background",
+      "title": "Croatia · ESA · Croatian cooperation agreement",
+      "scope": "This programme reference explains ESA participation. Obtain domestic law and contract terms separately.",
+      "question": "Which authority can confirm the current rules and approvals for this operation?",
+      "owner": "Croatia · mission legal lead",
+      "url": "https://www.esa.int/About_Us/Corporate_news/Croatia_to_become_12th_ESA_European_Cooperating_State"
+    },
+    {
+      "id": "SPACE_CY",
+      "group": "space",
+      "type": "Space legislation",
+      "title": "Cyprus · Space Law 93(I)/2023",
+      "scope": "Confirm which space activity, operator and registration obligations fall under the Cypriot legislation.",
+      "question": "Which operator, activity and territory bring this mission within the scope of the current law?",
+      "owner": "Cyprus · mission legal lead",
+      "url": "https://www.gov.cy/dmrid-dec/en/documents/the-space-law-of-2023/"
+    },
+    {
+      "id": "SPACE_MT",
+      "group": "space",
+      "type": "Proposal or consultation",
+      "title": "Malta · Space strategy and proposed legal framework",
+      "scope": "Ask the ministry for the adopted text and verify commencement before relying on the proposal.",
+      "question": "Has the proposal entered into force, and what currently governs the activity?",
+      "owner": "Malta · mission legal lead",
+      "url": "https://departmentofinformation.gov.mt/press-release/2026/pr262040-0"
+    },
+    {
+      "id": "MD_JP_F",
+      "group": "quality",
+      "type": "National regulatory reference",
+      "title": "Japan · PMDA · QMS Ordinance 169",
+      "scope": "Map the proposed site and product family to the current Japanese manufacturing and quality control requirements and any inspection scope.",
+      "question": "Which entity is the legal manufacturer and which site records cover this version?",
+      "owner": "Japan · quality lead",
+      "url": "https://www.pmda.go.jp/english/review-services/regulatory-info/0004.html"
+    },
+    {
+      "id": "MD_KR_M",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "South Korea · MFDS · approval process",
+      "scope": "Review class, equivalence and which notification, certification or approval route applies. Check clinical data needs for the new use.",
+      "question": "Which product version, risk class and local entity does this filing cover?",
+      "owner": "South Korea · regulatory lead",
+      "url": "https://www.mfds.go.kr/eng/wpge/m_39/denofile.do"
+    },
+    {
+      "id": "MD_KR_SF",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "South Korea · Medical Devices Act · Articles 6 and 10",
+      "scope": "Review the manufacturing business and product permissions separately from clinical trial plan approval. Verify exceptions and the current Korean text.",
+      "question": "Which site permissions and study approvals need separate confirmation?",
+      "owner": "South Korea · study sponsor",
+      "url": "https://elaw.klri.re.kr/eng_mobile/viewer.do?hseq=69923&key=36&type=part"
+    },
+    {
+      "id": "MD_AU_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Australia · TGA · Australian Regulatory Guidelines for Medical Devices",
+      "scope": "Define the Australian sponsor and manufacturer, the classification and evidence for inclusion in the ARTG. Check any exemption separately.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Australia · regulatory lead",
+      "url": "https://www.tga.gov.au/products/medical-devices/overview/australian-regulatory-guidelines-medical-devices-argmd"
+    },
+    {
+      "id": "MD_AU_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Australia · TGA · clinical trial notification",
+      "scope": "For an unapproved device or use, check CTN eligibility, the alternative CTA route and ethics review with the sponsor.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Australia · study sponsor",
+      "url": "https://www.tga.gov.au/products/unapproved-therapeutic-goods/access-pathways/clinical-trials/clinical-trial-notification-ctn-scheme"
+    },
+    {
+      "id": "MD_BR_M",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Brazil · ANVISA · medical devices",
+      "scope": "Check risk classification, notification or registration for this device, including the intended claim and local holder.",
+      "question": "Which product version, risk class and local entity does this filing cover?",
+      "owner": "Brazil · regulatory lead",
+      "url": "https://www.gov.br/anvisa/en/regulation-of-products/medical-devices"
+    },
+    {
+      "id": "MD_BR_F",
+      "group": "quality",
+      "type": "National regulatory reference",
+      "title": "Brazil · ANVISA · AFE",
+      "scope": "Check which establishment activities require authorization. Confirm manufacturing certification separately for the site and device.",
+      "question": "Which entity is the legal manufacturer and which site records cover this version?",
+      "owner": "Brazil · quality lead",
+      "url": "https://www.gov.br/pt-br/servicos/solicitar-autorizacao-de-funcionamento-afe-dispositivos-medicos"
+    },
+    {
+      "id": "MD_BR_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Brazil · ANVISA · clinical research",
+      "scope": "Identify which device investigation rules and submissions apply to the protocol and confirm review by the ethics system.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Brazil · study sponsor",
+      "url": "https://www.gov.br/anvisa/pt-br/setorregulado/regularizacao/produtos-para-saude/pesquisa-clinica"
+    },
+    {
+      "id": "MD_NZ_M",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "New Zealand · Medsafe · sponsor obligations",
+      "scope": "Identify the New Zealand sponsor and WAND notification duties. A database notification alone does not establish device approval.",
+      "question": "Which product version, risk class and local entity does this filing cover?",
+      "owner": "New Zealand · regulatory lead",
+      "url": "https://medsafe.govt.nz/Regulatory/devicesnew/3-6RegulatoryRequirements.asp"
+    },
+    {
+      "id": "MD_NZ_F",
+      "group": "quality",
+      "type": "National regulatory reference",
+      "title": "New Zealand · Medsafe · device definitions",
+      "scope": "Use the manufacturer and sponsor definitions to map the responsible organization when production is contracted out.",
+      "question": "Which entity is the legal manufacturer and which site records cover this version?",
+      "owner": "New Zealand · quality lead",
+      "url": "https://medsafe.govt.nz/Regulatory/devicesnew/1Definition.asp"
+    },
+    {
+      "id": "MD_NZ_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "New Zealand · Medsafe · clinical trials",
+      "scope": "Medsafe requests advance notice of device trials. Check the investigational supply route and ethics process independently.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "New Zealand · study sponsor",
+      "url": "https://www.medsafe.govt.nz/regulatory/devicesnew/13ConductingClinicalTrials.asp"
+    },
+    {
+      "id": "MD_AE_M",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "United Arab Emirates · Emirates Drug Establishment · device marketing authorization",
+      "scope": "Identify the applicant, product classification and registration documents for the intended device.",
+      "question": "Which product version, risk class and local entity does this filing cover?",
+      "owner": "United Arab Emirates · regulatory lead",
+      "url": "https://www.ede.gov.ae/en/w/issuance-of-marketing-authorization-for-a-medical-device"
+    },
+    {
+      "id": "MD_AE_F",
+      "group": "quality",
+      "type": "National regulatory reference",
+      "title": "United Arab Emirates · EDE · manufacturer registration",
+      "scope": "Verify which site registration, licensing evidence and manufacturing certificates the applicant needs.",
+      "question": "Which entity is the legal manufacturer and which site records cover this version?",
+      "owner": "United Arab Emirates · quality lead",
+      "url": "https://ede.gov.ae/en/w/registration-of-a-manufacturer-of-medical-products"
+    },
+    {
+      "id": "MD_AE_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "United Arab Emirates · MOHAP · clinical trial guidance",
+      "scope": "Check the study sponsor, investigation site and local ethics authority, including the rules of the relevant emirate.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "United Arab Emirates · study sponsor",
+      "url": "https://mohap.gov.ae/documents/20117/1212145/Guidelines%2Bfor%2BConducting%2BClinical%2BTrials%2Bwith%2BInvestigational%2BProducts%2Band%2BMedical%2BDevices%2B2017.pdf/7301299e-f866-b430-5476-a12e9f0865af?t=1739161871963#page=4"
+    },
+    {
+      "id": "MD_IL_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Israel · Ministry of Health · AMAR register",
+      "scope": "Check which device and manufacturer documents identify the product, registration holder and covered configurations. Verify site licensing separately.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Israel · regulatory lead",
+      "url": "https://www.gov.il/he/pages/amr-registration"
+    },
+    {
+      "id": "MD_IL_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Israel · Ministry of Health · Procedure 14",
+      "scope": "Determine the hospital Helsinki committee review and whether the investigation needs additional ministry approval.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Israel · study sponsor",
+      "url": "https://www.gov.il/he/pages/protocol-of-medical-research-involving-human-subjects?chapterindex=2"
+    },
+    {
+      "id": "MD_SG_M",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Singapore · HSA · product registration",
+      "scope": "Determine device class and product registration route before local supply. Review any exception against the actual intended use.",
+      "question": "Which product version, risk class and local entity does this filing cover?",
+      "owner": "Singapore · regulatory lead",
+      "url": "https://www.hsa.gov.sg/medical-devices/registration-of-medical-devices/register-your-device/overview/"
+    },
+    {
+      "id": "MD_SG_F",
+      "group": "quality",
+      "type": "National regulatory reference",
+      "title": "Singapore · HSA · dealer licensing",
+      "scope": "Check manufacturer, importer and wholesaler activities separately. Identify the quality system evidence for each licensed activity.",
+      "question": "Which entity is the legal manufacturer and which site records cover this version?",
+      "owner": "Singapore · quality lead",
+      "url": "https://www.hsa.gov.sg/medical-devices/manufacturing-import-and-supply/dealers-licence/apply/"
+    },
+    {
+      "id": "MD_SG_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Singapore · HSA · device clinical trials",
+      "scope": "Distinguish controls on clinical research materials from ethics and human biomedical research requirements.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Singapore · study sponsor",
+      "url": "https://www.hsa.gov.sg/medical-devices/tools-and-resources/clinical-trials/"
+    },
+    {
+      "id": "MD_SA_F",
+      "group": "quality",
+      "type": "National regulatory reference",
+      "title": "Saudi Arabia · SFDA · establishment requirements",
+      "scope": "Check the establishment activity and the evidence linking the manufacturer, local representative and licensed supply chain.",
+      "question": "Which entity is the legal manufacturer and which site records cover this version?",
+      "owner": "Saudi Arabia · quality lead",
+      "url": "https://sfda.gov.sa/sites/default/files/2025-03/MDS-REQ%209_En_V2.pdf#page=8"
+    },
+    {
+      "id": "MD_SA_M",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Saudi Arabia · SFDA · MDS-REQ 1",
+      "scope": "Verify the current marketing authorization requirements for the device, representative and evidence package before supply.",
+      "question": "Which product version, risk class and local entity does this filing cover?",
+      "owner": "Saudi Arabia · regulatory lead",
+      "url": "https://sfda.gov.sa/en/regulations/requirements-medical-devices-marketing-authorization-mds-req-1"
+    },
+    {
+      "id": "MD_SA_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Saudi Arabia · SFDA · clinical investigations",
+      "scope": "Check investigation approval and any separate permission to import devices for the trial.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Saudi Arabia · study sponsor",
+      "url": "https://www.sfda.gov.sa/sites/default/files/2026-10/MDS-REQ2_En_V5%202025.pdf#page=4"
+    },
+    {
+      "id": "MD_ZA_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "South Africa · SAHPRA · devices and IVDs",
+      "scope": "Determine whether an establishment licence is needed for manufacture or distribution and whether the particular device is subject to registration.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "South Africa · regulatory lead",
+      "url": "https://www.sahpra.org.za/medical-devices/"
+    },
+    {
+      "id": "MD_ZA_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "South Africa · SAHPRA · device clinical investigation",
+      "scope": "Check the investigation submission, sponsor, local sites and relevant ethics documentation.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "South Africa · study sponsor",
+      "url": "https://www.sahpra.org.za/document/guideline-on-clinical-investigation-of-medical-devices/"
+    },
+    {
+      "id": "MD_MX_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Mexico · COFEPRIS · device registration",
+      "scope": "Distinguish domestic and foreign manufacturing documentation for registration. Verify the current Mexican manufacturing practice requirements separately.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Mexico · regulatory lead",
+      "url": "https://www.gob.mx/public/tramites/detalleTramite.xhtml?homoclave=COFEPRIS-04-060"
+    },
+    {
+      "id": "MD_MX_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Mexico · COFEPRIS · human research protocol",
+      "scope": "Identify the applicable protocol category, institutional committees and authorization requirements for this study.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Mexico · study sponsor",
+      "url": "https://www.gob.mx/public/tramites/detalleTramite.xhtml?homoclave=COFEPRIS-04-010"
+    },
+    {
+      "id": "MD_MY_M",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Malaysia · MDA · device registration",
+      "scope": "Check the product registration obligation under Act 737 and the applicable conformity assessment route.",
+      "question": "Which product version, risk class and local entity does this filing cover?",
+      "owner": "Malaysia · regulatory lead",
+      "url": "https://portal.mda.gov.my/index.php/industry/medical-device-registration/medical-device-registration-information"
+    },
+    {
+      "id": "MD_MY_F",
+      "group": "quality",
+      "type": "National regulatory reference",
+      "title": "Malaysia · MDA · establishment licence",
+      "scope": "Identify the role of the Malaysian establishment and whether manufacturing, representation, import or distribution needs a licence.",
+      "question": "Which entity is the legal manufacturer and which site records cover this version?",
+      "owner": "Malaysia · quality lead",
+      "url": "https://www.mda.gov.my/index.php/industry/establishment-licence/establishment-license-information"
+    },
+    {
+      "id": "MD_MY_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Malaysia · MDA · research exemption notifications",
+      "scope": "Verify any notification for an investigational device exemption and the ethics requirements for the protocol.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Malaysia · study sponsor",
+      "url": "https://www.mda.gov.my/index.php/documents/guidance-documents/1798-notification-of-exemption-from-registration-of-medical-devices-for-the-purpose-of-clinical-research-or-performance-evaluation/file#page=4"
+    },
+    {
+      "id": "MD_TR_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Türkiye · TİTCK · medical device regulations",
+      "scope": "Check the applicable Turkish device or IVD regulation, manufacturer duties and national tracking or registration steps.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Türkiye · regulatory lead",
+      "url": "https://titck.gov.tr/faaliyetalanlari/tibbicihaz/52"
+    },
+    {
+      "id": "MD_TR_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Türkiye · TİTCK · investigation regulation",
+      "scope": "Classify the work as an investigation or post-market study. Confirm current application and ethics review procedures.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Türkiye · study sponsor",
+      "url": "https://titck.gov.tr/storage/Archive/2022/contentFile/T%C4%B1bbi%20Cihaz%20Klinik%20Ara%C5%9Ft%C4%B1rmalar%20Y%C3%B6netmeli%C4%9Fi_58e1a666-1666-433b-a933-4eb23675fa5b.pdf#page=1"
+    },
+    {
+      "id": "MD_ID_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Indonesia · Health Ministry · distribution authorization dossier",
+      "scope": "The ministry checklist describes production and distribution certificates. Verify the latest licence names and current dossier requirements.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Indonesia · regulatory lead",
+      "url": "https://regalkes.kemkes.go.id/informasi_alkes/Pedoman%20Penilaian%20Alkes%20Permenkes.pdf#page=37"
+    },
+    {
+      "id": "MD_ID_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Indonesia · Health Ministry · Regulation 63/2017",
+      "scope": "Check the Indonesian good clinical practice requirements for devices, subsequent amendments and ethics review.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Indonesia · study sponsor",
+      "url": "https://peraturan.bpk.go.id/Download/103188/Permenkes%20Nomor%2063%20Tahun%202017.pdf#page=1"
+    },
+    {
+      "id": "MD_PK_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Pakistan · DRAP · establishments and products",
+      "scope": "Separate the establishment licence from enlistment or registration of the product under the medical device rules.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Pakistan · regulatory lead",
+      "url": "https://www.dra.gov.pk/medical-devices-establishments-and-products/"
+    },
+    {
+      "id": "MD_PK_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Pakistan · DRAP · clinical trials",
+      "scope": "Verify the investigational device route, study site authorization and ethics submission with the national authority.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Pakistan · study sponsor",
+      "url": "https://www.dra.gov.pk/therapeutic-goods/clinical-trials-oversight/clinical-trials/"
+    },
+    {
+      "id": "MD_TH_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Thailand · Thai FDA · device registration",
+      "scope": "Check classification, the local representative and the roles of the manufacturing or importing establishment.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Thailand · regulatory lead",
+      "url": "https://en.fda.moph.go.th/entrepreneurs-medical-devices/frequently-asked-questions-03"
+    },
+    {
+      "id": "MD_TH_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Thailand · Thai FDA · research devices",
+      "scope": "Review the permission route for limited quantities manufactured or imported for investigation and check ethics separately.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Thailand · study sponsor",
+      "url": "https://medical.fda.moph.go.th/innomedpro-center/faq-songserm-7"
+    },
+    {
+      "id": "MD_AR_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Argentina · ANMAT · medical products",
+      "scope": "Confirm the applicable product register and procedures for the company manufacturing or importing the device.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Argentina · regulatory lead",
+      "url": "https://www.argentina.gob.ar/anmat/regulados/productos-medicos"
+    },
+    {
+      "id": "MD_AR_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Argentina · ANMAT · Disposition 969/1997",
+      "scope": "Check the consolidated text and subsequent rules on clinical studies in medical technology. Confirm sponsor and investigator obligations.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Argentina · study sponsor",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/disposici%C3%B3n-969-1997-42205/actualizacion"
+    },
+    {
+      "id": "MD_CO_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Colombia · INVIMA · device registration",
+      "scope": "Check the classification and documentation for the registration, including manufacturer information, under Decree 4725 and current amendments.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Colombia · regulatory lead",
+      "url": "https://www.invima.gov.co/productos-vigilados/dispositivos-medicos/preguntas-frecuentes-dispositivos"
+    },
+    {
+      "id": "MD_CO_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Colombia · INVIMA · clinical research guide",
+      "scope": "Distinguish a device investigation from an in vitro diagnostic reagent study when preparing the submission.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Colombia · study sponsor",
+      "url": "https://www.invima.gov.co/biblioteca/abc_investigacion_cl_c3_adnica_dmrdivpdf"
+    },
+    {
+      "id": "MD_PE_M",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Peru · DIGEMID · device register",
+      "scope": "Look up the device, manufacturer and country of manufacture. Verify the current registration route separately before supply.",
+      "question": "Which product version, risk class and local entity does this filing cover?",
+      "owner": "Peru · regulatory lead",
+      "url": "https://www.digemid.minsa.gob.pe/rsDispositivos/"
+    },
+    {
+      "id": "MD_PE_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Peru · INS · clinical trial regulation",
+      "scope": "Verify whether this study falls within the regulation and which opinion is needed from the national medical products authority.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Peru · study sponsor",
+      "url": "https://ensayosclinicos-repec.ins.gob.pe/images/Reglamento_de_EC.pdf#page=27"
+    },
+    {
+      "id": "MD_PH_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Philippines · FDA · device and establishment filings",
+      "scope": "Check the current licensing order for the establishment and the applicable device notification or registration application.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Philippines · regulatory lead",
+      "url": "https://www.fda.gov.ph/downloadables-2/"
+    },
+    {
+      "id": "MD_PH_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Philippines · FDA · Administrative Order 2020-0010",
+      "scope": "Confirm whether this investigational product falls within the order and obtain device-specific and ethics instructions for the study.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Philippines · study sponsor",
+      "url": "https://www.fda.gov.ph/administrative-order-no-2020-0010-regulations-on-the-conduct-of-clinical-trials-for-investigational-products/"
+    },
+    {
+      "id": "MD_EG_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Egypt · EDA · local and imported device registration",
+      "scope": "This guide covers devices holding international quality certificates. Verify factory licence, certificate scope and eligibility for the proposed route.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Egypt · regulatory lead",
+      "url": "https://edaegypt.gov.eg/media/m2vesugo/2-regulatory-guideline-for-procedures-of-registering-imported-and-local-medical-devices-holding-international-quality-certificates_up-2026.pdf#page=37"
+    },
+    {
+      "id": "MD_EG_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Egypt · EDA · clinical trial guidance",
+      "scope": "Identify the applicable investigational device category and committee review before relying on a clinical research pathway.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Egypt · study sponsor",
+      "url": "https://edaegypt.gov.eg/media/lm0odsj1/guide-line-medical-deviece-guideline.pdf#page=6"
+    },
+    {
+      "id": "MD_FI_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Finland · Fimea · device and operator registration",
+      "scope": "Identify the operator role and the product records required by Fimea and EUDAMED, including any in-house production.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Finland · regulatory lead",
+      "url": "https://fimea.fi/en/medical-devices/registrations"
+    },
+    {
+      "id": "MD_FI_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Finland · Fimea · clinical investigations",
+      "scope": "Verify the clinical investigation category and the correct submission procedure with Fimea.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Finland · study sponsor",
+      "url": "https://fimea.fi/en/medical-devices/placing-a-medical-device-on-the-market/clinical-evaluation-and-clinical-investigations"
+    },
+    {
+      "id": "MD_FI_S_ALT",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Finland · Fimea · IVD performance studies",
+      "scope": "Determine if the intended specimen testing falls under a performance study and confirm national requirements.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Finland · study sponsor",
+      "url": "https://fimea.fi/en/medical-devices/investigations-with-devices/performance-evaluation-and-performance-studies-of-ivd-devices"
+    },
+    {
+      "id": "MD_AT_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Austria · BASG · manufacturers and representatives",
+      "scope": "Check the economic operator role, registration route and the responsibilities of an Austrian manufacturer or representative.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Austria · regulatory lead",
+      "url": "https://www.basg.gv.at/fuer-unternehmen/medizinprodukte/hersteller"
+    },
+    {
+      "id": "MD_AT_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Austria · BASG · clinical investigations",
+      "scope": "Identify the applicable BASG submission, ethics committee and reporting procedure for this protocol.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Austria · study sponsor",
+      "url": "https://www.basg.gv.at/en/healthcare-professionals/clinical-trials/clinical-trials-with-medical-devices"
+    },
+    {
+      "id": "MD_PL_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Poland · URPL · product registration",
+      "scope": "Review the manufacturer or representative submission to the Polish authority alongside applicable EUDAMED records.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Poland · regulatory lead",
+      "url": "https://www.gov.pl/web/urpl/rejestracja-wyrobow-medycznych"
+    },
+    {
+      "id": "MD_PL_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Poland · URPL · clinical investigations",
+      "scope": "Verify the sponsor submission and ethics procedure for a study site in Poland.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Poland · study sponsor",
+      "url": "https://www.gov.pl/web/urpl/badania-kliniczne-wyrobow-medycznych"
+    },
+    {
+      "id": "MD_PT_MSF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Portugal · Decree-Law 29/2024",
+      "scope": "Check Portuguese implementation measures, manufacturer and distributor duties and national procedures for clinical investigations. Verify separate IVD provisions.",
+      "question": "Which manufacturer, clinical evidence and local filing route support the intended use?",
+      "owner": "Portugal · regulatory lead",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/29-2024-859517101"
+    },
+    {
+      "id": "MD_SK_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Slovakia · ŠÚKL · device notifications",
+      "scope": "Verify Slovak notification procedures and the role of the responsible manufacturer or representative.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Slovakia · regulatory lead",
+      "url": "https://www.sukl.sk/en/medical-devices/instructions/registration-notification-procedure-of-medical-devices-in-slovakia"
+    },
+    {
+      "id": "MD_SK_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Slovakia · ŠÚKL · study applications",
+      "scope": "Check Slovakia’s application forms for device clinical investigations or IVD performance studies.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Slovakia · study sponsor",
+      "url": "https://www.sukl.sk/pre-odbornikov-a-firmy/zdravotnicke-pomocky/klinicke-skusanie-zp-a-studie-vykonu-ivd-zp"
+    },
+    {
+      "id": "MD_UA_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Ukraine · Health Ministry · device guidance",
+      "scope": "The ministry refers to Technical Regulation 753. Verify which provisions apply to this product, evidence and manufacturer and identify the study approval route separately.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Ukraine · regulatory lead",
+      "url": "https://moz.gov.ua/storage/uploads/d87bb7b0-f0dd-425c-9875-91d2b98a4a4f/1_%D0%9D%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B0.pdf#page=12"
+    },
+    {
+      "id": "MD_NG_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Nigeria · NAFDAC · device registration",
+      "scope": "Check registration of the exact device and manufacturing documentation before import, manufacture or supply.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Nigeria · regulatory lead",
+      "url": "https://www.nafdac.gov.ng/wp-content/uploads/Files/Resources/Guidelines/VBM_R%26R/2025-2030/Guidelines-for-Registration-of-Medical-Devices-Including-In-Vitro-Diagnostics-IVDs-and-Related-Products.pdf#page=2"
+    },
+    {
+      "id": "MD_NG_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Nigeria · NAFDAC · clinical trial applications",
+      "scope": "Confirm the device trial pathway, supporting documents and ethics process with NAFDAC.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Nigeria · study sponsor",
+      "url": "https://www.nafdac.gov.ng/wp-content/uploads/Files/Resources/Guidelines/Updated_Drug_Guidelines/GUIDELINES-FOR-CLINICAL-TRIAL-APPLICATION-DER-GDL-002-02.pdf#page=2"
+    },
+    {
+      "id": "MD_KE_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Kenya · Pharmacy and Poisons Board · device registration",
+      "scope": "Check risk class, manufacturer evidence and registration documentation for the proposed device or IVD.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Kenya · regulatory lead",
+      "url": "https://web.pharmacyboardkenya.org/download/guidelines-for-registration-of-medical-devices-including-in-vitro-diagnostics/"
+    },
+    {
+      "id": "MD_KE_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Kenya · Pharmacy and Poisons Board · clinical trial guidance",
+      "scope": "Verify applicability to the study and identify both the ethics committee and national review.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Kenya · study sponsor",
+      "url": "https://web.pharmacyboardkenya.org/download/guidelines-for-the-conduct-of-good-clinical-practice-inspections-in-kenya-2/"
+    },
+    {
+      "id": "MD_GH_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Ghana · Ghana FDA · medical device registration",
+      "scope": "Review registration and manufacturer documents under the Public Health Act. Confirm the latest guideline revision.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Ghana · regulatory lead",
+      "url": "https://fdaghana.gov.gh/wp-content/uploads/2024/02/GUIDELINES-FOR-THE-REGISTRATION-OF-MEDICAL-DEVICES.pdf#page=4"
+    },
+    {
+      "id": "MD_GH_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Ghana · Ghana FDA · trial authorization",
+      "scope": "Verify the device trial category, authorization dossier and local ethics process.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Ghana · study sponsor",
+      "url": "https://fdaghana.gov.gh/wp-content/uploads/2025/01/GUIDELINE-FOR-AUTHORIZATION-OF-CLINICAL-TRIALS-OF-MEDICINES.pdf#page=13"
+    },
+    {
+      "id": "MD_VN_MSF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Vietnam · Decree 98/2021 on management of medical devices",
+      "scope": "Check the amended decree on manufacturing conditions, circulation and investigation of medical devices. Verify current transition provisions.",
+      "question": "Which manufacturer, clinical evidence and local filing route support the intended use?",
+      "owner": "Vietnam · regulatory lead",
+      "url": "https://vanban.chinhphu.vn/?classid=1&docid=204442&pageid=27160&typegroupid=4"
+    },
+    {
+      "id": "MD_BD_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Bangladesh · DGDA · device information",
+      "scope": "Check DGDA device registration materials, manufacturer evidence and current requirements for the proposed product.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Bangladesh · regulatory lead",
+      "url": "https://dgda.gov.bd/pages/files/%E0%A6%AE%E0%A7%87%E0%A6%A1%E0%A6%BF%E0%A6%95%E0%A7%87%E0%A6%B2-%E0%A6%A1%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%87%E0%A6%B8-foev3c-69a7f9dfca59d9089810f996"
+    },
+    {
+      "id": "MD_BD_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Bangladesh · BMRC · research ethics",
+      "scope": "Confirm the responsible research ethics committee and any separate investigational device authorization.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Bangladesh · study sponsor",
+      "url": "https://www.bmrcbd.org/application_form/SOPs.pdf#page=2"
+    },
+    {
+      "id": "MD_KZ_MSF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Kazakhstan · Health Code · medical devices",
+      "scope": "Check the current health code on device registration, production and clinical research alongside the applicable EAEU route.",
+      "question": "Which manufacturer, clinical evidence and local filing route support the intended use?",
+      "owner": "Kazakhstan · regulatory lead",
+      "url": "https://adilet.zan.kz/eng/docs/K090000193_"
+    },
+    {
+      "id": "MD_TN_M",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Tunisia · ANMPS · import controls",
+      "scope": "Check technical import control and release documentation for the product category. Confirm the current registration pathway separately.",
+      "question": "Which product version, risk class and local entity does this filing cover?",
+      "owner": "Tunisia · regulatory lead",
+      "url": "https://dpm.tn/images/pdf/procedure/fmg1002-2025-002.pdf#page=1"
+    },
+    {
+      "id": "MD_DZ_M",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Algeria · ANPP · device homologation",
+      "scope": "Verify the current electronic filing requirements, device category and evidence for an Algerian homologation dossier.",
+      "question": "Which product version, risk class and local entity does this filing cover?",
+      "owner": "Algeria · regulatory lead",
+      "url": "https://anpp.dz/wpfd_file/note-n28-2026-relative-aux-modalites-de-depot-des-dossiers-dhomologation-des-dispositifs-medicaux-sous-format-numerique/"
+    },
+    {
+      "id": "MD_AM_M",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Armenia · Armenian regulator · state registration",
+      "scope": "Check the applicable EAEU device registration rules, reference state and recognition procedure.",
+      "question": "Which product version, risk class and local entity does this filing cover?",
+      "owner": "Armenia · regulatory lead",
+      "url": "https://www.pharm.am/index.php/en/registration-of-md/11194-2026-09-30-09-06-34"
+    },
+    {
+      "id": "MD_CR_M",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Costa Rica · RTCR · biomedical materials and equipment",
+      "scope": "Check the consolidated rules under Executive Decree 43902-S and later changes to device registration.",
+      "question": "Which product version, risk class and local entity does this filing cover?",
+      "owner": "Costa Rica · regulatory lead",
+      "url": "https://pgrweb.go.cr/scij/Busqueda/Normativa/Normas/nrm_texto_completo.aspx?nValor1=1&nValor2=106060&nValor3=149078&param1=NRTC&strTipM=TC"
+    },
+    {
+      "id": "MD_EC_M",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Ecuador · ARCSA · medical device register",
+      "scope": "Distinguish a first application from renewal or a change to the registered device and review current amendments.",
+      "question": "Which product version, risk class and local entity does this filing cover?",
+      "owner": "Ecuador · regulatory lead",
+      "url": "https://www.controlsanitario.gob.ec/wp-content/uploads/downloads/2026/04/Resolucion-No.-ARCSA-DE-2026-003-DASP-Normativa-Tecnica-Sanitaria-Sustitutiva-para-la-obtencion-del-registro-sanitario-control-y-vigilancia-de-dispositivos-medicos-de-uso-humano.pdf#page=20"
+    },
+    {
+      "id": "MD_UZ_M",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Uzbekistan · LexUZ · health product registration measures",
+      "scope": "Check the covered categories, recognition provisions and commencement dates for the specific device.",
+      "question": "Which product version, risk class and local entity does this filing cover?",
+      "owner": "Uzbekistan · regulatory lead",
+      "url": "https://lex.uz/docs/7697214?type=pdf#page=1"
+    },
+    {
+      "id": "MD_AZ_M",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Azerbaijan · Analytical Expertise Center · device registration",
+      "scope": "Verify which devices require state registration under the amended legislation and the filing route for the applicant.",
+      "question": "Which product version, risk class and local entity does this filing cover?",
+      "owner": "Azerbaijan · regulatory lead",
+      "url": "https://copy.pharma.az/xeberler/tibb-vasit%C9%99l%C9%99rinin-dovl%C9%99t-qeydiyyatina-alinmasi-il%C9%99-%C9%99laq%C9%99li-m%C9%99lumat/"
+    },
+    {
+      "id": "MD_LI_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Liechtenstein · Public Health Office · market access",
+      "scope": "Check the relevant EEA or Swiss pathway for the marketed configuration and which manufacturer and representation duties follow.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Liechtenstein · regulatory lead",
+      "url": "https://www.llv.li/de/unternehmen/branchen-berufe-verbaende/gesundheitsberufe-und-heilmittel/medizinprodukte/marktzugang"
+    },
+    {
+      "id": "MD_LI_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Liechtenstein · Public Health Office · investigations",
+      "scope": "Clarify whether the EEA or Swiss investigation procedure applies at the proposed site.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Liechtenstein · study sponsor",
+      "url": "https://www.llv.li/de/unternehmen/branchen-berufe-verbaende/gesundheitsberufe-und-heilmittel/medizinprodukte/klinische-pruefungen"
+    },
+    {
+      "id": "MD_IE_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Ireland · HPRA · manufacturer registration",
+      "scope": "Identify the entity established in Ireland and the applicable economic operator registration.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Ireland · regulatory lead",
+      "url": "https://www.hpra.ie/regulation/medical-devices/manufacturers-and-authorised-representatives/manufacturer-registration/manufacturers-established-in-ireland"
+    },
+    {
+      "id": "MD_IE_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Ireland · HPRA · clinical and performance studies",
+      "scope": "Check HPRA procedures, ethics oversight and the appropriate study category.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Ireland · study sponsor",
+      "url": "https://www.hpra.ie/regulation/medical-devices/health-institutions-and-healthcare-professionals/using-medical-devices---ivds-in-ireland/clinical-investigations-and-performance-studies"
+    },
+    {
+      "id": "MD_CZ_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Czechia · SÚKL · registration and notification",
+      "scope": "Check which operator and device notifications are required in the Czech national system.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Czechia · regulatory lead",
+      "url": "https://sukl.gov.cz/en/pharmaceutical-industry/medical-devices/questions-and-answers/registration-and-notification/"
+    },
+    {
+      "id": "MD_CZ_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Czechia · SÚKL · clinical investigations",
+      "scope": "Check the applicable Czech submission and ethics route for the study design.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Czechia · study sponsor",
+      "url": "https://sukl.gov.cz/en/pharmaceutical-industry/medical-devices/clinical-investigation-performance-studies/clinical-investigations-medical-devices/"
+    },
+    {
+      "id": "MD_GR_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Greece · EOF · device documentation",
+      "scope": "Verify the applicable device and operator forms with EOF, including the manufacturer’s supporting documentation.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Greece · regulatory lead",
+      "url": "https://www.eof.gr/%CE%B4%CE%B9%CE%BA%CE%B1%CE%B9%CE%BF%CE%BB%CE%BF%CE%B3%CE%B7%CF%84%CE%B9%CE%BA%CE%AC-%CE%BA%CE%B1%CE%B9-%CE%AD%CE%BD%CF%84%CF%85%CF%80%CE%B1-%CE%B9%CE%B1%CF%84%CF%81%CE%BF%CF%84%CE%B5%CF%87%CE%BD/"
+    },
+    {
+      "id": "MD_GR_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Greece · EOF · ethics committee circular",
+      "scope": "Check the ethics submission instructions for a clinical investigation or performance study and any separate authority procedure.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Greece · study sponsor",
+      "url": "https://www.eof.gr/wp-content/uploads/2026/10/Egkyklios-EED_01-10-2026_%CE%95%CE%9B.pdf#page=1"
+    },
+    {
+      "id": "MD_RO_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Romania · ANMDMR · national device database",
+      "scope": "Confirm whether the manufacturer or its representative must register device information in the national database.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Romania · regulatory lead",
+      "url": "https://www.anm.ro/en/dispozitive-medicale/inregistrare-dispozitive-medicale-in-baza-nationala-de-date/"
+    },
+    {
+      "id": "MD_RO_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Romania · ANMDMR · clinical investigations",
+      "scope": "Confirm which authorization or notification route and accompanying ethics documentation apply.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Romania · study sponsor",
+      "url": "https://www.anm.ro/en/dispozitive-medicale/investigatie-clinica/"
+    },
+    {
+      "id": "MD_EE_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Estonia · Ravimiamet · Estonian device rules",
+      "scope": "Check notification duties, national implementation measures and the responsible operator for the device.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Estonia · regulatory lead",
+      "url": "https://www.ravimiamet.ee/en/medical-devices/medical-devices/regulation-field-medical-devices-estonia"
+    },
+    {
+      "id": "MD_EE_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Estonia · Ravimiamet · clinical studies",
+      "scope": "Confirm the national procedure for the investigation or performance study before enrolment.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Estonia · study sponsor",
+      "url": "https://ravimiamet.ee/en/medical-devices/medical-devices/clinical-and-performance-evaluation-and-studies"
+    },
+    {
+      "id": "MD_CL_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Chile · ISP · device registration",
+      "scope": "Determine whether the device or IVD falls in a category subject to mandatory control and check manufacturer evidence.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Chile · regulatory lead",
+      "url": "https://www.ispch.cl/andim/registro-y-autorizacion/registro/"
+    },
+    {
+      "id": "MD_CL_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Chile · ISP · clinical investigation guidance",
+      "scope": "Review study design and ethics requirements and verify the current scope of ISP oversight for the proposed investigation.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Chile · study sponsor",
+      "url": "https://www.ispch.cl/wp-content/uploads/2026/05/Guia-Inv.Clinica-de-DM-Mayo-2026-ANDIM.pdf#page=2"
+    },
+    {
+      "id": "MD_LT_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Lithuania · VASPVT · device registration",
+      "scope": "Check the current Lithuanian registration procedure, actor information and links with EUDAMED.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Lithuania · regulatory lead",
+      "url": "https://vaspvt.lrv.lt/lt/medicinos-priemones-pagal-es-direktyvas/registravimas/?lang=lt"
+    },
+    {
+      "id": "MD_LT_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Lithuania · Lithuanian Bioethics Committee · investigations",
+      "scope": "Verify the respective roles of the accreditation authority and ethics review for a proposed investigation or performance study.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Lithuania · study sponsor",
+      "url": "https://bioetika.lrv.lt/lt/biomedicininiai-tyrimai-2/leidimu-klinikiniams-tyrimams-su-medicinos-priemone-isdavimas/"
+    },
+    {
+      "id": "MD_LV_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Latvia · ZVA · supply procedures",
+      "scope": "Confirm the applicable registration or notification and who holds the product and manufacturer records.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Latvia · regulatory lead",
+      "url": "https://www.zva.gov.lv/lv/industrijai/medicinisko-iericu-razotaji-pilnvarotie-parstavji/pirms-laisanas-apgroziba"
+    },
+    {
+      "id": "MD_LV_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Latvia · ZVA · studies",
+      "scope": "Identify the clinical investigation or performance study route and the corresponding national requirements.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Latvia · study sponsor",
+      "url": "https://www.zva.gov.lv/index.php/en/industry/medical-device-manufacturers-authorized-representatives/clinical-investigations-and-performance-studies"
+    },
+    {
+      "id": "MD_CY_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Cyprus · CyMDA · device oversight",
+      "scope": "Check local market notification, competent authority contacts and the roles of the economic operators.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Cyprus · regulatory lead",
+      "url": "https://www.gov.cy/moh-mphs/en/medical-devices/"
+    },
+    {
+      "id": "MD_CY_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Cyprus · CyMDA · starting a clinical investigation",
+      "scope": "Check the Cyprus authority procedure and supporting ethics documentation for the proposed study.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Cyprus · study sponsor",
+      "url": "https://www.gov.cy/moh-mphs/en/documents/start-a-clinical-investigation-performance-evaluation-in-cyprus/"
+    },
+    {
+      "id": "MD_BG_MSF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Bulgaria · Medical Devices Act",
+      "scope": "Review market placement, manufacturer duties and clinical investigations in the current Bulgarian text, taking account of the EU regulations.",
+      "question": "Which manufacturer, clinical evidence and local filing route support the intended use?",
+      "owner": "Bulgaria · regulatory lead",
+      "url": "https://www.bda.bg/images/stories/documents/regulations/zakoni/MEDICAL%20DEVICES%20ACT_en.pdf#page=1"
+    },
+    {
+      "id": "MD_HR_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Croatia · HALMED · device legislation",
+      "scope": "Confirm operator obligations, product records and current national implementation alongside the EU rules.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Croatia · regulatory lead",
+      "url": "https://ftp.halmed.hr/fdsak3jnFsk1Kfa/zakoni/Medical-Devices-Act_m-3-en.pdf#page=9"
+    },
+    {
+      "id": "MD_HR_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Croatia · Ministry of Health · investigations",
+      "scope": "Check the current procedure and the investigation evidence required for the intended use.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Croatia · study sponsor",
+      "url": "https://ftp.halmed.hr/fdsak3jnFsk1Kfa/zakoni/zakoni_57_en_m-13-en.pdf#page=55"
+    },
+    {
+      "id": "MD_MT_MF",
+      "group": "market",
+      "type": "National regulatory reference",
+      "title": "Malta · Malta Medicines Authority · operator guidance",
+      "scope": "Identify the operator registration and product listing records relevant to the establishment.",
+      "question": "Which product filings and manufacturer records cover the intended use and sites?",
+      "owner": "Malta · regulatory lead",
+      "url": "https://medicinesauthority.gov.mt/mdguidance"
+    },
+    {
+      "id": "MD_MT_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Malta · Malta Medicines Authority · investigations",
+      "scope": "Check application or notification, ethics review and local documentation.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Malta · study sponsor",
+      "url": "https://medicinesauthority.gov.mt/file.aspx?f=7954#page=5"
+    },
+    {
+      "id": "MD_CR_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Costa Rica · CCSS · biomedical research",
+      "scope": "For a study within CCSS, confirm institutional approval and the biomedical research framework under Law 9234. Check other settings separately.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Costa Rica · study sponsor",
+      "url": "https://www.pgrweb.go.cr/docsdescargar/Normas/No%20DE-44476/Version1/anexos_tecnicos.pdf#page=31"
+    },
+    {
+      "id": "MD_CR_F",
+      "group": "quality",
+      "type": "National regulatory reference",
+      "title": "Costa Rica · Decree 43902-S · manufacturer records",
+      "scope": "Verify manufacturer evidence and the applicable requirements for this biomedical equipment category.",
+      "question": "Which entity is the legal manufacturer and which site records cover this version?",
+      "owner": "Costa Rica · quality lead",
+      "url": "https://pgrweb.go.cr/scij/Busqueda/Normativa/Normas/nrm_articulo.aspx?nValor1=1&nValor2=99003&nValor3=140765&nValor5=2&param1=NRA"
+    },
+    {
+      "id": "MD_EC_F",
+      "group": "quality",
+      "type": "National regulatory reference",
+      "title": "Ecuador · ARCSA · manufacturing and packaging",
+      "scope": "Check the manufacturing or packaging site certification for the actual operations covered by the device registration.",
+      "question": "Which entity is the legal manufacturer and which site records cover this version?",
+      "owner": "Ecuador · quality lead",
+      "url": "https://www.controlsanitario.gob.ec/wp-content/uploads/downloads/2019/04/IE-B.3.0-PF-01_Descriptivo-de-establecimientos-sujetos-a-vigilancia-y-control-sanitario_v6.0.pdf#page=18"
+    },
+    {
+      "id": "MD_EC_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Ecuador · Health Ministry · CEISH",
+      "scope": "Identify the responsible human research ethics committee. Confirm any separate ARCSA authorization.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Ecuador · study sponsor",
+      "url": "https://www.salud.gob.ec/preguntas-frecuentes-ceish/"
+    },
+    {
+      "id": "MD_PE_F",
+      "group": "quality",
+      "type": "National regulatory reference",
+      "title": "Peru · DIGEMID · quality assurance",
+      "scope": "Check the applicable manufacturing and quality control provisions for the facility and device category.",
+      "question": "Which entity is the legal manufacturer and which site records cover this version?",
+      "owner": "Peru · quality lead",
+      "url": "https://www.digemid.minsa.gob.pe/Archivos/Normatividad/2025/DS_008-2025-SA.pdf#page=2"
+    },
+    {
+      "id": "MD_AM_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Armenia · Armenian regulator · device trials",
+      "scope": "Check authorization for clinical or interventional clinical laboratory investigations and identify the responsible ethics committee.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Armenia · study sponsor",
+      "url": "https://pharm.am/index.php/en/clinical-and-clinico-laboratory-trials-studies"
+    },
+    {
+      "id": "MD_AZ_F",
+      "group": "quality",
+      "type": "National regulatory reference",
+      "title": "Azerbaijan · AEM · technical documentation",
+      "scope": "Verify the manufacturer’s evidence linking device specifications to lot-level quality records.",
+      "question": "Which entity is the legal manufacturer and which site records cover this version?",
+      "owner": "Azerbaijan · quality lead",
+      "url": "https://pharma.az/aem/tv-s%C9%99n%C9%99dl%C9%99r/"
+    },
+    {
+      "id": "MD_TN_F",
+      "group": "quality",
+      "type": "National regulatory reference",
+      "title": "Tunisia · Health authority · certified device establishments",
+      "scope": "Use the national list to check the establishment and confirm the current scope and validity of any manufacturing certificate.",
+      "question": "Which entity is the legal manufacturer and which site records cover this version?",
+      "owner": "Tunisia · quality lead",
+      "url": "https://dpm.tn/images/pdf/repertoire_fab_dm.pdf#page=1"
+    },
+    {
+      "id": "MD_UZ_S",
+      "group": "research",
+      "type": "National regulatory reference",
+      "title": "Uzbekistan · Presidential Decree UP-137 · clinical evidence",
+      "scope": "Review the clinical results required for device registration and the exceptions for lower-risk devices. Confirm separate study permissions and ethics oversight.",
+      "question": "Who documents the study category and obtains the necessary reviews before enrolment?",
+      "owner": "Uzbekistan · study sponsor",
+      "url": "https://lex.uz/docs/7697214?type=pdf#page=1"
+    },
+    {
+      "id": "KIBO",
+      "group": "flight",
+      "type": "Programme or provider reference",
+      "title": "JAXA · Kibo facilities",
+      "scope": "Kibo has both a crew-accessible pressurized module and an external exposed facility. An external demonstration cannot establish usability in the cabin.",
+      "question": "Will the crew handle the device inside Kibo, or is this an external hardware demonstration?",
+      "owner": "Kibo facility lead",
+      "url": "https://humans-in-space.jaxa.jp/en/kibo/"
+    },
+    {
+      "id": "JPSAFE",
+      "group": "flight",
+      "type": "Programme or provider reference",
+      "title": "JAXA · Kibo commercial user guide",
+      "scope": "Trace the user, integration contractor and equipment developer through design and review. Request current JAXA and ISS safety milestones for the assigned facility.",
+      "question": "Which interface drawing, verification evidence and review schedule has the integrator agreed to?",
+      "owner": "JAXA integration team",
+      "url": "https://humans-in-space.jaxa.jp/kibouser/library/item/commercialuser_guide.pdf#page=15"
+    },
+    {
+      "id": "JPETH",
+      "group": "research",
+      "type": "Agency ethics procedure",
+      "title": "JAXA · human research ethics committee",
+      "scope": "The committee covers research involving people conducted by JAXA alone or with collaborators. Determine JAXA involvement independently of the sales market.",
+      "question": "Will JAXA conduct or collaborate on the research, and who coordinates the ethics applications?",
+      "owner": "JAXA research sponsor",
+      "url": "https://humans-in-space.jaxa.jp/kibouser/information/committee/ethics.html"
+    },
+    {
+      "id": "RSEG",
+      "group": "flight",
+      "type": "National standard",
+      "title": "Roscosmos · Russian ISS segment · GOST R 52017-2023",
+      "scope": "Rosstandart describes experiment preparation, execution, reporting and storage of results for crewed space systems. Confirm the edition and its contractual use for this experiment.",
+      "question": "Which Russian segment organization owns the experiment programme, ground preparation and results archive?",
+      "owner": "Russian segment experiment lead",
+      "url": "https://protect.gost.ru/gost/details/9f21579e-3e05-43f2-aca8-6cfc56d93eed"
+    },
+    {
+      "id": "RORG",
+      "group": "flight",
+      "type": "Institutional law",
+      "title": "Roscosmos · Federal Law 215-FZ",
+      "scope": "The establishing law describes the corporation’s mandate. Confirm the organization responsible for the experiment and request its current segment-specific integration package.",
+      "question": "Which organization accepts the hardware and signs off its integration into the Russian segment?",
+      "owner": "Russian segment integrator",
+      "url": "https://astro.unoosa.org/astro/uploads/res/definitions/law/data/rf-no__215-fz_html/Federal_Law_dated_13.07.2015_No._215-FZ.pdf"
+    },
+    {
+      "id": "AXISS",
+      "group": "flight",
+      "type": "Mission example",
+      "title": "Axiom Space · Ax-1 research on the ISS",
+      "scope": "On Ax-1, Axiom coordinated research integration with NASA and trained private astronauts. This is a prior ISS mission, separate from the planned Axiom Station.",
+      "question": "Who supplies crew training, rehearsal time and ISS facility approval for this mission?",
+      "owner": "Axiom mission team",
+      "url": "https://www.axiomspace.com/mission-blog/ax1-science-fullyintegrated"
+    },
+    {
+      "id": "CUBES",
+      "group": "flight",
+      "type": "Programme or provider reference",
+      "title": "Space Applications Services · ICE Cubes",
+      "scope": "The service hosts experiments in the Columbus module. Check the experiment cube interface, command path and service agreement before designing an attended task.",
+      "question": "Can the experiment run remotely in the allocated volume, and which actions need an astronaut?",
+      "owner": "ICE Cubes service team",
+      "url": "https://www.spaceapplications.com/products/ice-cubes-service"
+    },
+    {
+      "id": "ICE",
+      "group": "flight",
+      "type": "Programme or provider reference",
+      "title": "ESA · ICE Cubes framework",
+      "scope": "The platform supplies power, connectivity and storage. Ask for allocated resources, downlink windows and interruption behaviour for the assigned slot.",
+      "question": "What happens to stored data and commands during a loss of link?",
+      "owner": "Columbus facility team",
+      "url": "https://education.esa.int/ice_cubes_flight_segment_overview/"
+    },
+    {
+      "id": "SPACEBD",
+      "group": "flight",
+      "type": "Programme or provider reference",
+      "title": "JAXA · Space BD and Kibo external services",
+      "scope": "JAXA lists private providers for external services including i-SEEP. The experiment is exposed outside the pressurized module. Request the selected adapter configuration.",
+      "question": "Is external exposure the objective, and what evidence still needs to be collected in a crewed cabin?",
+      "owner": "Kibo external services team",
+      "url": "https://humans-in-space.jaxa.jp/biz-lab/contact/"
+    },
+    {
+      "id": "SEEP",
+      "group": "flight",
+      "type": "Mission example",
+      "title": "Space BD · i-SEEP demonstration",
+      "scope": "This example used the external Kibo platform. Power and communications at the interface do not establish availability of cabin cooling or crew access.",
+      "question": "Which commands and data transfers are possible while mounted outside Kibo?",
+      "owner": "Space BD",
+      "url": "https://space-bd.com/en/wp-content/uploads/2023/10/Providing-ISS-Kibo-External-Use-Service-for-RD-Demonstration-Experiment-of-Secret-Key-Sharing-Technology.pdf#page=1"
+    },
+    {
+      "id": "DRAGON",
+      "group": "flight",
+      "type": "Mission example",
+      "title": "SpaceX · Cargo Dragon return from the ISS",
+      "scope": "NASA describes an uncrewed transport and splashdown. Specify packing, stowage, temperature records, recovery and handover times separately from the onboard task.",
+      "question": "How long can the device or sample wait between removal from the ISS facility and recovery on Earth?",
+      "owner": "Cargo integration and recovery leads",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/06/17/spacex-dragon-splashes-down-in-pacific-completes-cargo-mission/"
+    },
+    {
+      "id": "NS",
+      "group": "flight",
+      "type": "Programme or provider reference",
+      "title": "Blue Origin · New Shepard payloads",
+      "scope": "This is a short suborbital exposure. Flight profiles can differ, including partial gravity. Confirm the actual experiment window and whether any intervention is possible.",
+      "question": "Can the experiment initialize, run and preserve its data within the contracted profile?",
+      "owner": "New Shepard payload team",
+      "url": "https://www.blueorigin.com/new-shepard/payloads"
+    },
+    {
+      "id": "PAUSE",
+      "group": "flight",
+      "type": "Service notice",
+      "title": "Blue Origin · New Shepard availability notice",
+      "scope": "On 30 January 2026 Blue Origin announced a pause of at least two years. Treat the published profile as a comparison only.",
+      "question": "Has the operator confirmed a resumption date and an available manifest in writing?",
+      "owner": "Mission procurement lead",
+      "url": "https://www.blueorigin.com/news/new-shepard-to-pause-flights"
+    },
+    {
+      "id": "VAST",
+      "group": "flight",
+      "type": "Programme or provider reference",
+      "title": "Vast · Haven-1 Lab accommodations",
+      "scope": "The lab page describes eight locker-equivalent slots and 100 W continuous power per slot. Confirm the current interface revision, peak draw and thermal allocation.",
+      "question": "Does the proposed configuration fit the booked slot and its continuous and peak power limits?",
+      "owner": "Vast payload lead",
+      "url": "https://www.vastspace.com/haven-1-lab"
+    },
+    {
+      "id": "VASTOLD",
+      "group": "flight",
+      "type": "Earlier proposal",
+      "title": "Vast · earlier lab announcement",
+      "scope": "An earlier announcement described ten slots. The public lab page lists eight. Use the signed allocation and current interface document for planning.",
+      "question": "Which interface revision and allocation are part of the agreement?",
+      "owner": "Vast payload lead",
+      "url": "https://www.vastspace.com/updates/vast-announces-the-haven-1-lab-the-first-commercial-microgravity-research-manufacturing-and-development-platform"
+    },
+    {
+      "id": "RSPACE",
+      "group": "flight",
+      "type": "Project description",
+      "title": "ESA · Space Rider",
+      "scope": "The returnable platform is designed for uncrewed experiments. Confirm the current project phase, autonomous operations, recovery and access after return.",
+      "question": "Can the payload complete the task without a crew member and tolerate the planned return sequence?",
+      "owner": "Space Rider integration team",
+      "url": "https://spacetransportation.esa.int/space-rider/programme/"
+    },
+    {
+      "id": "AXCARGO",
+      "group": "flight",
+      "type": "Programme or provider reference",
+      "title": "Axiom Station · proposed cargo services",
+      "scope": "Axiom describes a cargo arrangement with Gravitics. Verify which phase and vehicle cover launch, transfer and disposal for the booked service.",
+      "question": "Who owns the mechanical and power interfaces at the cargo-to-station handover?",
+      "owner": "Axiom Station logistics lead",
+      "url": "https://axiomspace.com/release/gravitics-and-axiom-space-announce-cargo-services-agreement"
+    },
+    {
+      "id": "EAEU",
+      "group": "market",
+      "type": "Regional regulatory reference",
+      "title": "Eurasian Economic Union · device rules",
+      "scope": "The EEC lists Council Decisions 46 on registration, 29 on clinical and clinical laboratory trials and 106 on quality systems. Verify the amended texts, transition arrangements and any national alternative.",
+      "question": "Which framework, reference state and recognition states apply on the intended submission date?",
+      "owner": "EAEU regulatory lead",
+      "url": "https://eec.eaeunion.org/upload/medialibrary/58f/33.-Obshchiy-rynok-meditsinskikh-izdeliy.pdf#page=2"
+    },
+    {
+      "id": "EUCST",
+      "group": "research",
+      "type": "Regional regulatory reference",
+      "title": "EU · national study requirements by country",
+      "scope": "The Commission links country-specific investigation and performance study requirements. Check the relevant national annexes and confirm the current route with the study authority.",
+      "question": "Which local annex, language and ethics procedures apply at the selected sites?",
+      "owner": "Study sponsor",
+      "url": "https://health.ec.europa.eu/medical-devices-clinical-investigations-and-performance-studies/national-requirements-clinical-studies_en"
     }
   ],
   "countries": {
@@ -2091,14 +4201,16 @@
     "starlab": "STARLAB",
     "reef": "REEF",
     "haven1": "HAVEN1",
-    "haven2": "HAVEN2"
+    "haven2": "HAVEN2",
+    "shepard": "NS",
+    "rider": "RSPACE"
   },
   "partnerRefs": {
     "nasa": "PAYLOAD",
     "esa": "ESA",
     "jaxa": "JAXA",
     "csa": "CSA",
-    "roscosmos": "ISSCOOP"
+    "roscosmos": "RSEG"
   },
   "stationCountries": {
     "iss": [
@@ -2192,6 +4304,7 @@
         "JP"
       ],
       "manufacture": [
+        "MD_JP_F",
         "JPMAKE"
       ]
     },
@@ -2380,6 +4493,1100 @@
       "manufacture": [
         "SI_MANUFACTURE"
       ]
+    },
+    "kr": {
+      "market": [
+        "MD_KR_M"
+      ],
+      "study": [
+        "MD_KR_SF"
+      ],
+      "manufacture": [
+        "MD_KR_SF"
+      ]
+    },
+    "au": {
+      "market": [
+        "MD_AU_MF"
+      ],
+      "study": [
+        "MD_AU_S"
+      ],
+      "manufacture": [
+        "MD_AU_MF"
+      ]
+    },
+    "br": {
+      "market": [
+        "MD_BR_M"
+      ],
+      "study": [
+        "MD_BR_S"
+      ],
+      "manufacture": [
+        "MD_BR_F"
+      ]
+    },
+    "nz": {
+      "market": [
+        "MD_NZ_M"
+      ],
+      "study": [
+        "MD_NZ_S"
+      ],
+      "manufacture": [
+        "MD_NZ_F"
+      ]
+    },
+    "ae": {
+      "market": [
+        "MD_AE_M"
+      ],
+      "study": [
+        "MD_AE_S"
+      ],
+      "manufacture": [
+        "MD_AE_F"
+      ]
+    },
+    "il": {
+      "market": [
+        "MD_IL_MF"
+      ],
+      "study": [
+        "MD_IL_S"
+      ],
+      "manufacture": [
+        "MD_IL_MF"
+      ]
+    },
+    "sg": {
+      "market": [
+        "MD_SG_M"
+      ],
+      "study": [
+        "MD_SG_S"
+      ],
+      "manufacture": [
+        "MD_SG_F"
+      ]
+    },
+    "sa": {
+      "market": [
+        "MD_SA_M"
+      ],
+      "study": [
+        "MD_SA_S"
+      ],
+      "manufacture": [
+        "MD_SA_F"
+      ]
+    },
+    "za": {
+      "market": [
+        "MD_ZA_MF"
+      ],
+      "study": [
+        "MD_ZA_S"
+      ],
+      "manufacture": [
+        "MD_ZA_MF"
+      ]
+    },
+    "mx": {
+      "market": [
+        "MD_MX_MF"
+      ],
+      "study": [
+        "MD_MX_S"
+      ],
+      "manufacture": [
+        "MD_MX_MF"
+      ]
+    },
+    "my": {
+      "market": [
+        "MD_MY_M"
+      ],
+      "study": [
+        "MD_MY_S"
+      ],
+      "manufacture": [
+        "MD_MY_F"
+      ]
+    },
+    "tr": {
+      "market": [
+        "MD_TR_MF"
+      ],
+      "study": [
+        "MD_TR_S"
+      ],
+      "manufacture": [
+        "MD_TR_MF"
+      ]
+    },
+    "id": {
+      "market": [
+        "MD_ID_MF"
+      ],
+      "study": [
+        "MD_ID_S"
+      ],
+      "manufacture": [
+        "MD_ID_MF"
+      ]
+    },
+    "pk": {
+      "market": [
+        "MD_PK_MF"
+      ],
+      "study": [
+        "MD_PK_S"
+      ],
+      "manufacture": [
+        "MD_PK_MF"
+      ]
+    },
+    "th": {
+      "market": [
+        "MD_TH_MF"
+      ],
+      "study": [
+        "MD_TH_S"
+      ],
+      "manufacture": [
+        "MD_TH_MF"
+      ]
+    },
+    "ar": {
+      "market": [
+        "MD_AR_MF"
+      ],
+      "study": [
+        "MD_AR_S"
+      ],
+      "manufacture": [
+        "MD_AR_MF"
+      ]
+    },
+    "co": {
+      "market": [
+        "MD_CO_MF"
+      ],
+      "study": [
+        "MD_CO_S"
+      ],
+      "manufacture": [
+        "MD_CO_MF"
+      ]
+    },
+    "pe": {
+      "market": [
+        "MD_PE_M"
+      ],
+      "study": [
+        "MD_PE_S"
+      ],
+      "manufacture": [
+        "MD_PE_F"
+      ]
+    },
+    "ph": {
+      "market": [
+        "MD_PH_MF"
+      ],
+      "study": [
+        "MD_PH_S"
+      ],
+      "manufacture": [
+        "MD_PH_MF"
+      ]
+    },
+    "eg": {
+      "market": [
+        "MD_EG_MF"
+      ],
+      "study": [
+        "MD_EG_S"
+      ],
+      "manufacture": [
+        "MD_EG_MF"
+      ]
+    },
+    "fi": {
+      "market": [
+        "MD_FI_MF"
+      ],
+      "study": [
+        "MD_FI_S_ALT",
+        "MD_FI_S"
+      ],
+      "manufacture": [
+        "MD_FI_MF"
+      ]
+    },
+    "at": {
+      "market": [
+        "MD_AT_MF"
+      ],
+      "study": [
+        "MD_AT_S"
+      ],
+      "manufacture": [
+        "MD_AT_MF"
+      ]
+    },
+    "pl": {
+      "market": [
+        "MD_PL_MF"
+      ],
+      "study": [
+        "MD_PL_S"
+      ],
+      "manufacture": [
+        "MD_PL_MF"
+      ]
+    },
+    "pt": {
+      "market": [
+        "MD_PT_MSF"
+      ],
+      "study": [
+        "MD_PT_MSF"
+      ],
+      "manufacture": [
+        "MD_PT_MSF"
+      ]
+    },
+    "sk": {
+      "market": [
+        "MD_SK_MF"
+      ],
+      "study": [
+        "MD_SK_S"
+      ],
+      "manufacture": [
+        "MD_SK_MF"
+      ]
+    },
+    "ua": {
+      "market": [
+        "MD_UA_MF"
+      ],
+      "study": [],
+      "manufacture": [
+        "MD_UA_MF"
+      ]
+    },
+    "ng": {
+      "market": [
+        "MD_NG_MF"
+      ],
+      "study": [
+        "MD_NG_S"
+      ],
+      "manufacture": [
+        "MD_NG_MF"
+      ]
+    },
+    "ke": {
+      "market": [
+        "MD_KE_MF"
+      ],
+      "study": [
+        "MD_KE_S"
+      ],
+      "manufacture": [
+        "MD_KE_MF"
+      ]
+    },
+    "gh": {
+      "market": [
+        "MD_GH_MF"
+      ],
+      "study": [
+        "MD_GH_S"
+      ],
+      "manufacture": [
+        "MD_GH_MF"
+      ]
+    },
+    "vn": {
+      "market": [
+        "MD_VN_MSF"
+      ],
+      "study": [
+        "MD_VN_MSF"
+      ],
+      "manufacture": [
+        "MD_VN_MSF"
+      ]
+    },
+    "bd": {
+      "market": [
+        "MD_BD_MF"
+      ],
+      "study": [
+        "MD_BD_S"
+      ],
+      "manufacture": [
+        "MD_BD_MF"
+      ]
+    },
+    "kz": {
+      "market": [
+        "MD_KZ_MSF"
+      ],
+      "study": [
+        "MD_KZ_MSF"
+      ],
+      "manufacture": [
+        "MD_KZ_MSF"
+      ]
+    },
+    "tn": {
+      "market": [
+        "MD_TN_M"
+      ],
+      "study": [],
+      "manufacture": [
+        "MD_TN_F"
+      ]
+    },
+    "dz": {
+      "market": [
+        "MD_DZ_M"
+      ],
+      "study": [],
+      "manufacture": []
+    },
+    "am": {
+      "market": [
+        "MD_AM_M"
+      ],
+      "study": [
+        "MD_AM_S"
+      ],
+      "manufacture": []
+    },
+    "cr": {
+      "market": [
+        "MD_CR_M"
+      ],
+      "study": [
+        "MD_CR_S"
+      ],
+      "manufacture": [
+        "MD_CR_F"
+      ]
+    },
+    "ec": {
+      "market": [
+        "MD_EC_M"
+      ],
+      "study": [
+        "MD_EC_S"
+      ],
+      "manufacture": [
+        "MD_EC_F"
+      ]
+    },
+    "uz": {
+      "market": [
+        "MD_UZ_M"
+      ],
+      "study": [
+        "MD_UZ_S"
+      ],
+      "manufacture": []
+    },
+    "az": {
+      "market": [
+        "MD_AZ_M"
+      ],
+      "study": [],
+      "manufacture": [
+        "MD_AZ_F"
+      ]
+    },
+    "li": {
+      "market": [
+        "MD_LI_MF"
+      ],
+      "study": [
+        "MD_LI_S"
+      ],
+      "manufacture": [
+        "MD_LI_MF"
+      ]
+    },
+    "ie": {
+      "market": [
+        "MD_IE_MF"
+      ],
+      "study": [
+        "MD_IE_S"
+      ],
+      "manufacture": [
+        "MD_IE_MF"
+      ]
+    },
+    "cz": {
+      "market": [
+        "MD_CZ_MF"
+      ],
+      "study": [
+        "MD_CZ_S"
+      ],
+      "manufacture": [
+        "MD_CZ_MF"
+      ]
+    },
+    "gr": {
+      "market": [
+        "MD_GR_MF"
+      ],
+      "study": [
+        "MD_GR_S"
+      ],
+      "manufacture": [
+        "MD_GR_MF"
+      ]
+    },
+    "ro": {
+      "market": [
+        "MD_RO_MF"
+      ],
+      "study": [
+        "MD_RO_S"
+      ],
+      "manufacture": [
+        "MD_RO_MF"
+      ]
+    },
+    "ee": {
+      "market": [
+        "MD_EE_MF"
+      ],
+      "study": [
+        "MD_EE_S"
+      ],
+      "manufacture": [
+        "MD_EE_MF"
+      ]
+    },
+    "cl": {
+      "market": [
+        "MD_CL_MF"
+      ],
+      "study": [
+        "MD_CL_S"
+      ],
+      "manufacture": [
+        "MD_CL_MF"
+      ]
+    },
+    "lt": {
+      "market": [
+        "MD_LT_MF"
+      ],
+      "study": [
+        "MD_LT_S"
+      ],
+      "manufacture": [
+        "MD_LT_MF"
+      ]
+    },
+    "lv": {
+      "market": [
+        "MD_LV_MF"
+      ],
+      "study": [
+        "MD_LV_S"
+      ],
+      "manufacture": [
+        "MD_LV_MF"
+      ]
+    },
+    "cy": {
+      "market": [
+        "MD_CY_MF"
+      ],
+      "study": [
+        "MD_CY_S"
+      ],
+      "manufacture": [
+        "MD_CY_MF"
+      ]
+    },
+    "bg": {
+      "market": [
+        "MD_BG_MSF"
+      ],
+      "study": [
+        "MD_BG_MSF"
+      ],
+      "manufacture": [
+        "MD_BG_MSF"
+      ]
+    },
+    "hr": {
+      "market": [
+        "MD_HR_MF"
+      ],
+      "study": [
+        "MD_HR_S"
+      ],
+      "manufacture": [
+        "MD_HR_MF"
+      ]
+    },
+    "mt": {
+      "market": [
+        "MD_MT_MF"
+      ],
+      "study": [
+        "MD_MT_S"
+      ],
+      "manufacture": [
+        "MD_MT_MF"
+      ]
     }
-  }
+  },
+  "spaceSources": {
+    "dz": "SPACE_DZ",
+    "ar": "SPACE_AR",
+    "am": "SPACE_AM",
+    "au": "SPACE_AU",
+    "at": "SPACE_AT",
+    "az": "SPACE_AZ",
+    "by": "SPACE_BY",
+    "be": "SPACE_BE",
+    "br": "SPACE_BR",
+    "ca": "SPACE_CA",
+    "cn": "SPACE_CN",
+    "co": "SPACE_CO",
+    "cr": "SPACE_CR",
+    "dj": "SPACE_DJ",
+    "dk": "SPACE_DK",
+    "ec": "SPACE_EC",
+    "fi": "SPACE_FI",
+    "fr": "SPACE_FR",
+    "de": "SPACE_DE",
+    "gh": "SPACE_GH",
+    "id": "SPACE_ID",
+    "it": "SPACE_IT",
+    "jp": "SPACE_JP",
+    "kz": "SPACE_KZ",
+    "ke": "SPACE_KE",
+    "li": "SPACE_LI",
+    "lu": "SPACE_LU",
+    "na": "SPACE_NA",
+    "nl": "SPACE_NL",
+    "nz": "SPACE_NZ",
+    "ng": "SPACE_NG",
+    "no": "SPACE_NO",
+    "pk": "SPACE_PK",
+    "pe": "SPACE_PE",
+    "ph": "SPACE_PH",
+    "pl": "SPACE_PL",
+    "pt": "SPACE_PT",
+    "kr": "SPACE_KR",
+    "ru": "SPACE_RU",
+    "za": "SPACE_ZA",
+    "sk": "SPACE_SK",
+    "si": "SPACE_SI",
+    "es": "SPACE_ES",
+    "se": "SPACE_SE",
+    "tn": "SPACE_TN",
+    "tr": "SPACE_TR",
+    "ua": "SPACE_UA",
+    "gb": "SPACE_GB",
+    "us": "SPACE_US",
+    "uz": "SPACE_UZ",
+    "in": "SPACE_IN",
+    "ae": "SPACE_AE",
+    "tw": "SPACE_TW",
+    "ch": "SPACE_CH",
+    "sg": "SPACE_SG",
+    "il": "SPACE_IL",
+    "my": "SPACE_MY",
+    "mx": "SPACE_MX",
+    "eg": "SPACE_EG",
+    "sa": "SPACE_SA",
+    "th": "SPACE_TH",
+    "ir": "SPACE_IR",
+    "vn": "SPACE_VN",
+    "bd": "SPACE_BD",
+    "cl": "SPACE_CL",
+    "ro": "SPACE_RO",
+    "gr": "SPACE_GR",
+    "ee": "SPACE_EE",
+    "cz": "SPACE_CZ",
+    "ie": "SPACE_IE",
+    "hu": "SPACE_HU",
+    "lv": "SPACE_LV",
+    "lt": "SPACE_LT",
+    "bg": "SPACE_BG",
+    "hr": "SPACE_HR",
+    "cy": "SPACE_CY",
+    "mt": "SPACE_MT"
+  },
+  "catalogueCountries": [
+    "dz",
+    "ar",
+    "am",
+    "au",
+    "at",
+    "az",
+    "by",
+    "be",
+    "br",
+    "ca",
+    "cn",
+    "co",
+    "cr",
+    "dj",
+    "dk",
+    "ec",
+    "fi",
+    "fr",
+    "de",
+    "gh",
+    "id",
+    "it",
+    "jp",
+    "kz",
+    "ke",
+    "li",
+    "lu",
+    "na",
+    "nl",
+    "nz",
+    "ng",
+    "no",
+    "pk",
+    "pe",
+    "ph",
+    "pl",
+    "pt",
+    "kr",
+    "ru",
+    "za",
+    "sk",
+    "si",
+    "es",
+    "se",
+    "tn",
+    "tr",
+    "ua",
+    "gb",
+    "us",
+    "uz"
+  ],
+  "esaCountries": [
+    "at",
+    "be",
+    "cz",
+    "dk",
+    "ee",
+    "fi",
+    "fr",
+    "de",
+    "gr",
+    "hu",
+    "ie",
+    "it",
+    "lu",
+    "nl",
+    "no",
+    "pl",
+    "pt",
+    "ro",
+    "si",
+    "es",
+    "se",
+    "ch",
+    "gb"
+  ],
+  "services": {
+    "axiom": [
+      "AXISS"
+    ],
+    "ice": [
+      "CUBES",
+      "ICE"
+    ],
+    "spacebd": [
+      "SPACEBD",
+      "SEEP"
+    ],
+    "dragon": [
+      "DRAGON"
+    ]
+  },
+  "facilities": {
+    "jaxa": [
+      "KIBO",
+      "JPSAFE"
+    ],
+    "roscosmos": [
+      "RORG"
+    ],
+    "haven1": [
+      "VAST",
+      "VASTOLD"
+    ],
+    "axiom": [
+      "AXCARGO"
+    ],
+    "shepard": [
+      "PAUSE"
+    ]
+  },
+  "environments": {
+    "iss": {
+      "stage": "ISS · facility unassigned",
+      "change": "Power, data, crew time and safety review depend on the assigned segment and rack.",
+      "request": "Name the facility, integration team and transport vehicle before selecting tests.",
+      "source": "ISSCOOP"
+    },
+    "nasa": {
+      "stage": "NASA · US segment",
+      "change": "Rack interfaces and crew tasks vary by facility. A station-level standard cannot set a device test profile on its own.",
+      "request": "Request the assigned rack interface, active stowage plan and safety review schedule.",
+      "source": "PAYLOAD"
+    },
+    "jaxa": {
+      "stage": "JAXA · Kibo",
+      "change": "The pressurized module supports work inside the cabin. The exposed facility is outside. An external demonstration cannot validate a crew procedure inside the cabin.",
+      "request": "Ask for the rack or external adapter, crew access plan and latest interface drawings.",
+      "source": "KIBO"
+    },
+    "roscosmos": {
+      "stage": "Roscosmos · ISS Russian segment",
+      "change": "GOST R 52017-2023 covers experiment preparation, execution and records. The exact rack, power and telemetry limits remain specific to the assignment.",
+      "request": "Request the approved experiment programme, segment interface document and ground rehearsal criteria.",
+      "source": "RSEG"
+    },
+    "esa": {
+      "stage": "ESA · Columbus",
+      "change": "A crew-operated task and a remotely commanded experiment need different access, power and data arrangements.",
+      "request": "Confirm the Columbus facility and whether the crew can reach, clean and reset the device.",
+      "source": "ESA"
+    },
+    "csa": {
+      "stage": "CSA · ISS research",
+      "change": "A Canadian sponsor can use a partner facility. The facility determines physical access and onboard services.",
+      "request": "Identify the host module, crew allocation and partner responsible for safety review.",
+      "source": "CSA"
+    },
+    "tiangong": {
+      "stage": "CMSA · Tiangong",
+      "change": "The selected Chinese host and facility determine stowage, crew time and available data services. The public call is a programme example.",
+      "request": "Request the current call, approved host, rack interface and data transfer procedure.",
+      "source": "CSS"
+    },
+    "bas": {
+      "stage": "ISRO · BAS project",
+      "change": "The intended module and project phase affect research access. Public project approval supplies no device-level limits.",
+      "request": "Ask which phase can host the study and when controlled interface documents will be released.",
+      "source": "BAS"
+    },
+    "ros": {
+      "stage": "Roscosmos · proposed Russian station",
+      "change": "A future station project has its own configuration. Do not transfer existing ISS segment allocations.",
+      "request": "Obtain current project status, proposed module and programme office confirmation.",
+      "source": "ROS"
+    },
+    "axiom": {
+      "stage": "Axiom Station project",
+      "change": "An attached phase, an independent station and a private mission visiting the ISS can each involve different handovers.",
+      "request": "Confirm the destination phase, transfer vehicle and who owns safety acceptance at each interface.",
+      "source": "AXIOM"
+    },
+    "starlab": {
+      "stage": "Starlab project",
+      "change": "A glovebox, workbench and human research facility imply different access and containment assumptions.",
+      "request": "Select a facility and obtain the latest contracted handbook revision and interface limits.",
+      "source": "STARLAB"
+    },
+    "reef": {
+      "stage": "Orbital Reef project",
+      "change": "Public programme descriptions cannot confirm an assigned research location or crew services.",
+      "request": "Ask for project status and a written allocation for storage, power, data and handling.",
+      "source": "REEF"
+    },
+    "haven1": {
+      "stage": "Vast · Haven-1 Lab project",
+      "change": "Vast describes eight locker-equivalent slots with 100 W continuous power each. Its earlier announcement listed ten slots. Treat public figures as planning assumptions.",
+      "request": "Request a signed slot allocation, peak-power and heat-rejection limits and the interface revision.",
+      "source": "VAST"
+    },
+    "haven2": {
+      "stage": "Vast · Haven-2 project",
+      "change": "Haven-1 allocations cannot establish the space, power or crew services available on Haven-2.",
+      "request": "Verify the module, delivery phase, rack envelope and maintenance access independently.",
+      "source": "HAVEN2"
+    },
+    "shepard": {
+      "stage": "Blue Origin · New Shepard · paused",
+      "change": "Suborbital exposure lasts minutes and can use different gravity profiles. In January 2026 Blue Origin announced a pause of at least two years.",
+      "request": "Use only for comparison until a flight is confirmed. Ask for the actual profile and autonomous run window.",
+      "source": "PAUSE"
+    },
+    "rider": {
+      "stage": "ESA · Space Rider project",
+      "change": "An uncrewed returnable experiment must operate without onboard staff.",
+      "request": "Confirm autonomous startup, interruption recovery and handover after return.",
+      "source": "RSPACE"
+    },
+    "commercial": {
+      "stage": "Commercial flight · provider undecided",
+      "change": "A short suborbital run, an orbital cabin and an uncrewed return mission impose different time and access constraints.",
+      "request": "Ask for the flight profile, operating window, environmental limits and recovery plan before booking tests.",
+      "source": "PLATFORM"
+    },
+    "otherNASA": {
+      "stage": "NASA mission outside the ISS",
+      "change": "Different programmes can invoke different verification standards and revisions.",
+      "request": "Ask the mission office for the contractually invoked test plan and evidence acceptance process.",
+      "source": "GEVS"
+    },
+    "unknown": {
+      "stage": "Flight environment undecided",
+      "change": "The device may experience different conditions in transport, storage, use and return.",
+      "request": "Identify the carrier and the operating location separately. Obtain the environment for each phase.",
+      "source": "RISK"
+    },
+    "service_axiom": {
+      "stage": "Axiom Space · private ISS visit",
+      "change": "Ax-1 involved research integration with NASA and training of private crew. A short visit constrains rehearsal and repeat sessions.",
+      "request": "Confirm who trains the operator, how many sessions fit and who accepts the equipment on the ISS.",
+      "source": "AXISS"
+    },
+    "service_ice": {
+      "stage": "Space Applications Services · ICE Cubes",
+      "change": "The Columbus framework provides power, connectivity and storage for experiment cubes. It may suit remote operation. Crew handling needs separate confirmation.",
+      "request": "Obtain the slot specification, data schedule and any permission for crew interaction.",
+      "source": "CUBES"
+    },
+    "service_spacebd": {
+      "stage": "Space BD · Kibo external adapter",
+      "change": "i-SEEP is outside Kibo. External exposure and remote operation change the thermal and access assumptions. This service cannot host a bedside procedure.",
+      "request": "Confirm external compatibility, command links and recovery. Select a cabin facility for tasks involving people.",
+      "source": "SPACEBD"
+    },
+    "service_dragon": {
+      "stage": "SpaceX · Cargo Dragon transport",
+      "change": "Cargo Dragon is uncrewed. The transport and splashdown conditions differ from use inside the station.",
+      "request": "Request stowage, temperature logging, recovery delays and handover procedures. Confirm the operating facility separately.",
+      "source": "DRAGON"
+    }
+  },
+  "atlasPages": {
+    "af": 18,
+    "al": 20,
+    "dz": 22,
+    "ad": 24,
+    "ao": 26,
+    "ag": 28,
+    "ar": 30,
+    "am": 32,
+    "au": 34,
+    "at": 36,
+    "az": 38,
+    "bs": 40,
+    "bh": 42,
+    "bd": 44,
+    "bb": 46,
+    "by": 48,
+    "be": 50,
+    "bz": 52,
+    "bj": 54,
+    "bt": 56,
+    "bo": 58,
+    "ba": 60,
+    "bw": 62,
+    "br": 64,
+    "bn": 66,
+    "bg": 68,
+    "bf": 70,
+    "bi": 72,
+    "kh": 74,
+    "cm": 76,
+    "ca": 78,
+    "cv": 80,
+    "cf": 82,
+    "td": 84,
+    "cl": 86,
+    "cn": 88,
+    "co": 90,
+    "km": 92,
+    "cg": 94,
+    "ck": 96,
+    "cr": 98,
+    "ci": 100,
+    "hr": 102,
+    "cu": 104,
+    "cy": 106,
+    "cz": 108,
+    "kp": 110,
+    "cd": 112,
+    "dk": 114,
+    "dj": 116,
+    "dm": 118,
+    "do": 120,
+    "ec": 122,
+    "eg": 124,
+    "sv": 126,
+    "gq": 128,
+    "er": 130,
+    "ee": 132,
+    "sz": 134,
+    "et": 136,
+    "fj": 138,
+    "fi": 140,
+    "fr": 142,
+    "ga": 144,
+    "gm": 146,
+    "ge": 148,
+    "de": 150,
+    "gh": 152,
+    "gr": 154,
+    "gd": 156,
+    "gt": 158,
+    "gn": 160,
+    "gw": 162,
+    "gy": 164,
+    "ht": 166,
+    "hn": 168,
+    "hu": 170,
+    "is": 172,
+    "in": 174,
+    "id": 176,
+    "ir": 178,
+    "iq": 180,
+    "ie": 182,
+    "il": 184,
+    "it": 186,
+    "jm": 188,
+    "jp": 190,
+    "jo": 192,
+    "kz": 194,
+    "ke": 196,
+    "ki": 198,
+    "kw": 200,
+    "kg": 202,
+    "la": 204,
+    "lv": 206,
+    "lb": 208,
+    "ls": 210,
+    "lr": 212,
+    "ly": 214,
+    "lt": 216,
+    "lu": 218,
+    "mg": 220,
+    "mw": 222,
+    "my": 224,
+    "mv": 226,
+    "ml": 228,
+    "mt": 230,
+    "mh": 232,
+    "mr": 234,
+    "mu": 236,
+    "mx": 238,
+    "fm": 240,
+    "mc": 242,
+    "mn": 244,
+    "me": 246,
+    "ma": 248,
+    "mz": 250,
+    "mm": 252,
+    "na": 254,
+    "nr": 256,
+    "np": 258,
+    "nl": 260,
+    "nz": 262,
+    "ni": 264,
+    "ne": 266,
+    "ng": 268,
+    "nu": 270,
+    "mk": 272,
+    "no": 274,
+    "om": 276,
+    "pk": 278,
+    "pw": 280,
+    "pa": 282,
+    "pg": 284,
+    "py": 286,
+    "pe": 288,
+    "ph": 290,
+    "pl": 292,
+    "pt": 294,
+    "qa": 296,
+    "kr": 298,
+    "md": 300,
+    "ro": 302,
+    "ru": 304,
+    "rw": 306,
+    "kn": 308,
+    "lc": 310,
+    "vc": 312,
+    "ws": 314,
+    "sm": 316,
+    "st": 318,
+    "sa": 320,
+    "sn": 322,
+    "rs": 324,
+    "sc": 326,
+    "sl": 328,
+    "sg": 330,
+    "sk": 332,
+    "si": 334,
+    "sb": 336,
+    "so": 338,
+    "za": 340,
+    "ss": 342,
+    "es": 344,
+    "lk": 346,
+    "sd": 348,
+    "sr": 350,
+    "se": 352,
+    "ch": 354,
+    "sy": 356,
+    "tj": 358,
+    "th": 360,
+    "tl": 362,
+    "tg": 364,
+    "to": 366,
+    "tt": 368,
+    "tn": 370,
+    "tr": 372,
+    "tm": 374,
+    "tv": 376,
+    "ug": 378,
+    "ua": 380,
+    "ae": 382,
+    "gb": 384,
+    "tz": 386,
+    "us": 388,
+    "uy": 390,
+    "uz": 392,
+    "vu": 394,
+    "ve": 396,
+    "vn": 398,
+    "ye": 400,
+    "zm": 402,
+    "zw": 404
+  },
+  "atlasUrl": "https://cdn.who.int/media/docs/default-source/medical-devices/global-atlas-of-medical-devices/gamd_book-v8aa.pdf",
+  "eaeu": [
+    "am",
+    "by",
+    "kz",
+    "kg",
+    "ru"
+  ]
 }

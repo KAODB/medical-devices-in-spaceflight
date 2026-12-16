@@ -310,12 +310,32 @@ const searchable=DATA.map(r=>{
   const extra=normalize([note?.name,note?.finding,questions[r.id],updates[r.id]?.text,highlights[r.id]].join(' '));
   return {r,primary,extra,note};
 });
+const programmes=[
+  [/\b(jaxa|kibo|kibō|japan|japanese)\b|日本|きぼう/,'JAXA · Kibo','platform=iss&partner=jaxa'],
+  [/\b(roscosmos|russia|russian)\b|роскосмос|俄羅斯/,'Roscosmos · Russian ISS segment','platform=iss&partner=roscosmos'],
+  [/\b(tiangong|cmsa|china)\b|天宮|天宫/,'CMSA · Tiangong','platform=tiangong'],
+  [/\b(esa|columbus)\b/,'ESA · Columbus','platform=iss&partner=esa'],
+  [/\b(isro|india)\b/,'ISRO · BAS project','platform=bas'],
+  [/\b(spacex|cargo dragon)\b/,'SpaceX · Cargo Dragon','platform=iss&service=dragon'],
+  [/\b(ice cubes)\b/,'ICE Cubes · Columbus','platform=iss&service=ice'],
+  [/\b(space bd)\b/,'Space BD · Kibo','platform=iss&service=spacebd'],
+  [/\b(haven 1|vast)\b/,'Vast · Haven-1','platform=haven1'],
+  [/\baxiom station\b/,'Axiom Station','platform=axiom'],
+  [/\baxiom\b/,'Axiom Space · ISS','platform=iss&service=axiom']
+];
 const size=4;
 let page=0;
 const labels=[...document.querySelectorAll('th')].map(t=>t.textContent);
 function render(){
   const query=normalize($('q').value), sec=$('sec').value, rel=$('rel').value;
   const station=$('station').value;
+  const route=programmes.find(([pattern])=>pattern.test(query));
+  $('programme-route').hidden=!route;
+  if(route){
+    const a=$('programme-route').firstElementChild;
+    a.textContent='Check requirements for '+route[1]+' →';
+    a.href='requirements/?'+route[2];
+  }
   const tokens=query.split(' ');
   const exactId=/^[a-h] ?[0-9]{2}$/.test(query)?query.replace(' ',''):null;
   function has(value,token){
