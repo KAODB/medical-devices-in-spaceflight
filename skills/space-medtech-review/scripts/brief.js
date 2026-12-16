@@ -59,7 +59,8 @@ const SpaceReview = (() => {
     const flow=data.flow[device];
     const examples=flow.examples.map(id=>({id,title:data.cases[id][0],finding:data.cases[id][1],url:data.cases[id][2],record:root+'#case-'+id}));
     const references=data.references.filter(r=>selected.has(r.id));
-    const first=['HRMRB','REVIEW','IVD','IDE','TWSTUDY','IMPORT','USOUND','PLATFORM']
+    // Editorial ordering for the opening question. All applicable prompts stay in the brief.
+    const first=['HRMRB','REVIEW','IVD','IDE','TWSTUDY','IMPORT','PLATFORM']
       .map(id=>references.find(r=>r.id===id)).find(Boolean);
     return {chosen,labels,gaps,flow,examples,references,first,disclaimer,checked:data.checked,link:root+'requirements/?'+new URLSearchParams(chosen)};
   }

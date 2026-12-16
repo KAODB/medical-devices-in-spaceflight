@@ -44,6 +44,10 @@ test('Source metadata, decision coverage and share links', () => {
 
 test('Trial jurisdiction, market access and flight reviews remain separate', () => {
   const base={device:'ultrasound',activity:'research',market:'us'};
+  assert.equal(plan({...base,platform:'iss'}).first.id,'HRMRB');
+  const offStation=plan({...base,platform:'commercial'});
+  assert.equal(offStation.first.id,'PLATFORM');
+  assert.ok(offStation.references.some(r=>r.id==='USOUND'));
   const iss=ids({...base,platform:'iss'});
   for(const id of ['HRMRB','IRB','ISS','USOUND','QMSR']) assert.ok(iss.includes(id));
   for(const id of ['IDE','IMPORT','TWSTUDY','GEVS']) assert.ok(!iss.includes(id));
