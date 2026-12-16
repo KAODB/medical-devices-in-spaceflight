@@ -453,3 +453,5 @@ body:has(dialog[open]){overflow:hidden}
 #record .kicker{margin-right:30px}
 #record .small{margin:14px 0 4px}
 #record .req-entry{margin:0}
+#more{display:block;width:100%;margin-top:12px;padding:12px;border:1px solid #c4d4e6;border-radius:8px;background:var(--card);color:var(--blue);font-size:15px;font-weight:700}
+#more:hover{background:#edf4ff}

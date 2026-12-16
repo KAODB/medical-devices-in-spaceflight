@@ -191,7 +191,8 @@ function revealHash(){
   const hash=location.hash.slice(1);
   const note=caseList.find(item=>item.id===hash);
   const views=['database','analyses','cases','contact','report','method','pricing'];
-  const view=note?'cases':hash==='sample'?'contact':views.includes(hash)?hash:'';
+  const record=/^record-/.test(hash)&&byId.has(hash.slice(7))?hash.slice(7):'';
+  const view=note?'cases':record?'database':hash==='sample'?'contact':views.includes(hash)?hash:'';
   document.body.classList.toggle('landing',!view);
   document.querySelector('.hero').hidden=!!view;
   document.querySelector('main').hidden=!view;
@@ -215,8 +216,14 @@ function revealHash(){
   }
   if(note) note.scrollIntoView({behavior:'instant'});
   else window.scrollTo({top:0,behavior:'instant'});
+  if(record) showRecord(record);
 }
 window.addEventListener('hashchange',revealHash);
+// An open record owns the address bar, so the link can be copied or shared.
+let recordReturn='#database';
+$('record').addEventListener('close',()=>{
+  if(!$('record').open&&location.hash.startsWith('#record-')) history.replaceState(null,'',recordReturn);
+});
 
 const documented=value=>value.replace(/^Not found/,'Not documented');
 // Cited sources come first in the data, so their position is the number used in the findings.
@@ -277,6 +284,8 @@ function showRecord(id){
   const actions=el('div',undefined,'more-actions');
   if(!notes.has(id)) actions.append(guideLink(id),action('Ask about this device →',()=>ask([id],'Which comparable devices have flight evidence for this task?')));
   box.append(actions);
+  if(!location.hash.startsWith('#record-')) recordReturn=location.hash||'#database';
+  history.replaceState(null,'','#record-'+id);
   $('record').showModal();
   $('record').scrollTop=0;
 }
@@ -345,13 +354,14 @@ limitChoices($('station'),'Space station');
 limitChoices($('rel'),'Device origin');
 
 function normalize(value){
-  return value.toLowerCase().replace(/[‐‑–—-]/g,' ').replace(/\s+/g,' ').trim();
+  return value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 }
 const searchable=DATA.map(r=>{
-  const note=notes.get(r.id);
-  const primary=normalize([r.id,r.entry,r.platform,r.years,r.status,keywords[r.id]].join(' '));
-  const extra=normalize([note?.name,note?.finding,questions[r.id],updates[r.id]?.text,highlights[r.id]].join(' '));
-  return {r,primary,extra,note};
+  const note=notes.get(r.id), {use,facts,terms}=RECORD_NOTES[r.id];
+  const name=normalize([r.id,r.entry].join(' '));
+  const primary=normalize([name,r.platform,r.years,r.status,keywords[r.id],terms].join(' '));
+  const extra=normalize([use,...facts.map(([text])=>text),note?.finding,questions[r.id],updates[r.id]?.text,highlights[r.id]].join(' '));
+  return {r,name,primary,extra,note};
 });
 const programmes=[
   [/\b(jaxa|kibo|kibō|japan|japanese)\b|日本|きぼう/,'JAXA · Kibo','platform=iss&partner=jaxa'],
@@ -366,8 +376,19 @@ const programmes=[
   [/\baxiom station\b/,'Axiom Station','platform=axiom'],
   [/\baxiom\b/,'Axiom Space · ISS','platform=iss&service=axiom']
 ];
-const size=4;
-let page=0;
+// Terms match from the start of a word, so "ear" skips "wearable". Plural endings are optional.
+function has(value,token){
+  if(token==='iss') return /\biss\b/.test(value);
+  const stem=token.length>3?token.replace(/([^s])s$/,'$1'):token;
+  return (' '+value).includes(' '+stem);
+}
+const generic=new Set('a an and for in of on or the to with device devices equipment medical monitor space spaceflight study system test testing tests tool'.split(' '));
+function closest(query){
+  const tokens=query.split(' ').filter(t=>!generic.has(t));
+  return searchable.map(item=>({...item,hits:tokens.filter(t=>has(item.primary+' '+item.extra,t))}))
+    .filter(({hits})=>hits.length).sort((a,b)=>b.hits.length-a.hits.length).slice(0,3);
+}
+let shown=4;
 const labels=[...document.querySelectorAll('th')].map(t=>t.textContent);
 function render(){
   const query=normalize($('q').value), sec=$('sec').value, rel=$('rel').value;
@@ -381,27 +402,21 @@ function render(){
   }
   const tokens=query.split(' ');
   const exactId=/^[a-h] ?[0-9]{2}$/.test(query)?query.replace(' ',''):null;
-  function has(value,token){
-    if(token==='iss') return /\biss\b/.test(value);
-    return value.includes(token);
-  }
   const matches=searchable.filter(({r,primary,extra,note})=>
     (!station||has(normalize(r.platform),station))&&(!sec||r.section===sec)&&(!rel||r.ground_device.startsWith(rel))&&
     (!$('has-notes').checked||note)&&(exactId?r.id.toLowerCase().replace('-','')===exactId:tokens.every(t=>has(primary+' '+extra,t))));
-  function rank({r,note,primary}){
-    if(normalize(r.id)===query) return 3;
-    return (note?1:0)+(query&&primary.includes(query)?1:0);
+  function rank({name,primary,note}){
+    return (query&&tokens.every(t=>has(name,t))?4:0)+(query&&tokens.every(t=>has(primary,t))?2:0)+(note?1:0);
   }
   matches.sort((a,b)=>rank(b)-rank(a));
-  const total=matches.length, start=page*size, end=Math.min(total,start+size);
-  $('rows').replaceChildren(...matches.slice(start,end).map(({r,note})=>{
+  const total=matches.length, end=Math.min(total,shown);
+  $('rows').replaceChildren(...matches.slice(0,end).map(({r,note})=>{
     const tr=el('tr'), entry=cell('');
     entry.append(action(r.entry,()=>showRecord(r.id),'record-link'));
-    if(note){
-      entry.firstChild.append(el('span',highlights[r.id],'highlight'),el('span','Case notes →','flag'));
-    }
+    entry.firstChild.append(el('span',highlights[r.id]||RECORD_NOTES[r.id].use,'highlight'));
+    if(note) entry.firstChild.append(el('span','Case notes →','flag'));
     if(r.see_also) entry.append(el('span','See also '+r.see_also,'see'));
-    tr.append(cell(r.id,'id'),entry,cell(r.platform),cell(r.years));
+    tr.append(cell(r.id,'id'),entry,cell(documented(r.platform)),cell(documented(r.years)));
     [...tr.cells].forEach((c,i)=>c.dataset.label=labels[i]);
     return tr;
   }));
@@ -409,10 +424,9 @@ function render(){
   $('filters').textContent=active?'Filters •':'Filters';
   document.querySelector('.try').hidden=!!(query||active||!$('filter-fields').hidden);
   $('clear').hidden=!(query||active);
-  $('count').textContent=total?'Showing '+(start+1)+'–'+end+' of '+total+' matching entries':'0 matching entries';
-  $('prev').disabled=!page; $('next').disabled=end>=total;
-  $('page').textContent=(page+1)+' / '+Math.ceil(total/size);
-  $('pages').hidden=total<=size;
+  $('count').textContent=total?'Showing '+end+' of '+total+(query||active?' matching':'')+(total===1?' record':' records'):'0 matching records';
+  $('more').hidden=end>=total;
+  $('more').textContent='Show '+Math.min(20,total-end)+' more ↓';
   $('empty').hidden=!!total;
   const related=$('related-search');
   related.replaceChildren();
@@ -427,7 +441,17 @@ function render(){
         related.append(link);
       }
       related.append(el('p','These cases share a feature. They cannot confirm flight history for your device.','small'));
-    }else related.append(el('p','Describe the function or choose a task to look for related cases.'));
+    }else{
+      const near=closest(query);
+      if(near.length) related.append(el('h3','Closest records'));
+      for(const {r,hits} of near){
+        const link=el('a',r.id+' · '+r.entry);
+        link.href='#record-'+r.id;
+        link.append(el('small','Matches '+hits.join(', ')));
+        related.append(link);
+      }
+      if(!near.length) related.append(el('p','Describe the function or choose a task to look for related cases.'));
+    }
   }
   document.querySelector('.table-wrap').hidden=!total;
 }
@@ -436,7 +460,7 @@ function fresh(){
   if($('station').value) url.searchParams.set('station',$('station').value);
   else url.searchParams.delete('station');
   if(url.href!==location.href) history.replaceState(null,'',url);
-  page=0;render();
+  shown=4;render();
 }
 function search(value){
   $('q').value=value;
@@ -465,11 +489,12 @@ $('unlisted').onclick=()=>{
 $('ask-missing').addEventListener('click',()=>ask([], 'Which devices with a similar clinical use have flown?', $('q').value));
 $('q').addEventListener('input',fresh);
 for(const key of ['sec','rel','station','has-notes']) $(key).addEventListener('change',fresh);
-for(const key of ['next','prev']) $(key).addEventListener('click',()=>{
-  page+=key==='next'?1:-1;
+$('more').onclick=()=>{
+  const next=shown;
+  shown+=20;
   render();
-  $('database').scrollIntoView();
-});
+  $('rows').rows[next].querySelector('button').focus({preventScroll:true});
+};
 render();
 
 revealHash();
