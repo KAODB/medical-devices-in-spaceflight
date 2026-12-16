@@ -23,7 +23,85 @@ const SpaceReview = (() => {
     const background=!national.length&&page?data.atlasUrl+'#page='+page:null;
     return {role,label:fields[role],code,name,level,status,national,regional,background};
   }
-  function build(data,input={}){
+  // Match shared tasks, never infer that the proposed device flew. Each rule
+  // contributes at most once per case. Ties follow the editorial order.
+  const similarities=[
+    [/dialys|renal replacement|hemofiltra|haemofiltra|透析|洗腎/,'fluid handling','D-01','fluid'],
+    [/dialys|renal replacement|hemofiltra|haemofiltra|透析|洗腎/,'blood handling','C-03','lab'],
+    [/glucose|insulin|diabet|\bcgm\b|血糖|胰島素/,'glucose monitoring','H-13','monitor'],
+    [/ecg|ekg|holter|cardiac rhythm|arrhythm|electrocardio|心電|心律/,'ECG recording','G-23','monitor'],
+    [/wearable|garment|smart ?watch|wrist|patch|sensor|heart rate|pressure monitor|blood pressure|pulse|oximet|sleep|vital sign|biosignal|telemetry|eeg|穿戴|感測|心率|血壓|血氧/,'body monitoring','B-01','monitor'],
+    [/ultrasound|sonogra|doppler|echocard|超音波|超聲/,'ultrasound acquisition','A-03','ultrasound'],
+    [/fundus|retina|ophthal|eye |optical|\boct\b|microscop|眼底|視網膜/,'optical alignment','F-01','imaging'],
+    [/x[ -]?ray|radiogra|\bct\b|\bmri\b|imaging|camera|scanner|影像|攝影/,'image capture','A-05','imaging'],
+    [/fluid|infusion|intravenous|syringe|pump|catheter|liquid|輸液|幫浦|液體/,'fluid handling','D-01','fluid'],
+    [/miniatur|mass budget|compact pump|輕量|小型化/,'mass and accessories','D-12','fluid'],
+    [/blood (test|analy|count)|cytomet|biochem|lab[- ]on|microfluid|血液分析|血球/,'blood analysis','C-03','lab'],
+    [/cartridge|cuvette|reagent|assay|analy[sz]er|laboratory|centrifug|檢驗|試劑/,'handling lab consumables','C-04','lab'],
+    [/sample|sampling|specimen|blood draw|plasma|採血|採樣|檢體/,'specimen handling','H-06','lab'],
+    [/storage|packaging|humidity|immunoassay|moisture|保存|包裝/,'storage and moisture','H-04','lab'],
+    [/respirat|airway|ventilat|oxygen|emergency|resuscit|\bcpr\b|defibrill|first aid|呼吸|急救/,'emergency setup in a drill','D-03','care'],
+    [/surg|robot|latency|endoscop|手術|機器人/,'remote control and delay','D-09','care'],
+    [/telemed|remote|software|\bapp\b|virtual care|video call|遠距|軟體/,'remote workflow','H-10','software'],
+    [/offline|cloud|connection|connectivity|network|transmi|離線|斷線/,'loss of connectivity','A-03','software'],
+    [/interference|\bemc\b|\bemi\b|electromagnetic|電磁/,'electrical interference','B-11','monitor'],
+    [/hearing|audio|user interface|button|response control|聽力|按鈕/,'response controls','F-08','human'],
+    [/muscle|strength|exercise|rehab|battery|glass|肌肉|復健|電池/,'handheld measurement or materials','E-05','human']
+  ];
+  function similar(text,skip=''){
+    const scores=new Map();
+    for(const [pattern,reason,id,task] of similarities){
+      if(id===skip||!pattern.test(text.toLowerCase())) continue;
+      const hit=scores.get(id)||{id,task,reasons:[]};
+      hit.reasons.push(reason);
+      scores.set(id,hit);
+    }
+    return [...scores.values()].sort((a,b)=>b.reasons.length-a.reasons.length)
+      .slice(0,3).map(hit=>({...hit,reason:hit.reasons.join(' and ')}));
+  }
+  function cleanProfile(profile={}){
+    const fields=['name','features','operator'];
+    return Object.fromEntries(fields.map(key=>[key,typeof profile?.[key]==='string'?
+      profile[key].replace(/[\x00-\x1F\x7F]/g,' ').trim().slice(0,160):'']));
+  }
+  function contextualize(data,plan,profile){
+    const {record,activity}=plan.chosen;
+    const info=cleanProfile(profile);
+    const name=record?data.records[record][1]:info.name||plan.flow.label;
+    const [platform,status,category,group]=data.inventory[record]||[];
+    const topic=record?data.focus[record]:info.features||info.name;
+    const intro=record?[record+' · '+name,category+' · Indexed platform · '+platform+' · Status · '+status]:
+      [name,info.features,info.operator&&'Operator · '+info.operator].filter(Boolean);
+    const focus=record?'Which records document '+topic+'?':
+      topic?'What evidence covers “'+topic+'” for '+(info.operator||'the proposed operator')+'?':plan.flow.question;
+    const hits=similar([record||info.name?name:'',info.features,info.operator].join(' '),record);
+    for(const id of plan.flow.examples){
+      if(hits.length>=3) break;
+      if(id!==record&&!hits.some(h=>h.id===id)) hits.push({id,reason:'shared task group · '+plan.flow.label});
+    }
+    plan.examples=hits.map(({id,reason})=>{
+      const [title,finding,url]=data.cases[id];
+      return {id,reason,title,finding,url,record:root+'#case-'+id};
+    });
+    const recordSource=record&&data.cases[record];
+    const questions=[
+      {owner:'Device team',question:focus,evidence:record?'Evidence for '+topic+' in the proposed configuration.':plan.flow.prepare,url:recordSource?.[2]||null},
+      ...(focus===plan.flow.question?[]:[{owner:'Workflow lead',question:plan.flow.question,evidence:plan.flow.prepare}]),
+      {owner:data.options.activity[activity],question:{
+        research:'Which study decisions depend on this output, and who reviews them?',
+        bench:'Which observations can the equipment test establish without involving people?',
+        care:'Who acts on the output and how will uncertainty be escalated?',
+        unknown:'Will this be an equipment test, research involving people or clinical use?'
+      }[activity],evidence:({research:'Study protocol and oversight contacts.',bench:'Test configuration and measurable endpoints.',care:'Intended use and clinical responsibility map.',unknown:'Written description of the proposed activity.'})[activity]},
+      ...plan.environment.map(e=>({owner:e.stage,question:e.request,evidence:e.change,url:plan.references.find(r=>r.id===e.source)?.url})),
+      ...plan.jurisdictionChecks.map(c=>({owner:c.label+' · '+c.name,question:'Which source covers this role for '+name+'?',evidence:c.status+' · '+[...c.national,...c.regional].join(', '),url:plan.references.find(r=>r.id===(c.national[0]||c.regional[0]))?.url})),
+      ...(plan.spaceCheck?[{owner:'Space activity · '+plan.spaceCheck.name,question:plan.spaceCheck.explicit?'Which activities fall under the selected jurisdiction?':'Does this programme location apply to launch, operation or return?',evidence:plan.spaceCheck.ref?.title||'No local space source in the guide.',url:plan.spaceCheck.ref?.url}]:[]),
+      ...plan.highlights.map(r=>({owner:r.owner,question:r.question,evidence:r.title,url:r.url}))
+    ];
+    plan.report={name,intro,focus,questions,group,recordSource,profile:info};
+    return plan;
+  }
+  function build(data,input={},profile={}){
     const options={device:data.flow,...optionsFor(data)};
     const chosen={},labels=[],gaps=[];
     const record=Object.hasOwn(data.records,input.record)?input.record:null;
@@ -121,7 +199,6 @@ const SpaceReview = (() => {
     const coverage=local.length?local.join('. ')+'. Verify national rules with the local authority.':'';
     if(coverage) gaps.unshift(coverage);
     const flow=data.flow[device];
-    const examples=flow.examples.map(id=>({id,title:data.cases[id][0],finding:data.cases[id][1],url:data.cases[id][2],record:root+'#case-'+id}));
     if(platform==='unknown'&&market==='unknown') add('WHO');
     const references=data.references.filter(r=>selected.has(r.id));
     // Select distinct topics for the opening view. Keep every matching entry in the library and export.
@@ -132,10 +209,11 @@ const SpaceReview = (() => {
       if(ref&&!highlights.some(r=>r.group===ref.group)) highlights.push(ref);
       if(highlights.length===3) break;
     }
-    return {chosen,labels,gaps,coverage,environment,spaceCheck,jurisdictionChecks,flow,examples,references,highlights,first:highlights[0],disclaimer,checked:data.checked,link:root+'requirements/?'+new URLSearchParams(chosen)};
+    return contextualize(data,{chosen,labels,gaps,coverage,environment,spaceCheck,jurisdictionChecks,flow,references,highlights,first:highlights[0],disclaimer,checked:data.checked,link:root+'requirements/?'+new URLSearchParams(chosen)},profile);
   }
   function markdown(plan){
-    const lines=['# Spaceflight device review','',...plan.labels.map(x=>'- '+x),'','Source check · '+plan.checked,'',plan.disclaimer,'',
+    const safe=s=>s.replace(/[\\`*_[\]<>#|!]/g,'\\$&');
+    const lines=['# Spaceflight device review','',...plan.report.intro.map(x=>'- '+safe(x)),'',safe(plan.report.focus),'',...plan.labels.map(x=>'- '+x),'','Source check · '+plan.checked,'',plan.disclaimer,'',
       '## Three questions to start with','',
       ...plan.highlights.flatMap(r=>['**'+r.owner+'**','',r.question,'','['+r.title+']('+r.url+')','']),
       '## Clinical workflow','',plan.flow.question,'',plan.flow.prepare,'','## Confirm first','',
@@ -162,13 +240,13 @@ const SpaceReview = (() => {
       }
     }
     if(plan.examples.length) lines.push('','## Related examples','','These records illustrate specific circumstances. They do not establish a rule for another flight.','');
-    for(const c of plan.examples) lines.push('- ['+c.id+' · '+c.title+']('+c.record+') — '+c.finding+' [Source]('+c.url+')');
+    for(const c of plan.examples) lines.push('- ['+c.id+' · '+c.title+']('+c.record+') — '+c.reason+'. '+c.finding+' [Source]('+c.url+')');
     lines.push('','## All '+plan.references.length+' review items','');
     for(const r of plan.references) lines.push('### ['+r.title+']('+r.url+')','','*'+r.type+'* · '+r.owner,'',r.scope,'',r.question,'');
     lines.push('[Reopen this scenario]('+plan.link+')','');
     return lines.join('\n');
   }
-  return {build,markdown,flags,fields,optionsFor,jurisdiction};
+  return {build,similar,cleanProfile,markdown,flags,fields,optionsFor,jurisdiction};
 })();
 if(typeof module!=='undefined' && module.exports){
   module.exports=SpaceReview;

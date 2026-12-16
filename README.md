@@ -6,7 +6,21 @@ A public index of 136 device and procedure records, with 18 detailed case notes 
 
 Search the index, check requirements or compare cases. The public report, CSV, review questions and source links are free to download. Choose any indexed record or start with a task, then choose the mission and jurisdictions. You can leave undecided fields open.
 
-At the end of a brief you can preview a team worksheet or request a consultation. You review and send any appointment request yourself by email or LinkedIn. A time and fee must be agreed separately.
+[Download the nine free worksheets](worksheets/Spaceflight-preparation-kit.zip) or [inspect the classification of each entry](inventory.csv). Filter the worksheet CSV by ID. Each task group has six shared planning steps.
+
+## What the count means
+
+There are 136 searchable records. The editorial inventory counts 118 equipment groups, including systems, software, kits and device families. It counts separately described generations separately. A group can include several models or a planned demonstration. This count cannot establish how many unique medical devices have flown.
+
+- Three cross-listings share a group with an earlier entry. H-02 maps to A-03 (Butterfly), E-06 to B-16 (MetabolicSpace) and G-03 to C-02 (Reflotron IV).
+- Eight records focus on procedures or measurements. Seven combine multiple products, studies or mission lists. These 15 records are searchable and excluded from the equipment count. See the inventory for all assignments.
+- The 18 detailed cases include ground and design work. A related case may involve only one shared feature and a different mission.
+
+## Unlisted devices and report previews
+
+Use **Describe a device** to search by function. Matching uses a local keyword list and task groups. Ties follow editorial order. If a name is unfamiliar, add function words or select a task. The site makes no AI calls. Descriptions stay in the browser unless you choose to share them. The scenario link omits free text. A saved scenario JSON includes it.
+
+At the end of a brief you can preview a rule-based device and mission report or request a consultation. The preview uses the selected record or description, mission, partners and jurisdictions. Its review prompts are editorial questions. Checkout is unavailable. You review and send any appointment request yourself by email or LinkedIn. A time and fee must be agreed separately.
 
 ## Can the crew tell when to repeat a scan?
 

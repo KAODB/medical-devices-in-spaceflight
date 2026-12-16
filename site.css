@@ -411,17 +411,6 @@ body:has(dialog[open]){overflow:hidden}
 .offer:last-child .offer-body p{color:#dbe6f5}
 .offer:last-child button{color:white;background:#175ecb;border-radius:7px;padding-inline:15px}
 .offer:last-child button:hover{background:#134fa9;text-decoration:none}
-#kit-preview{width:min(490px,94vw);max-width:none;padding:clamp(20px,4vw,28px);background:white;overscroll-behavior:contain}
-#kit-preview .kicker{margin-right:30px}
-#kit-preview h2{letter-spacing:-.035em;line-height:1.24;margin-top:7px}
-#kit-preview p{font-size:15px;line-height:1.55;color:var(--muted);margin:8px 0 0}
-#kit-preview article{padding:18px 16px;background:#f0f6ff;border-radius:8px;margin:18px 0}
-#kit-preview h3{font-size:18px;margin:5px 0 12px;line-height:1.32}
-#kit-preview dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 13px;font-size:14px}
-#kit-preview dt{font-weight:750;color:#174989}
-#kit-preview dd{margin:0}
-#kit-preview .kit-status{font-size:14px}
-#kit-preview strong{display:block;color:var(--text);margin-bottom:3px}
 #pricing .back-review{display:inline-block;padding:6px 0 10px}
 @media(max-width:900px){
  .offer-list{grid-template-columns:1fr;gap:12px}
@@ -435,6 +424,15 @@ body:has(dialog[open]){overflow:hidden}
  #pricing h2{margin-bottom:18px}
 }
 @media(max-width:700px){.landing nav .wrap{gap:16px}}
-#kit-preview .choose-option{margin-top:14px;width:100%;height:auto;min-height:44px;white-space:normal;text-align:left}
-#kit-context{overflow-wrap:anywhere}
 #analysis-dialog h2{margin-bottom:10px}
+.downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin:20px 0 0}
+.downloads h3{font-size:22px;margin:6px 0}
+.downloads p{font-size:15px;color:var(--muted)}
+.downloads a,#empty a{font-size:15px;font-weight:700}
+.downloads .card>div:last-child{font-size:14px;margin-top:12px}
+#report .downloads .text-btn{margin:0}
+#related-search,#related-tasks{margin:15px 0}
+:is(#related-search,#related-tasks) a{display:block;background:white;border:1px solid #dbe4ef;margin:7px 0;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px}
+:is(#related-search,#related-tasks) small{display:block;color:#485970;font-size:13px;font-weight:500}
+:is(#related-search,#related-tasks) a:hover{border-color:var(--blue)}
+#empty .btn{margin-right:10px}

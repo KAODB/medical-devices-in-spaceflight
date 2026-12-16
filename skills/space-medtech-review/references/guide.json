@@ -154,6 +154,31 @@
       "MyotonPRO · ISS",
       "The ESA account discusses battery testing and containment of glass fragments.",
       "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Shaping_the_Future/Measuring_muscles_in_microgravity"
+    ],
+    "B-11": [
+      "Operational Bioinstrumentation System · Apollo",
+      "The design used separate ground connections to limit interference.",
+      "https://ntrs.nasa.gov/api/citations/19760005604/downloads/19760005604.pdf"
+    ],
+    "C-03": [
+      "rHEALTH ONE · ISS",
+      "The team added copper tape inside the analyzer housing to reduce interference.",
+      "https://ntrs.nasa.gov/citations/20230001079"
+    ],
+    "C-04": [
+      "HemoCue WBC DIFF · ISS",
+      "Kapton tape held the cuvette in its tray during the demonstration.",
+      "https://ntrs.nasa.gov/citations/20210000516"
+    ],
+    "F-01": [
+      "Spectralis OCT · ISS",
+      "The team changed the alignment stage for microgravity.",
+      "https://ntrs.nasa.gov/citations/20150003006"
+    ],
+    "H-13": [
+      "Suite Ride · suborbital and orbital evidence",
+      "The dose accuracy demonstration took place on a suborbital flight. Separate it from the orbital study.",
+      "https://www.thenationalnews.com/future/space/2025/09/27/uae-led-research-shows-insulin-pens-and-monitors-can-work-in-space"
     ]
   },
   "records": {
@@ -5588,5 +5613,961 @@
     "kz",
     "kg",
     "ru"
-  ]
+  ],
+  "focus": {
+    "A-01": "probe placement and real-time image review",
+    "A-02": "compatibility of first-generation probes and the receiving workstation",
+    "A-03": "phone pairing and image review without cloud access",
+    "A-04": "remote probe positioning when the control link is delayed",
+    "A-05": "crew positioning and the number of usable views",
+    "A-06": "capture of the intended cardiac view during the available session",
+    "A-07": "synchronization of cardiac imaging with the Spacelab protocol",
+    "A-08": "continuity of imaging records across scanner generations",
+    "A-09": "identification of the exact scanner in the mission evidence",
+    "A-10": "the provenance of early mission images",
+    "A-11": "image interpretation under the Mir communication workflow",
+    "B-01": "garment fit and visibility of live versus stored readings",
+    "B-02": "continuity of the 24-hour ECG trace after a recording gap",
+    "B-03": "identification of the recorder generation and electrode configuration",
+    "B-04": "sleep timing and synchronization of wrist activity data",
+    "B-05": "alignment of timestamps across cardiovascular instruments",
+    "B-06": "finger contact and movement during continuous pressure recording",
+    "B-07": "smart vest fit across crew sizes",
+    "B-08": "sensor placement for the non-invasive temperature estimate",
+    "B-09": "when capsule readings become available to the observer",
+    "B-10": "data transfer from wearable sensors to the tablet",
+    "B-11": "electrical interference in the recorded signals",
+    "B-12": "pairing of pressure readings with the ECG timeline",
+    "B-13": "heart rate signal loss during exercise",
+    "B-14": "which items are present in the proposed vital signs kit",
+    "B-15": "time alignment between garment signals and the reference measurement",
+    "B-16": "correlation of metabolic, temperature and heart rate streams",
+    "B-17": "movement of the waist unit during multichannel monitoring",
+    "C-01": "sample identification at the portable analyzer",
+    "C-02": "traceability of dry chemistry consumables",
+    "C-03": "electromagnetic interference around the analyzer",
+    "C-04": "retention of the cuvette during handling",
+    "C-05": "handoff of a sample to the analyzer",
+    "C-06": "sample transfer into the optical measurement path",
+    "C-07": "distinguishing a glucose sensor dropout from a recorded value",
+    "C-08": "alignment between the chip and its reader",
+    "C-09": "the handoff from collection to frozen storage",
+    "C-10": "identification of the saliva collection method",
+    "C-11": "separate handling records for dried blood and saliva",
+    "C-12": "readout timing and interpretation of test strips",
+    "D-01": "fluid path configuration across launch and operation",
+    "D-02": "access to the training unit during a simulated emergency",
+    "D-03": "retrieval time for respiratory equipment in a drill",
+    "D-04": "crew access around the restraint in a mockup",
+    "D-05": "identification of the administration set configuration",
+    "D-06": "which components are included in the fluid delivery comparison",
+    "D-07": "locating the correct item in a training pack",
+    "D-08": "accessibility of airway kit items during a rehearsal",
+    "D-09": "control delay during a simulated robotic task",
+    "D-10": "capture of the intended print pattern in a demonstration",
+    "D-11": "traceability of packaging and storage history",
+    "D-12": "which accessories are included in the mass estimate",
+    "D-13": "containment of loose liquid in a simulated setup",
+    "E-01": "crew restraint during treadmill setup",
+    "E-02": "cycle configuration and workload recording",
+    "E-03": "repeatability of pulmonary measurements",
+    "E-04": "alignment of the measurement with its breathing session",
+    "E-05": "measurement location and repeatability across operators",
+    "E-06": "alignment of cardiopulmonary and activity records",
+    "E-07": "clearance around the exercise equipment",
+    "E-08": "suit fit and the record of the exercise session",
+    "F-01": "alignment of the OCT stage without gravity",
+    "F-02": "comparability of scans across OCT generations",
+    "F-03": "camera alignment and repeat image capture",
+    "F-04": "transfer of images from the camera attachment",
+    "F-05": "handheld positioning and image quality",
+    "F-06": "repeatability of handheld pressure readings",
+    "F-07": "how a user recognizes an incomplete self-measurement",
+    "F-08": "response controls available during the hearing test",
+    "F-09": "which response interface was used in the original study",
+    "F-10": "identification of the pressure measurement endpoint",
+    "F-11": "ambient sound during the hearing assessment",
+    "F-12": "separation of environmental noise and the recorded signal",
+    "F-13": "electrode contact across multiple EEG channels",
+    "F-14": "timing of sleep recordings and interruptions",
+    "F-15": "headband movement during the sleep period",
+    "F-16": "synchronization of eye recordings and chair movement",
+    "F-17": "eye tracker calibration after repositioning",
+    "F-18": "consistency of Doppler probe position",
+    "F-19": "response reliability during visual field testing",
+    "F-20": "completeness of the historical sleep record",
+    "G-01": "identification of the cuff variant and fit",
+    "G-02": "crew mobility in the proposed pressure suit",
+    "G-03": "traceability of Reflotron consumables in the Mir record",
+    "G-04": "fit across lower body and abdominal components",
+    "G-05": "which suit variant the evidence describes",
+    "G-06": "definition of each recorded diagnostic output",
+    "G-07": "alignment of monitoring channels in the proposed set",
+    "G-08": "separation of laser Doppler and ultrasound findings",
+    "G-09": "provenance of spectra and sample identity",
+    "G-10": "fit and placement of the wearable components",
+    "G-11": "documentation of the mechanical interface",
+    "G-12": "repeatability of the optical measurement location",
+    "G-13": "motion during skin image acquisition",
+    "G-14": "EEG timing relative to the working memory task",
+    "G-15": "definition of the measured pressure endpoint",
+    "G-16": "which wristband features have flight evidence",
+    "G-17": "identification of the stimulator configuration",
+    "G-18": "which channels the monitoring system records",
+    "G-19": "sample identity at the urine analyzer",
+    "G-20": "separate configuration histories for suit and vehicle monitoring",
+    "G-21": "motion artifacts during sleep",
+    "G-22": "matching the ECG and pressure recording periods",
+    "G-23": "the recording duration required by the proposed protocol",
+    "G-24": "which components of the kit support the intended decision",
+    "G-25": "which cabinet instrument produced each result",
+    "G-26": "separation of treadmill and bicycle use records",
+    "G-27": "which autonomic measures can be compared between sessions",
+    "H-01": "synchronization of watch data with the mission timeline",
+    "H-02": "pairing of the probe and phone used on this mission",
+    "H-03": "the exact device configuration in the evidence",
+    "H-04": "cartridge packaging and storage history",
+    "H-05": "tablet version and response timing in the cognitive test",
+    "H-06": "storage documentation for collected microsamples",
+    "H-07": "operator positioning in a simulated cabin drill",
+    "H-08": "time alignment between lens data and the receiver",
+    "H-09": "alignment during a handheld eye examination",
+    "H-10": "cable handling during a remote session",
+    "H-11": "identification of the garment or cuff version",
+    "H-12": "confirmation of the model in the mission source",
+    "H-13": "separation of glucose monitoring and pen demonstration evidence",
+    "H-14": "electrode placement and signal dropout",
+    "H-15": "image capture conditions for the urinalysis reader",
+    "H-16": "alignment of the head-mounted imaging system",
+    "H-17": "garment fit during representative crew tasks",
+    "H-18": "motion artifacts in the garment signal",
+    "H-19": "traceability of the insert configuration",
+    "H-20": "which watch models contributed to each dataset",
+    "H-21": "recording gaps during patch wear",
+    "H-22": "separation of the ultrasound and glucose records",
+    "H-23": "which processing occurs on the ring",
+    "H-24": "identification of the specimen and reported test metric",
+    "H-25": "which study and instrument the mission summary refers to",
+    "H-26": "consistency of viewing conditions for the tablet test",
+    "H-27": "fit and mobility in the loading suit",
+    "H-28": "which items have evidence beyond the mission list"
+  },
+  "inventory": {
+    "A-01": [
+      "ISS",
+      "Retired (inferred)",
+      "Equipment group",
+      "A-01"
+    ],
+    "A-02": [
+      "ISS",
+      "Retired",
+      "Equipment group",
+      "A-02"
+    ],
+    "A-03": [
+      "ISS; Crew Dragon (Inspiration4)",
+      "Not found",
+      "Equipment group",
+      "A-03"
+    ],
+    "A-04": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "A-04"
+    ],
+    "A-05": [
+      "Crew Dragon (Fram2)",
+      "One-time flight",
+      "Equipment group",
+      "A-05"
+    ],
+    "A-06": [
+      "Space Shuttle",
+      "Retired",
+      "Equipment group",
+      "A-06"
+    ],
+    "A-07": [
+      "Space Shuttle (Spacelab; flight inferred)",
+      "Retired (inferred)",
+      "Equipment group",
+      "A-07"
+    ],
+    "A-08": [
+      "ISS",
+      "In use on orbit (inferred)",
+      "Equipment group",
+      "A-08"
+    ],
+    "A-09": [
+      "Tiangong; Shenzhou (Shenzhou-12)",
+      "Not found",
+      "Equipment group",
+      "A-09"
+    ],
+    "A-10": [
+      "Salyut 7; Space Shuttle",
+      "Retired",
+      "Equipment group",
+      "A-10"
+    ],
+    "A-11": [
+      "Mir",
+      "Retired",
+      "Equipment group",
+      "A-11"
+    ],
+    "B-01": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "B-01"
+    ],
+    "B-02": [
+      "ISS (STS-126)",
+      "In use on orbit",
+      "Equipment group",
+      "B-02"
+    ],
+    "B-03": [
+      "ISS",
+      "Retired (inferred)",
+      "Equipment group",
+      "B-03"
+    ],
+    "B-04": [
+      "Space Shuttle; ISS",
+      "In use on orbit",
+      "Equipment group",
+      "B-04"
+    ],
+    "B-05": [
+      "ISS",
+      "Retired",
+      "Equipment group",
+      "B-05"
+    ],
+    "B-06": [
+      "Not found",
+      "Not found",
+      "Equipment group",
+      "B-06"
+    ],
+    "B-07": [
+      "ISS (ASI Futura mission)",
+      "One-time flight (inferred)",
+      "Equipment group",
+      "B-07"
+    ],
+    "B-08": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "B-08"
+    ],
+    "B-09": [
+      "Space Shuttle (STS-90; STS-95)",
+      "One-time flight",
+      "Equipment group",
+      "B-09"
+    ],
+    "B-10": [
+      "ISS",
+      "In use on orbit",
+      "Equipment group",
+      "B-10"
+    ],
+    "B-11": [
+      "Apollo; Skylab; Space Shuttle; ISS",
+      "Not found",
+      "Equipment group",
+      "B-11"
+    ],
+    "B-12": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "B-12"
+    ],
+    "B-13": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "B-13"
+    ],
+    "B-14": [
+      "ISS",
+      "Not found",
+      "Mixed list",
+      ""
+    ],
+    "B-15": [
+      "ISS (SpX-24)",
+      "One-time flight",
+      "Equipment group",
+      "B-15"
+    ],
+    "B-16": [
+      "ISS",
+      "One-time flight (inferred)",
+      "Equipment group",
+      "B-16"
+    ],
+    "B-17": [
+      "ISS (inferred)",
+      "Not found",
+      "Equipment group",
+      "B-17"
+    ],
+    "C-01": [
+      "Space Shuttle (STS-94; STS-107); ISS",
+      "Not found",
+      "Equipment group",
+      "C-01"
+    ],
+    "C-02": [
+      "Mir",
+      "Not found",
+      "Equipment group",
+      "C-02"
+    ],
+    "C-03": [
+      "ISS",
+      "One-time flight",
+      "Equipment group",
+      "C-03"
+    ],
+    "C-04": [
+      "ISS",
+      "One-time flight",
+      "Equipment group",
+      "C-04"
+    ],
+    "C-05": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "C-05"
+    ],
+    "C-06": [
+      "ISS",
+      "One-time flight (inferred)",
+      "Equipment group",
+      "C-06"
+    ],
+    "C-07": [
+      "ISS (Axiom Mission 4)",
+      "One-time flight",
+      "Equipment group",
+      "C-07"
+    ],
+    "C-08": [
+      "ISS",
+      "One-time flight",
+      "Equipment group",
+      "C-08"
+    ],
+    "C-09": [
+      "ISS",
+      "In use on orbit",
+      "Procedure or measurement",
+      ""
+    ],
+    "C-10": [
+      "ISS",
+      "In use on orbit",
+      "Procedure or measurement",
+      ""
+    ],
+    "C-11": [
+      "Crew Dragon (Inspiration4)",
+      "One-time flight",
+      "Procedure or measurement",
+      ""
+    ],
+    "C-12": [
+      "Space Shuttle or ISS (not specified)",
+      "Not found",
+      "Equipment group",
+      "C-12"
+    ],
+    "D-01": [
+      "ISS",
+      "One-time flight",
+      "Equipment group",
+      "D-01"
+    ],
+    "D-02": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "D-02"
+    ],
+    "D-03": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "D-03"
+    ],
+    "D-04": [
+      "Space Shuttle (STS-81); ISS",
+      "Not found",
+      "Equipment group",
+      "D-04"
+    ],
+    "D-05": [
+      "Space Shuttle (STS-29; STS-32)",
+      "Retired",
+      "Equipment group",
+      "D-05"
+    ],
+    "D-06": [
+      "Space Shuttle (SLS-1, pump only; STS-47, Spacelab-J)",
+      "One-time flight",
+      "Equipment group",
+      "D-06"
+    ],
+    "D-07": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "D-07"
+    ],
+    "D-08": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "D-08"
+    ],
+    "D-09": [
+      "ISS",
+      "One-time flight",
+      "Equipment group",
+      "D-09"
+    ],
+    "D-10": [
+      "ISS (Cosmic Kiss)",
+      "One-time flight",
+      "Equipment group",
+      "D-10"
+    ],
+    "D-11": [
+      "Space Shuttle; ISS; Crew Dragon (Polaris Dawn)",
+      "In use on orbit",
+      "Procedure or measurement",
+      ""
+    ],
+    "D-12": [
+      "ISS (CRS-24, Cygnus XL)",
+      "One-time flight",
+      "Equipment group",
+      "D-12"
+    ],
+    "D-13": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "D-13"
+    ],
+    "E-01": [
+      "ISS",
+      "In use on orbit",
+      "Equipment group",
+      "E-01"
+    ],
+    "E-02": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "E-02"
+    ],
+    "E-03": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "E-03"
+    ],
+    "E-04": [
+      "ISS",
+      "Completed (inferred)",
+      "Equipment group",
+      "E-04"
+    ],
+    "E-05": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "E-05"
+    ],
+    "E-06": [
+      "ISS",
+      "Not found",
+      "Cross-listing",
+      "B-16"
+    ],
+    "E-07": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "E-07"
+    ],
+    "E-08": [
+      "ISS (Cosmic Kiss; Epsilon)",
+      "In use on orbit",
+      "Equipment group",
+      "E-08"
+    ],
+    "F-01": [
+      "ISS",
+      "Retired",
+      "Equipment group",
+      "F-01"
+    ],
+    "F-02": [
+      "ISS",
+      "In use on orbit",
+      "Equipment group",
+      "F-02"
+    ],
+    "F-03": [
+      "ISS",
+      "Retired",
+      "Equipment group",
+      "F-03"
+    ],
+    "F-04": [
+      "ISS",
+      "Retired (inferred)",
+      "Equipment group",
+      "F-04"
+    ],
+    "F-05": [
+      "Space Shuttle (STS-34; STS-50)",
+      "One-time flight",
+      "Equipment group",
+      "F-05"
+    ],
+    "F-06": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "F-06"
+    ],
+    "F-07": [
+      "Space Shuttle (Spacelab D1); Mir; Space Shuttle (Spacelab D2)",
+      "One-time flight",
+      "Equipment group",
+      "F-07"
+    ],
+    "F-08": [
+      "ISS",
+      "In use on orbit",
+      "Equipment group",
+      "F-08"
+    ],
+    "F-09": [
+      "ISS",
+      "Retired",
+      "Equipment group",
+      "F-09"
+    ],
+    "F-10": [
+      "ISS",
+      "One-time flight",
+      "Equipment group",
+      "F-10"
+    ],
+    "F-11": [
+      "ISS",
+      "One-time flight",
+      "Equipment group",
+      "F-11"
+    ],
+    "F-12": [
+      "ISS",
+      "One-time flight",
+      "Equipment group",
+      "F-12"
+    ],
+    "F-13": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "F-13"
+    ],
+    "F-14": [
+      "Space Shuttle (STS-90, Neurolab; STS-95)",
+      "One-time flight",
+      "Equipment group",
+      "F-14"
+    ],
+    "F-15": [
+      "Mir",
+      "One-time flight",
+      "Equipment group",
+      "F-15"
+    ],
+    "F-16": [
+      "Space Shuttle (STS-90, Neurolab)",
+      "One-time flight",
+      "Equipment group",
+      "F-16"
+    ],
+    "F-17": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "F-17"
+    ],
+    "F-18": [
+      "Space Shuttle (STS-90, Neurolab)",
+      "One-time flight",
+      "Equipment group",
+      "F-18"
+    ],
+    "F-19": [
+      "ISS",
+      "In use on orbit (inferred)",
+      "Equipment group",
+      "F-19"
+    ],
+    "F-20": [
+      "Skylab",
+      "One-time flight",
+      "Equipment group",
+      "F-20"
+    ],
+    "G-01": [
+      "Mir; ISS Russian segment",
+      "Not found",
+      "Equipment group",
+      "G-01"
+    ],
+    "G-02": [
+      "ISS Russian segment; Mir; Salyut stations",
+      "In use on orbit",
+      "Equipment group",
+      "G-02"
+    ],
+    "G-03": [
+      "Mir; ISS Russian segment",
+      "Not found",
+      "Cross-listing",
+      "C-02"
+    ],
+    "G-04": [
+      "ISS Russian segment; Soyuz",
+      "In use on orbit (inferred)",
+      "Equipment group",
+      "G-04"
+    ],
+    "G-05": [
+      "Salyut stations; Mir; ISS",
+      "Not found",
+      "Equipment group",
+      "G-05"
+    ],
+    "G-06": [
+      "Tiangong (Shenzhou-12)",
+      "In use on orbit",
+      "Equipment group",
+      "G-06"
+    ],
+    "G-07": [
+      "Tiangong; Shenzhou (Shenzhou-17)",
+      "In use on orbit (inferred)",
+      "Equipment group",
+      "G-07"
+    ],
+    "G-08": [
+      "Tiangong (Shenzhou-12)",
+      "Not found",
+      "Procedure or measurement",
+      ""
+    ],
+    "G-09": [
+      "Shenzhou (Shenzhou-14)",
+      "Not found",
+      "Equipment group",
+      "G-09"
+    ],
+    "G-10": [
+      "Shenzhou (Shenzhou-14)",
+      "Not found",
+      "Equipment group",
+      "G-10"
+    ],
+    "G-11": [
+      "Tiangong",
+      "Not found",
+      "Equipment group",
+      "G-11"
+    ],
+    "G-12": [
+      "Shenzhou (Shenzhou-14)",
+      "Not found",
+      "Equipment group",
+      "G-12"
+    ],
+    "G-13": [
+      "Tiangong (Shenzhou-15)",
+      "Not found",
+      "Equipment group",
+      "G-13"
+    ],
+    "G-14": [
+      "Tiangong",
+      "Not found",
+      "Procedure or measurement",
+      ""
+    ],
+    "G-15": [
+      "Not found",
+      "Not found",
+      "Procedure or measurement",
+      ""
+    ],
+    "G-16": [
+      "Qingzhou cargo spacecraft (Baixiang)",
+      "Planned or in progress",
+      "Equipment group",
+      "G-16"
+    ],
+    "G-17": [
+      "Not found",
+      "Not found",
+      "Equipment group",
+      "G-17"
+    ],
+    "G-18": [
+      "ISS Russian segment",
+      "Not found",
+      "Equipment group",
+      "G-18"
+    ],
+    "G-19": [
+      "ISS Russian segment",
+      "Not found",
+      "Equipment group",
+      "G-19"
+    ],
+    "G-20": [
+      "Not found",
+      "Not found",
+      "Mixed list",
+      ""
+    ],
+    "G-21": [
+      "ISS Russian segment",
+      "Not found",
+      "Equipment group",
+      "G-21"
+    ],
+    "G-22": [
+      "Mir",
+      "Retired",
+      "Procedure or measurement",
+      ""
+    ],
+    "G-23": [
+      "ISS",
+      "Completed",
+      "Equipment group",
+      "G-23"
+    ],
+    "G-24": [
+      "ISS (Kibo)",
+      "Completed",
+      "Equipment group",
+      "G-24"
+    ],
+    "G-25": [
+      "Tiangong (Shenzhou-12)",
+      "Not found",
+      "Equipment group",
+      "G-25"
+    ],
+    "G-26": [
+      "Tiangong",
+      "In use on orbit (inferred)",
+      "Mixed list",
+      ""
+    ],
+    "G-27": [
+      "ISS",
+      "Not found",
+      "Equipment group",
+      "G-27"
+    ],
+    "H-01": [
+      "Crew Dragon (Inspiration4)",
+      "One-time flight",
+      "Equipment group",
+      "H-01"
+    ],
+    "H-02": [
+      "Crew Dragon (Inspiration4)",
+      "One-time flight",
+      "Cross-listing",
+      "A-03"
+    ],
+    "H-03": [
+      "Crew Dragon (Inspiration4)",
+      "One-time flight",
+      "Equipment group",
+      "H-03"
+    ],
+    "H-04": [
+      "Crew Dragon (Inspiration4)",
+      "One-time flight",
+      "Equipment group",
+      "H-04"
+    ],
+    "H-05": [
+      "Crew Dragon (Inspiration4)",
+      "One-time flight",
+      "Equipment group",
+      "H-05"
+    ],
+    "H-06": [
+      "Crew Dragon (Polaris Dawn)",
+      "One-time flight",
+      "Equipment group",
+      "H-06"
+    ],
+    "H-07": [
+      "Crew Dragon (Polaris Dawn)",
+      "One-time flight",
+      "Equipment group",
+      "H-07"
+    ],
+    "H-08": [
+      "Crew Dragon (Polaris Dawn)",
+      "One-time flight",
+      "Equipment group",
+      "H-08"
+    ],
+    "H-09": [
+      "Crew Dragon (Polaris Dawn)",
+      "One-time flight",
+      "Equipment group",
+      "H-09"
+    ],
+    "H-10": [
+      "Crew Dragon (Polaris Dawn)",
+      "One-time flight",
+      "Equipment group",
+      "H-10"
+    ],
+    "H-11": [
+      "Crew Dragon (Polaris Dawn); Crew Dragon (Fram2)",
+      "One-time flight on each of two missions",
+      "Equipment group",
+      "H-11"
+    ],
+    "H-12": [
+      "Crew Dragon (Fram2)",
+      "One-time flight",
+      "Equipment group",
+      "H-12"
+    ],
+    "H-13": [
+      "ISS (Axiom Mission 4)",
+      "One-time flight",
+      "Mixed list",
+      ""
+    ],
+    "H-14": [
+      "ISS (Axiom Mission 1)",
+      "One-time flight",
+      "Equipment group",
+      "H-14"
+    ],
+    "H-15": [
+      "ISS (Axiom Mission 1)",
+      "One-time flight",
+      "Equipment group",
+      "H-15"
+    ],
+    "H-16": [
+      "ISS (Axiom Mission 1)",
+      "One-time flight",
+      "Equipment group",
+      "H-16"
+    ],
+    "H-17": [
+      "ISS (CHARGE human factors evaluation); ISS (Axiom Mission 1); Orion (Artemis I, uncrewed)",
+      "Not found",
+      "Equipment group",
+      "H-17"
+    ],
+    "H-18": [
+      "ISS (Axiom Mission 3)",
+      "One-time flight",
+      "Equipment group",
+      "H-18"
+    ],
+    "H-19": [
+      "ISS (Axiom Mission 4)",
+      "One-time flight",
+      "Equipment group",
+      "H-19"
+    ],
+    "H-20": [
+      "Crew Dragon (Polaris Dawn); Crew Dragon (Fram2)",
+      "Reused across missions",
+      "Equipment group",
+      "H-20"
+    ],
+    "H-21": [
+      "Crew Dragon (Fram2)",
+      "Reused across missions (inferred)",
+      "Equipment group",
+      "H-21"
+    ],
+    "H-22": [
+      "Crew Dragon (Polaris Dawn)",
+      "Not found",
+      "Mixed list",
+      ""
+    ],
+    "H-23": [
+      "ISS (Axiom Mission 4)",
+      "One-time flight",
+      "Equipment group",
+      "H-23"
+    ],
+    "H-24": [
+      "Crew Dragon (Fram2)",
+      "One-time flight",
+      "Equipment group",
+      "H-24"
+    ],
+    "H-25": [
+      "ISS (Axiom Mission 4)",
+      "Not found",
+      "Mixed list",
+      ""
+    ],
+    "H-26": [
+      "ISS (Axiom Mission 1)",
+      "One-time flight",
+      "Equipment group",
+      "H-26"
+    ],
+    "H-27": [
+      "ISS (Axiom Mission 2)",
+      "One-time flight",
+      "Equipment group",
+      "H-27"
+    ],
+    "H-28": [
+      "Crew Dragon (Fram2)",
+      "Not found",
+      "Mixed list",
+      ""
+    ]
+  }
 }

@@ -14,7 +14,7 @@
 <nav aria-label="Main"><div class="wrap"><a class="brand" href="../" aria-label="Database v0.1 home">
 <svg width="38" height="36" viewBox="0 0 40 36" aria-hidden="true"><circle cx="19" cy="18" r="13" fill="none" stroke="#eef6ff" stroke-width="1.7"/><path d="M16.5 10.5h5v5h5v5h-5v5h-5v-5h-5v-5h5z" fill="#f7fbff"/><path d="M6 17C-12 36 20 28 34 13Q44 2 30 5" fill="none" stroke="#72baff" stroke-width="2"/><circle cx="34" cy="13" r="2.4" fill="#72baff"/></svg>
 Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><details class="resources"><summary>Resources</summary><div>
-<a href="#library">Source library</a><a href="#install">Agent Skill</a><a href="../#database">Device index</a><a href="../#sample">Sample analysis</a>
+<a href="#library">Source library</a><a href="#install">Agent Skill</a><a href="../#database">Device index</a><a href="../#report">Free worksheets</a>
 </div></details></div></nav>
 <header class="banner"><div class="wrap">
 <div class="overline">Medical devices in spaceflight</div>
@@ -31,11 +31,12 @@ Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><detail
 <fieldset id="device-step">
 <legend>What are you working on?</legend>
 <label>Device record <span class="small">(optional)</span><select id="item"><option value="">Search all 136 records</option></select></label>
-<p id="record-name" hidden>Check the suggested task and adjust it if needed.</p>
+<button type="button" id="describe" class="text-btn" aria-haspopup="dialog">Device missing? Find similar cases →</button>
+<p id="custom-info" hidden></p><p id="record-name" hidden>Check the suggested task and adjust it if needed.</p>
 <label>Clinical area<select id="family">
 <option value="">Choose an area</option><option value="0">Imaging &amp; monitoring</option><option value="1">Lab tests &amp; treatment</option><option value="2">Crew support, software or other</option>
 </select></label>
-<div id="task-field"></div>
+<div id="task-field"></div><div id="related-tasks" hidden></div>
 </fieldset>
 <fieldset id="mission-step" hidden><legend>Where and how will it be used?</legend>
 <p>Search for a station, agency or service. Try JAXA, Roscosmos or SpaceX. Confirm project availability with the operator.</p>
@@ -63,13 +64,31 @@ Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><detail
 <div class="kicker">Clinical workflow</div>
 <h2 id="task"></h2><p id="prepare"></p>
 <p class="caution" id="disclaimer"></p>
-<div class="row brief-tools"><button id="save" class="btn btn-blue">Download free brief ↓</button><button id="share" class="text-btn">Copy scenario link</button><span role="status" id="copied"></span></div>
+<div class="row brief-tools"><button id="save" class="btn btn-blue">Download free brief ↓</button><a href="../worksheets/Spaceflight-preparation-kit.zip" download>All 9 worksheets ↓</a><button id="share" class="text-btn">Copy scenario link</button><span role="status" id="copied"></span></div>
 <details id="unresolved"><summary>Confirm first</summary><ul id="gaps"></ul></details>
 <details id="precedents"><summary>Related tasks across missions</summary><div id="examples"></div></details>
 
 <a id="station-index" hidden></a><p id="stamp"></p>
-<div id="next-options"><a href="#pricing">Explore worksheets and professional consultation →</a></div>
+<div id="next-options"><a href="#pricing">Preview a device &amp; mission report or request a consultation →</a></div>
 </article></div>
+<dialog id="describe-dialog" aria-labelledby="describe-heading">
+<form id="describe-form">
+<button type="button" class="dialog-close" aria-label="Close">×</button>
+<h2 id="describe-heading">Find similar cases</h2>
+<p>Use a short description. Leave out confidential or patient information.</p>
+<label>Device or concept<input id="concept" maxlength="120" required placeholder="Wearable dialysis device"></label>
+<label>Function or technology<input id="features" maxlength="160" placeholder="Fluid pump and wearable sensors"></label>
+<label>Who will use it?<input id="operator-role" maxlength="100" placeholder="Crew member without live support"></label>
+<button class="btn btn-blue">Find cases →</button>
+</form></dialog>
+<dialog id="mission-preview" aria-labelledby="preview-name">
+<button type="button" class="dialog-close" aria-label="Close">×</button>
+<div class="kicker">Device &amp; mission report · Preview</div>
+<h2 id="preview-name" tabindex="-1" autofocus></h2>
+<div id="preview-content"></div>
+<p class="small">Rule-based preview. The complete PDF and action list are not on sale yet. Save these inputs to keep your scenario, including any text you entered.</p>
+<button class="btn btn-blue" id="save-input">Save report inputs ↓</button>
+</dialog>
 <section id="pricing" hidden>
 <a href="#start" class="back-review">← Back to review</a>
 <h2>What would help your team?</h2>

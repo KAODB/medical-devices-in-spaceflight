@@ -181,3 +181,30 @@ test('Provider, segment and mission phase determine the operating assumptions',(
   assert.ok(!ids({platform:'tiangong',service:'dragon'}).includes('DRAGON'));
   assert.ok(!ids({platform:'axiom'}).includes('AXISS'));
 });
+
+test('Inventory units, case sources and record prompts are auditable',()=>{
+  const units=Object.values(data.inventory);
+  assert.equal(units.length,136);
+  assert.equal(new Set(units.map(r=>r[3]).filter(Boolean)).size,118);
+  assert.equal(Object.keys(data.cases).length,18);
+  assert.deepEqual(Object.keys(data.records),Object.keys(data.focus));
+  assert.equal(new Set(Object.values(data.focus)).size,136);
+  for(const id of Object.keys(data.records)){
+    const p=plan({record:id});
+    assert.ok(!p.examples.some(c=>c.id===id));
+    assert.ok(p.examples.length<=3);
+    assert.ok(p.report.focus.includes(data.focus[id]));
+  }
+});
+
+test('Record, route, activity and regulatory roles alter report tasks',()=>{
+  const first={record:'B-01',platform:'iss',activity:'research',partner:'jaxa',service:'dragon',space:'jp',market:'us',study:'de',manufacture:'ca'};
+  const original=plan(first);
+  for(const [field,value] of Object.entries({record:'B-02',activity:'bench',partner:'esa',platform:'tiangong',service:'ice',space:'us',market:'ca',study:'jp',manufacture:'jp'})){
+    assert.notDeepEqual(plan({...first,[field]:value}).report.questions,original.report.questions,field);
+  }
+  const item=build(data,{device:'fluid'},{name:'wearable dialysis',features:'fluid pump',operator:'crew member'});
+  assert.deepEqual(item.examples.map(x=>x.id),['D-01','C-03','B-01']);
+  assert.doesNotMatch(item.link,/wearable|dialysis|pump|crew/);
+  assert.equal(build(data,{device:'other'},{name:'xxqxn'}).examples.length,0);
+});

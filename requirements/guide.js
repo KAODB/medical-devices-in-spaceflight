@@ -29,9 +29,85 @@ async function copy(text,node){
 $('copy-command').onclick=()=>copy($('command').textContent,$('copy-command'));
 function start(data){
   let plan,record;
-  mountOffers($('pricing-options'));
-  const freeLink=$('pricing-options').querySelector('a');
-  freeLink.href='#start';
+  mountOffers($('pricing-options'),true);
+  const preview=$('pricing-options').querySelector('[data-preview]');
+  const describe=$('describe-dialog'),report=$('mission-preview');
+  let profile={};
+  function resetConcept(){
+    profile={};
+    $('custom-info').hidden=$('related-tasks').hidden=true;
+    $('custom-info').textContent='';
+    $('related-tasks').replaceChildren();
+    $('describe').textContent='Device missing? Find similar cases →';
+  }
+  for(const dialog of [describe,report]) dialog.querySelector('.dialog-close').onclick=()=>dialog.close();
+  function describeDevice(name=''){
+    $('concept').value=name||profile.name||'';
+    $('features').value=profile.features||'';
+    $('operator-role').value=profile.operator||'';
+    describe.showModal();
+    $('concept').focus();
+  }
+  $('describe').onclick=()=>describeDevice();
+  function related(){
+    if(!profile.name) return;
+    const section=$('related-tasks');
+    section.hidden=false;
+    section.replaceChildren();
+    const result=SpaceReview.build(data,{device:$('device').value},profile);
+    const matches=result.examples;
+    if(!matches.length){
+      section.append(create('p','No supported comparison yet. Choose a clinical area and task, or edit the description to add a function.'));
+      return;
+    }
+    section.append(create('h3','Related cases by feature or task'));
+    for(const m of matches){
+      const a=create('a',m.id+' · '+m.title);
+      a.href='../#case-'+m.id;a.target='_blank';a.rel='noopener noreferrer';
+      a.append(create('small',m.reason+' ↗'));
+      section.append(a);
+    }
+  }
+  $('describe-form').onsubmit=e=>{
+    e.preventDefault();
+    if(!$('concept').value.trim()) return $('concept').focus();
+    profile=SpaceReview.cleanProfile({name:$('concept').value,features:$('features').value,operator:$('operator-role').value});
+    record=undefined;
+    assign('item','');
+    $('record-name').hidden=true;
+    $('describe').textContent='Edit device description →';
+    $('custom-info').hidden=false;
+    $('custom-info').textContent=profile.name+' · Check the suggested task before continuing.';
+    const guess=SpaceReview.similar(profile.name+' '+profile.features+' '+profile.operator)[0]?.task||'other';
+    family.value=String(families.findIndex(ids=>ids.includes(guess)));
+    populateDevice(guess);
+    related();
+    $('clear-plan').hidden=false;
+    describe.close();
+    $('related-tasks').scrollIntoView({block:'nearest'});
+  };
+  preview.onclick=()=>{
+    if(step!==3){location.hash='start';return}
+    const r=plan.report;
+    $('preview-name').textContent=r.name;
+    const content=$('preview-content');
+    content.replaceChildren();
+    const context=create('details');
+    context.append(create('summary','Review all selected conditions'),create('p',plan.labels.join('\n')));
+    content.append(create('p',$('context').textContent),context);
+    const match=plan.examples[0];
+    if(match) content.append(create('h3','Related case · '+match.id),external(match.title,match.url),create('p',match.reason+' · '+match.finding));
+    else content.append(create('p','No related case identified. Confirm the intended function before drawing comparisons.'));
+    const env=plan.environment[0];
+    content.append(create('h3','First review task · '+env.stage),create('strong',r.focus),create('p',env.request),create('p',plan.gaps[0]||plan.flow.prepare,'small'));
+    report.showModal();report.scrollTop=0;
+  };
+  $('save-input').onclick=()=>{
+    const payload={version:1,chosen:plan.chosen,profile:plan.report.profile};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+    const a=create('a');a.href=url;a.download='scenario-'+(record||plan.chosen.device)+'.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  };
   const options=SpaceReview.optionsFor(data);
   $('location-help').textContent='Search by name or country code. '+Object.keys(data.countrySources).length+' locations have at least one national device source. Coverage varies by role.';
   const aliases={us:'USA United States of America 美國',jp:'日本',tw:'台灣 臺灣',cn:'PRC 中國 中国',gb:'UK Britain 英國',in:'印度',kr:'Korea',eu:'EU 歐盟',ru:'Russia 俄羅斯',ca:'加拿大',de:'德國',fr:'法國',ch:'瑞士',iss:'International Space Station 國際太空站',tiangong:'China CMSA CSS 天宮 天宫',bas:'ISRO India',ros:'Roscosmos Russia',reef:'Blue Origin',haven1:'Vast',haven2:'Vast',jaxa:'Kibō'};
@@ -56,7 +132,9 @@ function start(data){
     item.add(option);
   }
   limitChoices(item,'Search device records');
+  item.onMissing=describeDevice;
   item.onchange=()=>{
+    resetConcept();
     record=item.value||undefined;
     $('record-name').hidden=!record;
     if(record){
@@ -105,7 +183,8 @@ function start(data){
     limitChoices(select,title);
   }
   family.required=true;
-  family.onchange=()=>populateDevice();
+  family.onchange=()=>{populateDevice();related()};
+  $('device').onchange=related;
   for(const [key,title] of Object.entries(SpaceReview.flags)){
     const tick=create('input'), label=create('label',null,'check');
     tick.type='checkbox';tick.id=key;
@@ -145,6 +224,7 @@ function start(data){
     missionFields();
   });
   function load(input){
+    resetConcept();
     const values=SpaceReview.build(data,input).chosen;
     record=values.record;
     const selected=record||Object.hasOwn(data.flow,input.device);
@@ -188,7 +268,7 @@ function start(data){
     const input={record};
     for(const key in SpaceReview.fields) input[key]=$(key).value;
     for(const key in SpaceReview.flags) if($(key).checked) input[key]='1';
-    plan=SpaceReview.build(data,input);
+    plan=SpaceReview.build(data,input,profile);
     $('brief-heading').textContent=example?'Free sample brief':'Your free review brief';
     $('edit-plan').textContent=example?'Use or edit sample':'Edit scenario';
     const c=plan.chosen;
@@ -261,10 +341,15 @@ function start(data){
       return block;
     }));
     if(record) overview.unshift(plan.labels[0]);
+    if(profile.name) overview.unshift(plan.report.intro.join(' · '));
+    if(c.service) overview.push('ISS service · '+options.service[c.service]);
+    if(c.space) overview.push('Space activity jurisdiction · '+options.space[c.space]);
+    $('share').textContent=profile.name?'Copy link without description':'Copy scenario link';
     $('context').textContent=overview.filter(Boolean).join('\n');
     for(const el of document.querySelectorAll('#brief-panel details')) el.open=false;
     $('precedents').hidden=!plan.examples.length;
-    setPreview(plan.chosen.device,record?record+' · '+data.records[record][1]:'');
+    $('precedents').querySelector('summary').textContent='Related cases ('+plan.examples.length+')';
+    $('precedents').open=!!profile.name&&!!plan.examples.length;
     const topics=new Set(plan.references.map(r=>r.group));
     $('total').textContent=plan.references.length+' review items across '+topics.size+' topics';
     $('all-checks').open=false;
@@ -277,7 +362,7 @@ function start(data){
     $('station-index').href='../?station='+c.platform+'#database';
     $('station-index').textContent='Browse all '+(c.platform==='iss'?'ISS':'Tiangong')+' records →';
     $('stamp').textContent='Sources checked '+plan.checked;
-    $('task').textContent=plan.flow.question;
+    $('task').textContent=plan.report.focus;
     $('prepare').textContent=plan.flow.prepare;
     $('disclaimer').textContent=plan.disclaimer;
     $('copied').textContent='';
@@ -289,7 +374,7 @@ function start(data){
         const item=create('div',null,'example');
         const a=create('a',c.id+' · '+c.title);
         a.href='../#case-'+c.id;
-        item.append(a,create('p',c.finding),external('Study or mission report',c.url));
+        item.append(a,create('small',c.reason),create('p',c.finding),external('Study or mission report',c.url));
         $('examples').append(item);
       }
       $('examples').append(create('small','Each case describes one setting. An earlier flight does not establish permission for yours.'));
@@ -357,7 +442,7 @@ function start(data){
     b.onclick=()=>{
       if(example||step!==3) return openInquiry();
       const refs=plan.labels.filter(x=>!x.startsWith('Device or task')&&!/— (Undecided|Not yet identified|Not yet determined)$/.test(x)).concat(plan.link);
-      openInquiry(refs,plan.flow.question,record?data.records[record][1]:(plan.chosen.device==='other'?'':plan.flow.label));
+      openInquiry(refs,plan.report.focus,profile.name|| (record?data.records[record][1]:(plan.chosen.device==='other'?'':plan.flow.label)),profile.operator||'');
     };
   }
   for(const [key,label] of Object.entries(data.groups)) $('group').add(new Option(label,key));
@@ -407,8 +492,7 @@ function start(data){
     for(const name of views) $(name).hidden=name!==id;
     $('workspace').hidden=views.includes(id);
     if(id==='pricing'){
-      if(step!==3) setPreview();
-      freeLink.textContent=step===3?'Return to brief →':step?'Continue free brief →':'Build a free brief →';
+      preview.textContent=step===3?'Preview your report →':'Build a brief first →';
       $('pricing').querySelector('h2').tabIndex=-1;
       $('pricing').querySelector('h2').focus({preventScroll:true});
     }
@@ -421,6 +505,12 @@ function start(data){
   }
   window.addEventListener('hashchange',route);
   route();
+  if(location.hash==='#describe'){
+    let query='';
+    try{query=sessionStorage.getItem('medtech-query')||'';sessionStorage.removeItem('medtech-query')}catch{}
+    history.replaceState(null,'',location.pathname+location.search+'#start');
+    describeDevice(query);
+  }
 }
 fetch(guideBase+'references/guide.json').then(res=>{
   if(!res.ok) throw Error('Source file unavailable');

@@ -30,7 +30,7 @@
 Database <small>v0.1</small></a>
 <a class="inside-nav" href="#top">Home</a>
 <details class="resources"><summary>Resources</summary><div>
-<a href="#sample">Sample analysis</a><a href="#report">Report &amp; downloads</a><a href="#method">Review method</a><a href="requirements/#install">Agent Skill</a>
+<a href="#sample">Sample analysis</a><a href="#report">Free worksheets &amp; reports</a><a href="#method">Review method</a><a href="requirements/#install">Agent Skill</a>
 </div></details>
 </div></nav>
 <header class="hero">
@@ -75,7 +75,7 @@ Database <small>v0.1</small></a>
 </section>
 <section id="database">
 <h2>Explore devices</h2>
-<p class="sub">Search 136 records, including studies and planned flights. Open a record to see details.</p>
+<p class="sub">Search 136 records covering 118 equipment groups, procedures and mission lists. <a href="#report">How we count</a></p>
 <div class="tools">
 <label class="sr" for="q">Search records</label><input id="q" type="search" placeholder="Device, mission or task">
 <button type="button" id="filters" aria-controls="filter-fields" aria-expanded="false">Filters</button>
@@ -94,9 +94,11 @@ Database <small>v0.1</small></a>
 <thead><tr><th>ID</th><th>Entry</th><th>Platform</th><th>Years</th></tr></thead>
 <tbody id="rows"></tbody></table></div>
 <div id="pages"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
-<div id="empty" hidden><p>No matching entries. Try a device type or a shorter term.</p><button class="text-btn" id="reset">Clear filters</button> · <button class="text-btn" id="ask-missing">Ask about a device</button></div>
+<div id="empty" hidden><p>No records match this search.</p>
+<div id="related-search" aria-live="polite"></div>
+<a id="unlisted" class="btn btn-blue" href="requirements/#describe">Describe a device →</a> <button class="text-btn" id="ask-missing">Ask about a device</button></div>
 <p class="small">“Inferred” marks a classification the source implies. Platform, year and status fields have not all been checked twice. <a href="#method">Review method</a></p>
-<div class="more-actions"><a href="requirements/">Build a free brief →</a><a href="#pricing">Worksheets &amp; consultation</a></div>
+<div class="more-actions"><a href="requirements/">Build a free brief →</a><a href="#report">Free worksheets</a><a href="#pricing">Report &amp; consultation</a></div>
 </section>
 <section id="contact">
 <details id="sample">
@@ -139,11 +141,20 @@ Database <small>v0.1</small></a>
 </section>
 <div id="note-pages" class="pager"><button id="earlier">← Previous</button><span id="note-count" aria-live="polite"></span><button id="later">Next →</button></div>
 <section id="report">
-<h2>Free report &amp; downloads</h2>
+<h2>Free worksheets &amp; reports</h2>
+<div class="downloads">
+<article class="card"><div class="kicker">01 · Team worksheets</div><h3>Plan a review</h3>
+<p>Nine six-step templates. Filter the CSV by record ID to get the six rows for that task group. Records in the same group share a template.</p>
+<a href="worksheets/Spaceflight-preparation-kit.zip" download>Download PDF + CSV ↓</a>
+<div><a href="worksheets/Spaceflight-preparation-guide.pdf">Read guide</a> · <a href="worksheets/Spaceflight-worksheets.csv" download>CSV only</a></div></article>
+<article class="card"><div class="kicker">02 · Inventory</div><h3>How we count</h3>
+<p>136 records include 118 equipment groups, 3 cross-listings, 8 procedures or measurements and 7 mixed lists. Groups can include multiple models, planned work and ground tests.</p>
+<a href="inventory.csv" download>Download classification ↓</a></article>
+<article class="card"><div class="kicker">03 · Research archive</div><h3>Read the study</h3>
 <p class="sub">Medical devices in spaceflight · Version 0.1 · December 2026</p>
 <p>The report covers the full index, 18 cases, the review method and its limitations.</p>
 <div class="more-actions"><a href="medical-devices-in-spaceflight-index-v0.1.csv" download>Download CSV ↓</a><a href="medical-devices-in-spaceflight-report-v0.1.pdf">Download PDF ↓</a>
-<a class="text-btn" href="https://github.com/KAODB/medical-devices-in-spaceflight">GitHub repository ↗</a></div>
+<a class="text-btn" href="https://github.com/KAODB/medical-devices-in-spaceflight">GitHub repository ↗</a></div></article></div>
 </section>
 <section id="method">
 <h2>Review method</h2><div class="stats">
@@ -218,6 +229,7 @@ function cell(text, cls) { const td = document.createElement('td'); if (cls) td.
 <script src="choices.js"></script>
 <script src="contact.js"></script>
 <script src="offers.js"></script>
+<script src="skills/space-medtech-review/scripts/brief.js"></script>
 <script src="explorer.js"></script>
 </body>
 </html>

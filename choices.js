@@ -62,7 +62,15 @@ function limitChoices(select,title){
         };
         list.append(b);
       }
-      if(!rows.length) list.textContent='No matches. Try a shorter term.';
+      if(!rows.length){
+        list.textContent='No matches. Try a shorter term.';
+        if(select.onMissing){
+          const button=document.createElement('button');
+          button.textContent='Find similar cases for this device →';
+          button.onclick=()=>{picker.close();select.onMissing(search.value)};
+          list.append(button);
+        }
+      }
       previous.disabled=page===0;
       next.disabled=page*4+4>=rows.length;
       previous.parentElement.hidden=rows.length<=4;

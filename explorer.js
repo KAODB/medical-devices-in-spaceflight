@@ -372,6 +372,21 @@ function render(){
   $('page').textContent=(page+1)+' / '+Math.ceil(total/size);
   $('pages').hidden=total<=size;
   $('empty').hidden=!!total;
+  const related=$('related-search');
+  related.replaceChildren();
+  if(!total&&query){
+    const hits=SpaceReview.similar(query);
+    if(hits.length){
+      related.append(el('h3','Related cases across the full index'));
+      for(const {id,reason} of hits){
+        const link=el('a',notes.get(id).name);
+        link.href='#case-'+id;
+        link.append(el('small','Shared feature · '+reason));
+        related.append(link);
+      }
+      related.append(el('p','These cases share a feature. They cannot confirm flight history for your device.','small'));
+    }else related.append(el('p','Describe the function or choose a task to look for related cases.'));
+  }
   document.querySelector('.table-wrap').hidden=!total;
 }
 function fresh(){
@@ -401,7 +416,10 @@ $('filters').onclick=()=>{
 };
 document.querySelectorAll('.try button').forEach(b=>b.addEventListener('click',()=>search(b.textContent)));
 $('clear').addEventListener('click',()=>search(''));
-$('reset').addEventListener('click',()=>search(''));
+$('unlisted').onclick=()=>{
+  // Pass the search term to the next page in this tab, without putting it in a URL.
+  try{sessionStorage.setItem('medtech-query',$('q').value.slice(0,120))}catch{}
+};
 $('ask-missing').addEventListener('click',()=>ask([], 'Which devices with a similar clinical use have flown?', $('q').value));
 $('q').addEventListener('input',fresh);
 for(const key of ['sec','rel','station','has-notes']) $(key).addEventListener('change',fresh);
