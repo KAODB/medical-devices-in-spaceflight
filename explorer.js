@@ -218,23 +218,65 @@ function revealHash(){
 }
 window.addEventListener('hashchange',revealHash);
 
+const documented=value=>value.replace(/^Not found/,'Not documented');
+// Cited sources come first in the data, so their position is the number used in the findings.
+function sourceList(id){
+  const {facts,sources}=RECORD_NOTES[id], cited=Math.max(...facts.flatMap(([,refs])=>refs));
+  const list=(tag,items)=>{
+    const box=el(tag,undefined,'sources');
+    for(const [label,url] of items){
+      const item=el('li');
+      item.append(source(label,url));
+      box.append(item);
+    }
+    return box;
+  };
+  const box=el('div');
+  box.append(el('h3','Sources'),list('ol',sources.slice(0,cited)));
+  if(sources.length>cited){
+    const more=el('details');
+    more.append(el('summary','Further reading ('+(sources.length-cited)+')'),list('ul',sources.slice(cited)));
+    box.append(more);
+  }
+  return box;
+}
+function findings(id){
+  const {facts,gap}=RECORD_NOTES[id], box=el('div',undefined,'note'), list=el('ul',undefined,'findings');
+  for(const [text,refs] of facts){
+    const item=el('li',text);
+    for(const n of refs){
+      const [label,url]=RECORD_NOTES[id].sources[n-1], a=el('a','['+n+']','ref');
+      a.href=url; a.target='_blank'; a.rel='noopener noreferrer';
+      a.title=label; a.setAttribute('aria-label','Source '+n+': '+label);
+      item.append(' ',a);
+    }
+    list.append(item);
+  }
+  box.append(el('h3','What the sources report'),list,el('h3','What they leave out'),el('p',gap));
+  return box;
+}
+function reviewTotals(entry){
+  if(!entry.claims_checked) return 'No design change claims were reviewed for this entry. ';
+  const parts=VC.map(([key,label])=>[entry['claims_'+key],label.toLowerCase()]).filter(([n])=>n);
+  return entry.claims_checked+(entry.claims_checked===1?' change claim':' change claims')+' reviewed: '+parts.map(([n,label])=>n+' '+label).join(', ')+'. ';
+}
 function showRecord(id){
-  const entry=byId.get(id);
+  const entry=byId.get(id), note=RECORD_NOTES[id];
   const title=el('h2',entry.entry);
   title.id='record-title';
+  const meta=el('dl',undefined,'record-meta');
+  for(const [label,value] of [['Platform',entry.platform],['Years',entry.years],['Origin',entry.ground_device],['Status',entry.status]])
+    meta.append(el('dt',label),el('dd',documented(value)));
   const box=$('record-body');
-  box.replaceChildren(el('div',id+' · '+entry.section,'kicker'),title);
-  box.append(el('div',[entry.platform,entry.years,entry.status].join(' · ')+'\n'+
-    entry.ground_device+' · '+entry.sources+(entry.sources===1?' source record · ':' source records · ')+entry.claims_checked+' claims reviewed','record-meta'));
-  if(entry.claims_checked){
-    box.append(el('p',VC.map(([key,label])=>label+' '+entry['claims_'+key]).join('  ·  '),'small'));
-  }
+  box.replaceChildren(el('div',id+' · '+entry.section,'kicker'),title,el('p',note.use,'record-use'),meta,findings(id));
   if(notes.has(id)) box.append(caseNote(id));
-  else {
-    box.append(el('p',entry.claims_checked?'The public index lists review totals for this entry. Detailed source notes are available on request.':'This entry has no reviewed change claims. The record alone cannot establish whether the device was modified.'));
-    box.append(action('Request a consultation →',()=>ask([id],'Which comparable devices have flight evidence for this task?'),'btn btn-blue'));
-  }
-  if(!notes.has(id)) box.append(guideLink(id));
+  const totals=el('p',reviewTotals(entry),'small'), how=el('a','How we review');
+  how.href='#method';
+  totals.append(how);
+  box.append(sourceList(id),totals);
+  const actions=el('div',undefined,'more-actions');
+  if(!notes.has(id)) actions.append(guideLink(id),action('Ask about this device →',()=>ask([id],'Which comparable devices have flight evidence for this task?')));
+  box.append(actions);
   $('record').showModal();
   $('record').scrollTop=0;
 }

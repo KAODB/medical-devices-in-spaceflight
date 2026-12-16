@@ -436,3 +436,20 @@ body:has(dialog[open]){overflow:hidden}
 :is(#related-search,#related-tasks) small{display:block;color:#485970;font-size:13px;font-weight:500}
 :is(#related-search,#related-tasks) a:hover{border-color:var(--blue)}
 #empty .btn{margin-right:10px}
+
+/* Every record opens with its findings and numbered sources. */
+#record .record-use{font-size:17px;margin:0 0 16px}
+#record dl.record-meta{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:0;white-space:normal;line-height:1.6}
+.record-meta dt{font-weight:700}
+.record-meta dd{margin:0;color:var(--text)}
+#record h3{font-size:15px;margin:20px 0 6px;letter-spacing:-.01em}
+.findings,.sources{margin:0;padding-left:20px}
+.findings li{margin-bottom:8px}
+.findings .ref{font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;padding:4px 1px}
+.sources li{font-size:14px;margin-bottom:5px}
+.sources .source{text-decoration:none}
+.sources .source:hover{text-decoration:underline}
+#record details:not(.review)>summary{font-size:14px;font-weight:700;color:var(--blue);cursor:pointer;margin:8px 0}
+#record .kicker{margin-right:30px}
+#record .small{margin:14px 0 4px}
+#record .req-entry{margin:0}

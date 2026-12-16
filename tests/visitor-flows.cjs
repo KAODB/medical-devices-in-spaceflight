@@ -68,6 +68,12 @@ async function test(b){
   assert.equal(await l('#sec').inputValue(),'Laboratory tests');
   await click('#clear');
   assert.equal(await l('#sec').inputValue(),'');
+  await l('#q').fill('D-02');
+  await click('#rows button');
+  assert.match(await l('#record').innerText(),/Kapton tape[\s\S]*What they leave out[\s\S]*HospiMedica/);
+  assert.doesNotMatch(await l('#record').innerText(),/Not found|on request/);
+  assert.equal(await l('#record .sources a').count(),3);
+  await p.keyboard.press('Escape');
   await l('#q').fill('Butterfly');
   await click('#rows button');
   await click('#record .question button');
