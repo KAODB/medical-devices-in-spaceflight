@@ -129,7 +129,7 @@ function source(label, url){
 function ask(ids=[],question='',device=''){
   openInquiry(ids.map(id=>notes.get(id)?.name||id+' · '+byId.get(id).entry),question,device);
 }
-document.querySelectorAll('[aria-controls="analysis-dialog"]').forEach(b=>b.addEventListener('click',()=>ask()));
+document.querySelectorAll('[aria-controls="analysis-dialog"]').forEach(b=>b.addEventListener('click',()=>ask([], '', b.closest('#database')?$('q').value.trim():'')));
 $('sample-request').addEventListener('click',()=>ask(['A-03','A-05'],comparisons[1].question));
 $('record').querySelector('.dialog-close').addEventListener('click',()=>$('record').close());
 
@@ -172,16 +172,50 @@ for(const item of document.querySelectorAll('details.ev')){
   panel.classList.add('evb');
   original.replaceWith(panel);
 }
+// Keep the home page and the individual research views mutually exclusive.
+const caseList=[...document.querySelectorAll('#cases > .ev')];
+let notePage=0;
+function displayNotes(n){
+  notePage=n;
+  caseList.forEach((item,i)=>item.hidden=Math.floor(i/4)!==n);
+  $('earlier').disabled=!n;
+  $('later').disabled=(n+1)*4>=caseList.length;
+  $('note-count').textContent=(n+1)+' / '+Math.ceil(caseList.length/4);
+}
+for(const id of ['earlier','later']) $(id).onclick=()=>{
+  displayNotes(notePage+(id==='earlier'?-1:1));
+  $('cases').scrollIntoView();
+};
 function revealHash(){
-  const target=document.getElementById(location.hash.slice(1));
-  if(target?.matches('details.ev, #sample')){
-    target.open=true;
-    target.scrollIntoView({block:'start'});
+  const hash=location.hash.slice(1);
+  const note=caseList.find(item=>item.id===hash);
+  const views=['database','analyses','cases','contact','report','method'];
+  const view=note?'cases':hash==='sample'?'contact':views.includes(hash)?hash:'';
+  document.body.classList.toggle('landing',!view);
+  document.querySelector('.hero').hidden=!!view;
+  document.querySelector('main').hidden=!view;
+  document.querySelector('footer').hidden=!['report','method'].includes(view);
+  for(const name of views) $(name).hidden=view!==name;
+  document.querySelector('.limits').hidden=view!=='method';
+  $('note-pages').hidden=view!=='cases';
+  const tabs=document.querySelector('.explore-tabs');
+  tabs.hidden=!['database','analyses','cases'].includes(view);
+  for(const a of tabs.children) a.setAttribute('aria-current',String(a.hash==='#'+view));
+  for(const d of document.querySelectorAll('dialog[open]')) d.close();
+  if(view==='cases'){
+    displayNotes(note?Math.floor(caseList.indexOf(note)/4):notePage);
+    if(note) note.open=true;
   }
+  if(hash==='sample') $('sample').open=true;
+  const target=note?.querySelector('summary')||document.querySelector(view?'#'+view+' h2, #'+view+' summary':'.hero h1');
+  if(target){
+    if(target.tagName!=='SUMMARY') target.tabIndex=-1;
+    target.focus({preventScroll:true});
+  }
+  if(note) note.scrollIntoView({behavior:'instant'});
+  else window.scrollTo({top:0,behavior:'instant'});
 }
 window.addEventListener('hashchange',revealHash);
-document.querySelector('a[href="#sample"]').addEventListener('click',()=>{$('sample').open=true});
-window.addEventListener('load',revealHash);
 
 function showRecord(id){
   const entry=byId.get(id);
@@ -190,7 +224,7 @@ function showRecord(id){
   const box=$('record-body');
   box.replaceChildren(el('div',id+' · '+entry.section,'kicker'),title);
   box.append(el('div',[entry.platform,entry.years,entry.status].join(' · ')+'\n'+
-    entry.sources+(entry.sources===1?' source record · ':' source records · ')+entry.claims_checked+' claims reviewed','record-meta'));
+    entry.ground_device+' · '+entry.sources+(entry.sources===1?' source record · ':' source records · ')+entry.claims_checked+' claims reviewed','record-meta'));
   if(entry.claims_checked){
     box.append(el('p',VC.map(([key,label])=>label+' '+entry['claims_'+key]).join('  ·  '),'small'));
   }
@@ -231,6 +265,9 @@ const choices=[...document.querySelectorAll('.choices button')];
 function compare(index){
   choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
   $('custom').hidden=index!==4;
+  $('choose-pair').setAttribute('aria-expanded',String(index===4));
+  $('choose-pair').textContent=index===4?'Back to topics ↑':'Choose your own pair ↓';
+  document.querySelector('.choices').hidden=index===4;
   const pair=comparisons[index]||customComparison(), sides=el('div',undefined,'sides');
   for(const [id,context,title,detail,citation] of pair.sides){
     const side=el('article',undefined,'side');
@@ -250,7 +287,12 @@ function compare(index){
   $('pair').replaceChildren(el('h3',pair.title),sides,row);
 }
 choices.forEach((button,i)=>button.addEventListener('click',()=>compare(i)));
+$('choose-pair').onclick=()=>compare($('custom').hidden?4:0);
 compare(0);
+limitChoices($('first'),'First case');
+limitChoices($('second'),'Second case');
+limitChoices($('sec'),'Section');
+limitChoices($('rel'),'Device origin');
 
 function normalize(value){
   return value.toLowerCase().replace(/[‐‑–—-]/g,' ').replace(/\s+/g,' ').trim();
@@ -261,7 +303,7 @@ const searchable=DATA.map(r=>{
   const extra=normalize([note?.name,note?.finding,questions[r.id],updates[r.id]?.text,highlights[r.id]].join(' '));
   return {r,primary,extra,note};
 });
-const size=10;
+const size=4;
 let page=0;
 const labels=[...document.querySelectorAll('th')].map(t=>t.textContent);
 function render(){
@@ -282,22 +324,19 @@ function render(){
   matches.sort((a,b)=>rank(b)-rank(a));
   const total=matches.length, start=page*size, end=Math.min(total,start+size);
   $('rows').replaceChildren(...matches.slice(start,end).map(({r,note})=>{
-    const tr=el('tr'), entry=cell(''), claims=cell(''), mini=el('div',String(r.claims_checked),'mini');
+    const tr=el('tr'), entry=cell('');
     entry.append(action(r.entry,()=>showRecord(r.id),'record-link'));
     if(note){
       entry.firstChild.append(el('span',highlights[r.id],'highlight'),el('span','Case notes →','flag'));
     }
     if(r.see_also) entry.append(el('span','See also '+r.see_also,'see'));
-    if(r.claims_checked){
-      const bar=el('div',undefined,'bar');
-      fillBar(bar,VC.map(([k,label,color])=>[label,r['claims_'+k],color]));
-      mini.append(bar);
-    }
-    claims.append(mini);
-    tr.append(cell(r.id,'id'),entry,cell(r.platform),cell(r.years),cell(r.ground_device),cell(r.status),claims);
+    tr.append(cell(r.id,'id'),entry,cell(r.platform),cell(r.years));
     [...tr.cells].forEach((c,i)=>c.dataset.label=labels[i]);
     return tr;
   }));
+  const active=sec||rel||$('has-notes').checked;
+  $('filters').textContent=active?'Filters •':'Filters';
+  document.querySelector('.try').hidden=!!(query||active||!$('filter-fields').hidden);
   $('clear').hidden=!(query||sec||rel||$('has-notes').checked);
   $('count').textContent=total?'Showing '+(start+1)+'–'+end+' of '+total+' matching entries':'0 matching entries';
   $('prev').disabled=!page; $('next').disabled=end>=total;
@@ -308,18 +347,28 @@ function render(){
 }
 function fresh(){page=0;render()}
 function search(value){
-  $('query').value=value; $('q').value=value;
-  $('sec').value='';$('rel').value='';$('has-notes').checked=false;fresh();
+  $('q').value=value;
+  $('has-notes').checked=false;
+  for(const id of ['sec','rel']){
+    $(id).value='';
+    $(id).dispatchEvent(new Event('change'));
+  }
+  fresh();
   $('database').scrollIntoView();
   if(!matchMedia('(pointer: coarse)').matches) $('q').focus({preventScroll:true});
   else document.activeElement.blur();
 }
-$('lookup').addEventListener('submit',e=>{e.preventDefault();search($('query').value.trim())});
+$('filters').onclick=()=>{
+  const box=$('filter-fields');
+  box.hidden=!box.hidden;
+  $('filters').setAttribute('aria-expanded',String(!box.hidden));
+  render();
+};
 document.querySelectorAll('.try button').forEach(b=>b.addEventListener('click',()=>search(b.textContent)));
 $('clear').addEventListener('click',()=>search(''));
 $('reset').addEventListener('click',()=>search(''));
 $('ask-missing').addEventListener('click',()=>ask([], 'Which devices with a similar clinical use have flown?', $('q').value));
-$('q').addEventListener('input',()=>{$('query').value=$('q').value;fresh()});
+$('q').addEventListener('input',fresh);
 for(const key of ['sec','rel','has-notes']) $(key).addEventListener('change',fresh);
 for(const key of ['next','prev']) $(key).addEventListener('click',()=>{
   page+=key==='next'?1:-1;
@@ -327,3 +376,5 @@ for(const key of ['next','prev']) $(key).addEventListener('click',()=>{
   $('database').scrollIntoView();
 });
 render();
+
+revealHash();

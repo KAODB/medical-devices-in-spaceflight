@@ -4,6 +4,10 @@ A public index of 136 device and procedure records, with 18 detailed case notes 
 
 [Search the index](https://kaodb.github.io/medical-devices-in-spaceflight/#database) · [Build a review brief](https://kaodb.github.io/medical-devices-in-spaceflight/requirements/) · [Browse the 23 source entries](https://kaodb.github.io/medical-devices-in-spaceflight/requirements/#library)
 
+The homepage offers three starting points. Explore devices, check requirements or request an analysis. The guide asks about the device, mission and jurisdictions in three steps. You can leave open questions undecided. A sample stays separate from your inquiry until you choose to use it and build a brief.
+
+Review your message before opening email or copying it for LinkedIn. You send it in your own app. The site has no submission inbox.
+
 ## Can the crew tell when to repeat a scan?
 
 In a [Butterfly iQ demonstration on the ISS](https://ntrs.nasa.gov/citations/20220000520), crew members used onboard instructions. The usual cloud workflow was unavailable. A team planning a new study still needs to decide who checks image quality before the session ends.
@@ -41,7 +45,7 @@ node skills/space-medtech-review/scripts/brief.js --record H-04
 node skills/space-medtech-review/scripts/brief.js --help
 ```
 
-For the web interface, run `python3 -m http.server 8000 --bind 127.0.0.1` in the repository root and open [the local guide](http://127.0.0.1:8000/requirements/). Run the checks with `node --test tests/review.test.js`.
+For the web interface, run `python3 -m http.server 8000 --bind 127.0.0.1` in the repository root and open [the local guide](http://127.0.0.1:8000/requirements/). Run the checks with `node --test tests/review.test.js`. With Playwright and Chrome available, run `node tests/visitor-flows.cjs` against that local server to check the visitor paths.
 
 ## Coverage and corrections
 
