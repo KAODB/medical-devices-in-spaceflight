@@ -36,26 +36,30 @@ Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><detail
 </select></label>
 <div id="task-field"></div>
 </fieldset>
-<fieldset id="mission-step" hidden><legend>Where and how will it be used?</legend></fieldset>
+<fieldset id="mission-step" hidden><legend>Where and how will it be used?</legend>
+<p>Choose the station or flight first. Projects are for planning only. Verify access with the operator.</p></fieldset>
 <fieldset id="market-step" hidden><legend>Which rules should you check?</legend>
-<p>Choose the sales market and study jurisdiction separately. Leave either undecided if you’re unsure.</p></fieldset>
+<p>Choose each location separately. Search by name or country code. Local rules are available for selected jurisdictions only.</p></fieldset>
 <div class="row controls"><button type="button" id="back" class="text-btn">← Back</button><button id="continue" class="btn btn-blue">Next →</button></div>
 </form>
 <details id="samples"><summary>Try a sample scenario</summary>
-<div class="presets"><button data-example="imaging">ISS ultrasound</button><button data-example="lab">Commercial lab test</button><button data-example="monitor">Taiwan wearable</button></div>
+<div class="presets"><button data-example="imaging">ISS ultrasound</button><button data-example="lab">Commercial lab test</button><button data-example="monitor">Tiangong wearable</button></div>
 </details>
 <article id="brief-panel" hidden>
 <div class="row"><h2 id="brief-heading" tabindex="-1">Your review brief</h2><button class="text-btn" id="edit-plan">Edit scenario</button></div>
 <p id="context"></p>
+<p id="coverage" hidden></p>
+<details id="all-checks"><summary><span id="total"></span><span id="toggle-text">View all</span></summary><div id="results"></div></details>
+<h3 id="highlights-title">Three questions to start with</h3>
 <div id="first-check"></div>
 <div class="kicker">Clinical workflow</div>
 <h2 id="task"></h2><p id="prepare"></p>
 <p class="caution" id="disclaimer"></p>
 <div class="row actions"><button class="btn btn-blue" data-ask>Request an analysis</button><button id="save" class="text-btn">Download brief ↓</button><button id="share" class="text-btn">Copy link</button><span role="status" id="copied"></span></div>
 <details id="unresolved"><summary>Confirm first</summary><ul id="gaps"></ul></details>
-<details id="precedents"><summary>Related cases</summary><div id="examples"></div></details>
-<details><summary>Sources to check · <span id="total"></span></summary><div id="results"></div></details>
-<p id="stamp"></p>
+<details id="precedents"><summary>Related tasks across missions</summary><div id="examples"></div></details>
+
+<a id="station-index" hidden></a><p id="stamp"></p>
 </article></div>
 <section id="library" hidden><div class="kicker">All scenarios</div>
 <h2>Source library</h2>

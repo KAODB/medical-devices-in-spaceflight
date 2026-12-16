@@ -1,23 +1,36 @@
 # Spaceflight device review
 
 - Device or task — Ultrasound
-- Flight platform — International Space Station
+- Station or flight — International Space Station (ISS)
+- ISS partner — Not yet identified
 - Proposed activity — Research involving people
 - Target market — United States
-- Study jurisdiction — Other or undecided
-- Manufacturing in Taiwan
+- Study jurisdiction — Undecided
+- Manufacturing location — Undecided
 
 Source check · 2026-12-16
 
 Planning questions only. Confirm applicability and current revisions with the responsible authority and mission integrator. This brief cannot determine compliance, ethics approval or flight readiness.
 
-## First question
+## Three questions to start with
 
 **Study sponsor and HRMRB coordinator**
 
 Does the activity qualify as human subjects research on the ISS? Who coordinates partner reviews and the HRMRB agenda?
 
 [ISS Human Research Multilateral Review Board](https://www.nasa.gov/irb-hrmrb/)
+
+**ISS safety representative**
+
+Who submits the safety evidence, which reviews apply and when is the first submission due?
+
+[SSP 30599 · ISS safety review process](https://ntrs.nasa.gov/citations/20210009935)
+
+**US regulatory lead**
+
+Does the proposed use change the users, medical claims or setting covered by the existing authorization?
+
+[FDA · US study and market pathways](https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-assistance/how-study-and-market-your-device)
 
 ## Clinical workflow
 
@@ -27,6 +40,8 @@ Document the protocol, training, reference images and who confirms scan quality 
 
 ## Confirm first
 
+- Identify the ISS partner and facility responsible for integrating the payload.
+- Identify the manufacturing site and any cross-border supply steps.
 - Confirm the study jurisdictions and ethics review bodies with the sponsor, independently of the sales market.
 
 ## Related examples
@@ -36,7 +51,7 @@ These records illustrate specific circumstances. They do not establish a rule fo
 - [A-03 · Butterfly iQ · ISS](https://kaodb.github.io/medical-devices-in-spaceflight/#case-A-03) — The crew captured images with onboard instructions. The usual cloud workflow was unavailable in this demonstration. [Source](https://ntrs.nasa.gov/citations/20220000520)
 - [A-05 · SpaceXray · Fram2](https://kaodb.github.io/medical-devices-in-spaceflight/#case-A-05) — The crew trained for four hours. Only two participants underwent imaging in orbit. [Source](https://pubmed.ncbi.nlm.nih.gov/42446357/)
 
-## References to check
+## All 15 review items
 
 ### [FDA · US study and market pathways](https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-assistance/how-study-and-market-your-device)
 
@@ -45,22 +60,6 @@ These records illustrate specific circumstances. They do not establish a rule fo
 For US sales, start with intended use and device classification. FDA lists multiple pathways, including exemptions.
 
 Does the proposed use change the users, medical claims or setting covered by the existing authorization?
-
-### [Taiwan Medical Devices Act · Articles 22, 25 and 34](https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=L0030106)
-
-*Taiwan law* · Taiwan regulatory lead or TFDA
-
-Manufacture, product registration and export-only arrangements raise separate questions. Check product-specific notices and exceptions.
-
-Who manufactures and supplies the device? Which manufacturing permit, registration or export provisions apply to this arrangement?
-
-### [Taiwan · Medical device classification](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030120)
-
-*Taiwan regulation* · Taiwan regulatory lead
-
-Article 3 distinguishes risk classes. Use the current classification schedule for the exact intended use.
-
-Which listing fits the claim, and does any accessory or software need separate consideration?
 
 ### [FDA QMSR · 21 CFR Part 820](https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr)
 
@@ -158,14 +157,6 @@ Good clinical practice for device investigations involving people. ISO states th
 
 Is this a clinical investigation of a medical device or an IVD performance study? Which rules govern the protocol?
 
-### [FDA · US imports and foreign establishments](https://www.fda.gov/medical-devices/importing-and-exporting-medical-devices/importing-medical-devices-and-radiation-emitting-electronic-products-us)
-
-*FDA import guidance* · US regulatory lead and importer
-
-For devices manufactured abroad and offered for US import, check foreign establishment registration, device listing, US agent and importer roles.
-
-Which establishment makes the device, who imports it and what documents cover this shipment?
-
 ### [FDA · Diagnostic ultrasound systems and transducers](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/marketing-clearance-diagnostic-ultrasound-systems-and-transducers)
 
 *FDA device guidance* · US regulatory lead
@@ -174,4 +165,12 @@ This guidance concerns 510(k) submissions and certain modifications. Applicabili
 
 Do the operator, intended use, probes or software differ from the cleared configuration, if any?
 
-[Reopen this scenario](https://kaodb.github.io/medical-devices-in-spaceflight/requirements/?device=ultrasound&platform=iss&activity=research&market=us&study=unknown&taiwan=1)
+### [ISS · International partners and responsibilities](https://www.nasa.gov/international-space-station/space-station-international-cooperation/)
+
+*Program information* · ISS partner and segment integrator
+
+The ISS is a partnership. The Russian segment and partner facilities can have different integration contacts.
+
+Which partner sponsors the work and who controls the facility, equipment interfaces and crew time?
+
+[Reopen this scenario](https://kaodb.github.io/medical-devices-in-spaceflight/requirements/?device=ultrasound&platform=iss&partner=unknown&activity=research&market=us&study=unknown&manufacture=unknown)

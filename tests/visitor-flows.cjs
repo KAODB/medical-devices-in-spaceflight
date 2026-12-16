@@ -86,7 +86,9 @@ async function test(b){
     await click('#continue');
   }
   const plan=engine.build(data,{device:'ultrasound',platform:'iss',activity:'research',market:'us'});
-  await click('#brief-panel > details:last-of-type > summary');
+  assert.equal(await l('#first-check a:visible').count(),3);
+  assert.ok((await l('#total').innerText()).startsWith(plan.references.length+' '));
+  await click('#all-checks > summary');
   await collect('#results details strong','#results .pager button:last-child',plan.references.length);
   const [file]=await Promise.all([p.waitForEvent('download'),click('#save')]);
   assert.equal(fs.readFileSync(await file.path(),'utf8'),engine.markdown(plan));
@@ -96,9 +98,39 @@ async function test(b){
   await open('requirements/?device=lab&platform=commercial&activity=research&market=eu&study=eu');
   await l('#brief-panel').waitFor();
   assert.match(await l('#first-check').innerText(),/MDCG/);
+  await open('requirements/');
+  await click('#samples summary');
+  await click('[data-example=monitor]');
+  await click('#edit-plan');
+  await click('#continue');
+  assert.match(await l('#mission-step .choose-option').first().innerText(),/Tiangong/);
+  async function pick(key,term){
+    await click('#'+key+' + button');
+    await l('.picker input').fill(term);
+    await click('.pick-list button');
+  }
+  await pick('platform','ISS');
+  await pick('partner','JAXA');
+  await pick('platform','tiangong');
+  assert.equal(await l('#partner + button').isVisible(),false);
+  await click('#continue');
+  await pick('market','China');
+  await pick('study','China');
+  await pick('manufacture','Japan');
+  await click('#continue');
+  const items=await l('#first-check').innerText();
+  assert.match(items,/CMSA/); assert.match(items,/NMPA/);
+  assert.doesNotMatch(items,/HRMRB|NASA|Taiwan/);
+  assert.match(await l('#context').innerText(),/Japan/);
+  await click('#station-index');
+  await l('#rows button').first().waitFor();
+  assert.equal(await l('#station').inputValue(),'tiangong');
+  assert.ok((await l('#rows td:nth-child(3)').allTextContents()).every(x=>x.includes('Tiangong')));
+  await click('#clear');
+  assert.equal(await l('#station').inputValue(),'');
   await open('requirements/#library');
   await l('#library').waitFor();
-  await collect('#all details strong','#library-next',23);
+  await collect('#all details strong','#library-next',data.references.length);
   await l('#search').fill('HRMRB');
   assert.equal(await l('#all details').count(),1);
   await open('requirements/#install');

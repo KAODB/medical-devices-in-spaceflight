@@ -92,3 +92,21 @@ fieldset p,#context{font-size:14px;color:var(--muted)}
 #brief-panel .row.actions .text-btn{font-size:14px}
 #brief-panel #copied:empty{display:none}
 #brief-panel details summary small{font-weight:500}
+
+/* Compact overview and full reference list occupy the same space. */
+#inputs .choose-option{width:100%;margin-top:6px;min-height:48px;font-size:16px;font-weight:500}
+#inputs .choose-option:after{margin-left:auto}
+#coverage{font-size:14px;color:#704809;background:#fff4d8;border-left:3px solid #bd8120;padding:12px 16px}
+#brief-panel #all-checks{padding:0;border:none;margin:0 0 22px}
+#brief-panel #all-checks>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;background:#e5efff;border-radius:8px;color:#12489b}
+#all-checks>summary:after{display:none}
+#toggle-text{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#total{font-size:16px;color:inherit}
+#highlights-title{font-size:20px;margin:10px 0 12px}
+#first-check{background:none;padding:0;border:none}
+.review-item{border-top:1px solid var(--line);padding:14px 0}
+.review-item p{line-height:1.42}
+#results{padding-left:0}
+#station-index{display:inline-block;margin-top:16px;font-weight:700;font-size:14px}
+@media(max-width:540px){#brief-panel #all-checks>summary{padding:11px}#total{font-size:14px}#toggle-text{font-size:13px}#first-check p{font-size:15px}}
+#all-checks[open] ~ :is(#first-check,#highlights-title){display:none}

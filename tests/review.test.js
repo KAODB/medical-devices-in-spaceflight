@@ -30,15 +30,22 @@ test('Source metadata, decision coverage and share links', () => {
     assert.ok(data.groups[r.group] && r.question && r.owner && r.type && r.scope && r.title);
     assert.equal(new URL(r.url).protocol,'https:');
   }
+  function check(input){
+    const review=plan(input);
+    assert.equal(review.highlights.length,3);
+    assert.equal(new Set(review.highlights.map(r=>r.group)).size,3);
+    assert.deepEqual(Object.fromEntries(new URL(review.link).searchParams),review.chosen);
+    assert.deepEqual(plan(review.chosen).chosen,review.chosen);
+    review.references.forEach(r=>used.add(r.id));
+  }
   for(const device in data.flow) for(const platform in data.options.platform)
-    for(const activity in data.options.activity) for(const study in data.options.study)
-      for(const market in data.options.market) {
-        const input={device,platform,activity,study,market,taiwan:'1'};
-        const review=plan(input);
-        assert.ok(review.references.includes(review.first));
-        assert.deepEqual(Object.fromEntries(new URL(review.link).searchParams),input);
-        review.references.forEach(r=>used.add(r.id));
-      }
+    for(const activity in data.options.activity) check({device,platform,activity});
+  for(const partner in data.options.partner) check({platform:'iss',partner});
+  assert.equal(Object.keys(data.countries).length,249);
+  for(const code of [...Object.keys(data.countries),'eu']){
+    check({market:code,study:code,manufacture:code,device:'lab',activity:'research'});
+    check({market:'us',device:'ultrasound',manufacture:code});
+  }
   assert.deepEqual(used,all);
 });
 
@@ -66,4 +73,28 @@ test('Offline command matches web export and rejects invalid flags', () => {
   assert.equal(cli(['--record','H-04']),markdown(plan({record:'H-04'})));
   assert.throws(()=>cli(['--platform','ISS']),{status:2});
   assert.throws(()=>cli(['--market','us','--market','tw']),{status:2});
+});
+
+test('Station, local device jurisdiction and manufacturing remain independent',()=>{
+  const t=ids({platform:'tiangong',activity:'research',partner:'nasa'});
+  for(const id of ['CSS','CSSUN']) assert.ok(t.includes(id));
+  for(const id of ['NASA','HRMRB','ISS','IRB','CN','CNETH','TW','PLATFORM']) assert.ok(!t.includes(id));
+  assert.ok(ids({study:'cn'}).includes('CNETH'));
+  assert.ok(ids({market:'cn'}).includes('CN'));
+  assert.ok(ids({platform:'iss',partner:'jaxa'}).includes('JAXA'));
+  assert.ok(!ids({platform:'iss',partner:'jaxa'}).includes('JP'));
+  assert.ok(ids({market:'de'}).includes('EU'));
+  const japan=ids({market:'us',manufacture:'jp'});
+  assert.ok(japan.includes('IMPORT')&&japan.includes('JPMAKE')&&!japan.includes('JP'));
+  assert.ok(ids({manufacture:'cn'}).includes('CNMAKE'));
+  assert.ok(!ids({manufacture:'cn'}).includes('CN'));
+  assert.ok(!ids({market:'us',manufacture:'us'}).includes('IMPORT'));
+  assert.equal(plan({taiwan:'1'}).chosen.manufacture,'tw');
+  assert.ok(plan({market:'br'}).coverage.includes('Brazil'));
+  assert.ok(!ids({market:'br'}).includes('FDA'));
+  for(const platform in data.stationRefs){
+    const p=plan({platform});
+    assert.ok(!p.references.some(r=>r.id==='ISS'||r.id==='HRMRB'));
+    assert.equal(p.first.id,data.stationRefs[platform]);
+  }
 });

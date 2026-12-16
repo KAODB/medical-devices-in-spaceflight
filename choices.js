@@ -26,16 +26,20 @@ function limitChoices(select,title){
   select.after(trigger);
   sync();
   select.addEventListener('change',sync);
+  select.addEventListener('refresh',sync);
   trigger.onclick=()=>{
     const [previous,next]=picker.querySelectorAll('.pager button');
     const search=picker.querySelector('input');
     const list=picker.querySelector('.pick-list');
     $('pick-title').textContent=title;
     search.value='';
+    search.placeholder=select.dataset.prompt||'Search choices';
     let page=0;
     function draw(){
       const term=search.value.trim().toLowerCase();
-      const rows=[...select.options].filter(o=>o.textContent.toLowerCase().includes(term));
+      const options=[...select.options];
+      const rows=options.filter(o=>[o.textContent,o.value,o.dataset.alias||''].join(' ').toLowerCase().includes(term));
+      if(term) rows.sort((a,b)=>Number(b.value===term)-Number(a.value===term));
       list.replaceChildren();
       for(const o of rows.slice(page*4,page*4+4)){
         const b=document.createElement('button');
@@ -61,5 +65,6 @@ function limitChoices(select,title){
     search.oninput=()=>{page=0;draw()};
     draw();
     picker.showModal();
+    search.focus();
   };
 }

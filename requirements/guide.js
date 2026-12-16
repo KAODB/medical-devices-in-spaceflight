@@ -3,7 +3,7 @@ const guideBase='../skills/space-medtech-review/';
 const preset={
   imaging:{device:'ultrasound',platform:'iss',activity:'research',market:'us'},
   lab:{device:'lab',platform:'commercial',activity:'research',market:'eu',study:'eu'},
-  monitor:{device:'monitor',platform:'commercial',activity:'unknown',market:'us',taiwan:'1'}
+  monitor:{device:'monitor',platform:'tiangong',activity:'research',market:'cn',study:'cn'}
 };
 function create(tag,text,cls){
   const node=document.createElement(tag);
@@ -19,7 +19,7 @@ function external(title,url){
 function entry(r,topic=''){
   const row=create('details'), summary=create('summary');
   summary.append(create('small',topic?topic+' · '+r.type:r.type),create('strong',r.title));
-  row.append(summary,create('p',r.scope),create('p',r.question,'question-line'),create('p','Discuss with · '+r.owner,'owner'),external('Official source',r.url));
+  row.append(summary,create('p',r.scope),create('p',r.question,'question-line'),create('p','Discuss with · '+r.owner,'owner'),external(r.id==='ROS'?'Interview via TASS':'Official source',r.url));
   return row;
 }
 async function copy(text,node){
@@ -29,6 +29,8 @@ async function copy(text,node){
 $('copy-command').onclick=()=>copy($('command').textContent,$('copy-command'));
 function start(data){
   let plan,record;
+  const options=SpaceReview.optionsFor(data);
+  const aliases={us:'USA United States of America 美國',jp:'日本',tw:'台灣 臺灣',cn:'PRC 中國 中国',gb:'UK Britain 英國',in:'印度',kr:'Korea',eu:'EU 歐盟',ru:'Russia 俄羅斯',ca:'加拿大',de:'德國',fr:'法國',ch:'瑞士',iss:'International Space Station 國際太空站',tiangong:'China CMSA CSS 天宮 天宫',bas:'ISRO India',ros:'Roscosmos Russia',reef:'Blue Origin',haven1:'Vast',haven2:'Vast',jaxa:'Kibō'};
   const params=Object.fromEntries(new URLSearchParams(location.search));
   const families=[['ultrasound','imaging','monitor'],['lab','care','fluid'],['human','software','other']];
   const steps=['device-step','mission-step','market-step'];
@@ -45,25 +47,46 @@ function start(data){
   for(const [key,title] of Object.entries(SpaceReview.fields)){
     const label=create('label',title),select=create('select');
     select.id=key;
-    if(key!=='device') for(const [value,text] of Object.entries(data.options[key])) select.add(new Option(text,value));
+    if(key!=='device') for(const [value,text] of Object.entries(options[key])){
+      const item=new Option(text,value);
+      item.dataset.alias=aliases[value]||'';
+      select.add(item);
+    }
+    if(['market','study','manufacture'].includes(key)) select.dataset.prompt='Country, territory or two-letter code';
     label.append(select);
-    $(key==='device'?'task-field':['platform','activity'].includes(key)?'mission-step':'market-step').append(label);
+    $(key==='device'?'task-field':['platform','partner','activity'].includes(key)?'mission-step':'market-step').append(label);
+    limitChoices(select,title);
   }
   family.required=true;
   family.onchange=()=>populateDevice();
   for(const [key,title] of Object.entries(SpaceReview.flags)){
     const tick=create('input'), label=create('label',null,'check');
     tick.type='checkbox';tick.id=key;
-    label.append(tick,' '+title);$(key==='nasa'?'mission-step':'market-step').append(label);
+    label.append(tick,' '+title);$('mission-step').append(label);
   }
+  function missionFields(){
+    const platform=$('platform').value;
+    $('partner').parentElement.hidden=platform!=='iss';
+    $('nasa').parentElement.hidden=platform==='iss'||platform==='nasa';
+    if($('nasa').parentElement.hidden) $('nasa').checked=false;
+    if(platform!=='iss'){
+      $('partner').value='unknown';
+      $('partner').dispatchEvent(new Event('refresh'));
+    }
+  }
+  $('platform').addEventListener('change',missionFields);
   function load(input){
     const values=SpaceReview.build(data,input).chosen;
     record=values.record;
     const selected=record||Object.hasOwn(data.flow,input.device);
     family.value=selected?String(families.findIndex(ids=>ids.includes(values.device))):'';
     populateDevice(selected?values.device:'');
-    for(const key in data.options) $(key).value=values[key];
+    for(const key in options){
+      $(key).value=values[key]||'unknown';
+      $(key).dispatchEvent(new Event('refresh'));
+    }
     for(const key in SpaceReview.flags) $(key).checked=!!values[key];
+    missionFields();
     $('record-name').hidden=!record;
     if(record) $('record-name').textContent=record+' · '+data.records[record][1]+'. Change the suggested task if needed.';
   }
@@ -97,19 +120,30 @@ function start(data){
     plan=SpaceReview.build(data,input);
     $('brief-heading').textContent=example?'Sample review brief':'Your review brief';
     $('edit-plan').textContent=example?'Use or edit sample':'Edit scenario';
-    const parts=plan.labels.filter(x=>!x.startsWith('Starting record'));
+    const c=plan.chosen;
     const overview=[
-      parts.slice(0,3).map(x=>x.split(' — ').pop()).join(' · '),
-      'Market: '+plan.chosen.market.toUpperCase().replace('UNKNOWN','undecided')+' · Study: '+plan.chosen.study.toUpperCase().replace('UNKNOWN','undecided'),
-      parts.slice(5).join(' · ')
+      [plan.flow.label,options.platform[c.platform],options.activity[c.activity]].join(' · '),
+      c.partner?('ISS partner: '+options.partner[c.partner]):c.nasa?'NASA involvement':'',
+      ['market','study','manufacture'].map(k=>SpaceReview.fields[k]+': '+options[k][c[k]]).join(' · ')
     ];
+    $('coverage').hidden=!plan.coverage;
+    $('coverage').textContent=plan.coverage;
     if(record) overview.unshift(plan.labels[0]);
     $('context').textContent=overview.filter(Boolean).join('\n');
     for(const el of document.querySelectorAll('#brief-panel details')) el.open=false;
     $('precedents').hidden=!plan.examples.length;
     document.querySelector('[data-ask]').textContent=example?'Ask a separate question':'Request an analysis';
-    const first=plan.first;
-    $('first-check').replaceChildren(create('strong',first.owner),create('p',first.question),external(first.title,first.url));
+    const topics=new Set(plan.references.map(r=>r.group));
+    $('total').textContent=plan.references.length+' review items across '+topics.size+' topics';
+    $('all-checks').open=false;
+    $('first-check').replaceChildren(...plan.highlights.map((r,i)=>{
+      const box=create('div',null,'review-item');
+      box.append(create('strong',(i+1)+' · '+data.groups[r.group]),create('p',r.question),external(r.title,r.url));
+      return box;
+    }));
+    $('station-index').hidden=!['iss','tiangong'].includes(c.platform);
+    $('station-index').href='../?station='+c.platform+'#database';
+    $('station-index').textContent='Browse all '+(c.platform==='iss'?'ISS':'Tiangong')+' records →';
     $('stamp').textContent='Sources checked '+plan.checked;
     $('task').textContent=plan.flow.question;
     $('prepare').textContent=plan.flow.prepare;
@@ -117,6 +151,7 @@ function start(data){
     $('copied').textContent='';
     $('examples').replaceChildren();
     if(plan.examples.length){
+      $('examples').append(create('small','Examples by clinical task. Missions and platforms may differ.'));
 
       for(const c of plan.examples){
         const item=create('div',null,'example');
@@ -136,8 +171,8 @@ function start(data){
       const item=create('li');
       item.append(more);$('gaps').append(item);
     }
-    $('total').textContent=plan.references.length+' references';
-    const rows=Object.keys(data.groups).flatMap(key=>plan.references.filter(r=>r.group===key));
+
+    const rows=[...plan.highlights,...plan.references.filter(r=>!plan.highlights.includes(r))];
     const list=$('results');
     const pager=create('div',null,'pager');
     const prev=create('button','← Previous'),next=create('button','Next →'),count=create('span');
@@ -202,6 +237,9 @@ function start(data){
     $('library-page').parentElement.hidden=rows.length<=4;
     if(!rows.length) $('all').append(create('p','No matches. Clear the search or select all topics.'));
   }
+  $('all-checks').ontoggle=()=>{
+    $('toggle-text').textContent=$('all-checks').open?'Back to highlights':'View all';
+  };
   $('search').oninput=$('group').onchange=()=>{libraryPage=0;filter()};
   for(const id of ['library-prev','library-next']) $(id).onclick=()=>{
     libraryPage+=id==='library-next'?1:-1;
