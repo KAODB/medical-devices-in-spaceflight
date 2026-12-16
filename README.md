@@ -6,7 +6,13 @@ A public index of 136 device and procedure records, with 18 detailed case notes 
 
 The homepage offers three starting points. Explore devices, check requirements or request an analysis. The guide asks about the device, mission and jurisdictions in three steps. You can leave open questions undecided. A sample stays separate from your inquiry until you choose to use it and build a brief.
 
-Review your message before opening email or copying it for LinkedIn. You send it in your own app. The site has no submission inbox.
+[Compare the three options](https://kaodb.github.io/medical-devices-in-spaceflight/#pricing).
+
+- **Free** — Explore the index, download the public report and build a source-linked review brief.
+- **Spaceflight Preparation Kit · US$5 once · coming soon** — Preview one of six tasks for a fixed ISS ultrasound study involving Germany. The planned kit includes a two-page PDF and editable CSV. Checkout is unavailable.
+- **Professional consultation · quoted separately** — Ask for a physician’s assessment of a specific device, clinical workflow and evidence gaps, including provider comparisons. Requesting a quote is free.
+
+Review your draft before opening email or copying it for LinkedIn. You send it in your own app. The site has no submission inbox.
 
 ## Can the crew tell when to repeat a scan?
 

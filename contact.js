@@ -6,18 +6,18 @@ analysisDialog.setAttribute('aria-labelledby','analysis-title');
 analysisDialog.innerHTML=`
 <form id="inquiry">
 <button type="button" class="dialog-close" aria-label="Close">×</button>
-<h2 id="analysis-title" tabindex="-1" autofocus>Request an analysis</h2>
+<h2 id="analysis-title" tabindex="-1" autofocus>Request a consultation quote</h2>
 <div id="compose">
-<p>A physician can compare your workflow with published missions and identify gaps in the evidence.</p>
+<p>A physician can compare flight providers and review evidence for your device. The inquiry is free. You decide after receiving a quote.</p>
 <label>Device or product<input id="product" maxlength="120" placeholder="Handheld ultrasound"></label>
 <label>Who will use it, and for what?<input id="operator" maxlength="180" placeholder="A crew member checking image quality"></label>
-<label>What would you like to know?<textarea id="brief" rows="3" maxlength="550" placeholder="Can the crew spot a poor scan without a live connection?"></textarea></label>
+<label>What would you like to know?<textarea id="brief" rows="3" maxlength="550" placeholder="Which validation steps would change if we switched flight providers?"></textarea></label>
 <p class="privacy">Leave out patient details and confidential information.</p>
-<button type="submit" class="btn btn-blue">Review &amp; choose contact →</button>
+<button type="submit" class="btn btn-blue">Review inquiry →</button>
 </div>
 <div id="send" hidden>
-<p>Check the message below. You’ll send it yourself by email or on LinkedIn.</p>
-<div id="message"></div>
+<p>Choose email or LinkedIn to send your inquiry. Requesting a quote is free.</p>
+<div id="message" role="region" tabindex="0" aria-label="Inquiry draft"></div>
 <div class="draft-tools"><button type="button" class="text-btn" id="edit">← Edit</button><button type="button" class="text-btn" id="copy-draft">Copy message</button></div>
 <div id="copy-result" class="small" role="status"></div>
 <a class="contact-option" id="email"><span>Open email draft<small>ivankao890206@gmail.com</small></span><span aria-hidden="true">→</span></a>
@@ -31,7 +31,7 @@ let draftKey,references;
 function inquiryStage(preview){
   $('compose').hidden=preview;
   $('send').hidden=!preview;
-  $('analysis-title').textContent=preview?'Review your message':'Request an analysis';
+  $('analysis-title').textContent=preview?'Review your message':'Request a consultation quote';
   $('copy-result').textContent='';
   $('analysis-title').focus({preventScroll:true});
   analysisDialog.scrollTop=0;
@@ -48,12 +48,13 @@ $('inquiry').oninput=()=>drafts.set(draftKey,inquiryFields.map(field=>field.valu
 $('inquiry').onsubmit=e=>{
   e.preventDefault();
   const [device,task,question]=inquiryFields.map(field=>field.value.trim());
-  const lines=[device&&'Device: '+device,task&&'User and task: '+task,
-    question||'Could you help review the clinical workflow and relevant flight evidence?'];
+  const lines=['Could you outline the scope and fee for a space medical device feasibility assessment?',device&&'Device: '+device,task&&'User and task: '+task,
+    question];
   if(references.length) lines.push('References\n'+references.join('\n'));
   const text=lines.filter(Boolean).join('\n\n');
   $('message').textContent=text;
-  $('email').href='mailto:ivankao890206@gmail.com?subject=Space%20medicine%20analysis&body='+encodeURIComponent(text);
+  $('message').scrollTop=0;
+  $('email').href='mailto:ivankao890206@gmail.com?subject=Quote%20request%20for%20a%20space%20medical%20device%20assessment&body='+encodeURIComponent(text);
   inquiryStage(true);
 };
 $('edit').onclick=()=>inquiryStage(false);

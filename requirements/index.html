@@ -13,13 +13,13 @@
 <body id="top">
 <nav aria-label="Main"><div class="wrap"><a class="brand" href="../" aria-label="Database v0.1 home">
 <svg width="38" height="36" viewBox="0 0 40 36" aria-hidden="true"><circle cx="19" cy="18" r="13" fill="none" stroke="#eef6ff" stroke-width="1.7"/><path d="M16.5 10.5h5v5h5v5h-5v5h-5v-5h-5v-5h5z" fill="#f7fbff"/><path d="M6 17C-12 36 20 28 34 13Q44 2 30 5" fill="none" stroke="#72baff" stroke-width="2"/><circle cx="34" cy="13" r="2.4" fill="#72baff"/></svg>
-Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><details class="resources"><summary>Resources</summary><div>
+Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><a class="price-nav" href="#pricing">Pricing</a><details class="resources"><summary>Resources</summary><div>
 <a href="#library">Source library</a><a href="#install">Agent Skill</a><a href="../#database">Device index</a><a href="../#sample">Sample analysis</a>
 </div></details></div></nav>
 <header class="banner"><div class="wrap">
 <div class="overline">Medical devices in spaceflight</div>
 <h1>Regulatory &amp; flight requirements</h1>
-<p>Build a brief for your regulatory team, study sponsor and flight provider.</p>
+<p>Build a free brief with review questions and source links for your mission.</p>
 </div></header>
 <main class="wrap">
 <noscript>Enable JavaScript to build a brief, or use the <a href="https://github.com/KAODB/medical-devices-in-spaceflight/tree/main/skills/space-medtech-review">offline skill</a>.</noscript>
@@ -48,7 +48,7 @@ Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><detail
 <div class="presets"><button data-example="imaging">ISS ultrasound</button><button data-example="lab">Commercial lab test</button><button data-example="monitor">Tiangong wearable</button></div>
 </details>
 <article id="brief-panel" hidden>
-<div class="row"><h2 id="brief-heading" tabindex="-1">Your review brief</h2><button class="text-btn" id="edit-plan">Edit scenario</button></div>
+<div class="row"><h2 id="brief-heading" tabindex="-1">Your free review brief</h2><button class="text-btn" id="edit-plan">Edit scenario</button></div>
 <p id="context"></p>
 <p id="flight-alert" hidden></p>
 <details id="flight-checks" name="source-view"><summary id="flight-summary"></summary><div id="flight-details"></div></details>
@@ -62,12 +62,21 @@ Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><detail
 <div class="kicker">Clinical workflow</div>
 <h2 id="task"></h2><p id="prepare"></p>
 <p class="caution" id="disclaimer"></p>
-<div class="row actions"><button class="btn btn-blue" data-ask>Request an analysis</button><button id="save" class="text-btn">Download brief ↓</button><button id="share" class="text-btn">Copy link</button><span role="status" id="copied"></span></div>
+<div class="row brief-tools"><button id="share" class="text-btn">Copy scenario link</button><span role="status" id="copied"></span></div>
+<div id="next-options" aria-labelledby="options-title">
+<h2 id="options-title">What would help your team?</h2>
+<div id="brief-options"></div>
+</div>
 <details id="unresolved"><summary>Confirm first</summary><ul id="gaps"></ul></details>
 <details id="precedents"><summary>Related tasks across missions</summary><div id="examples"></div></details>
 
 <a id="station-index" hidden></a><p id="stamp"></p>
 </article></div>
+<section id="pricing" hidden>
+<a href="#start" class="back-review">← Back to review</a>
+<h2>Pricing</h2>
+<div id="pricing-options"></div>
+</section>
 <section id="library" hidden><div class="kicker">All scenarios</div>
 <h2>Source library</h2>
 <p>Search by authority, document number or topic. The questions are editorial prompts. Check current editions and contract terms with the responsible team. <a href="https://github.com/KAODB/medical-devices-in-spaceflight/blob/main/coverage.md">Compare 77 country profiles and flight environments ↗</a></p>
@@ -87,6 +96,7 @@ Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><detail
 <script>const $ = id => document.getElementById(id);</script>
 <script src="../choices.js"></script>
 <script src="../contact.js"></script>
+<script src="../offers.js"></script>
 <script src="../skills/space-medtech-review/scripts/brief.js"></script>
 <script src="guide.js"></script>
 </body>

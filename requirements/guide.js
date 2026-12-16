@@ -29,6 +29,10 @@ async function copy(text,node){
 $('copy-command').onclick=()=>copy($('command').textContent,$('copy-command'));
 function start(data){
   let plan,record;
+  mountOffers($('brief-options'),true);
+  mountOffers($('pricing-options'));
+  const freeLink=$('pricing-options').querySelector('a');
+  freeLink.href='#start';
   const options=SpaceReview.optionsFor(data);
   $('location-help').textContent='Search by name or country code. '+Object.keys(data.countrySources).length+' locations have at least one national device source. Coverage varies by role.';
   const aliases={us:'USA United States of America 美國',jp:'日本',tw:'台灣 臺灣',cn:'PRC 中國 中国',gb:'UK Britain 英國',in:'印度',kr:'Korea',eu:'EU 歐盟',ru:'Russia 俄羅斯',ca:'加拿大',de:'德國',fr:'法國',ch:'瑞士',iss:'International Space Station 國際太空站',tiangong:'China CMSA CSS 天宮 天宫',bas:'ISRO India',ros:'Roscosmos Russia',reef:'Blue Origin',haven1:'Vast',haven2:'Vast',jaxa:'Kibō'};
@@ -97,12 +101,17 @@ function start(data){
     $(key).value=value;
     $(key).dispatchEvent(new Event('refresh'));
   }
+  function flightSummary(){
+    const selected=[$('service'),$('space')].filter(s=>s.value!=='unknown').map(s=>s.selectedOptions[0].textContent);
+    const label=$('platform').value==='iss'?'ISS service & space jurisdiction':'Space activity jurisdiction';
+    $('flight-toggle').textContent=$('flight-extra').open?'Back to mission details':selected.join(' · ')||label;
+  }
   function missionFields(){
     const platform=$('platform').value;
     $('partner').parentElement.hidden=platform!=='iss';
     $('service').parentElement.hidden=platform!=='iss';
     if(platform!=='iss') assign('service','unknown');
-    $('flight-toggle').textContent=$('space').value!=='unknown'?$('space').selectedOptions[0].textContent+' · Space jurisdiction':platform==='iss'?'ISS service & space jurisdiction':'Space activity jurisdiction';
+    flightSummary();
     $('nasa').parentElement.hidden=platform==='iss'||platform==='nasa';
     if($('nasa').parentElement.hidden) $('nasa').checked=false;
     if(platform!=='iss'){
@@ -117,7 +126,6 @@ function start(data){
       assign('platform',shortcut[0]);
       assign('partner',shortcut[1]);
       assign('service',shortcut[2]);
-      $('flight-extra').open=shortcut[2]!=='unknown';
     }
     missionFields();
   });
@@ -133,7 +141,7 @@ function start(data){
     }
     for(const key in SpaceReview.flags) $(key).checked=!!values[key];
     missionFields();
-    $('flight-extra').open=!!(values.space||values.service);
+    $('flight-extra').open=false;
     $('record-name').hidden=!record;
     if(record) $('record-name').textContent=record+' · '+data.records[record][1]+'. Change the suggested task if needed.';
   }
@@ -149,7 +157,8 @@ function start(data){
     });
     $('stage').textContent='Step '+(n+1)+' of 3';
     $('continue').textContent=n===2?'Build brief →':'Next →';
-    $('back').hidden=n===0;
+    if(n===1&&$('flight-extra').open) $('continue').textContent='Done';
+    $('back').hidden=n===0||(n===1&&$('flight-extra').open);
     $('clear-plan').hidden=n!==0||(!record&&!family.value);
     document.querySelector('.banner').hidden=n!==0;
     if(n===3) render();
@@ -165,7 +174,7 @@ function start(data){
     for(const key in SpaceReview.fields) input[key]=$(key).value;
     for(const key in SpaceReview.flags) if($(key).checked) input[key]='1';
     plan=SpaceReview.build(data,input);
-    $('brief-heading').textContent=example?'Sample review brief':'Your review brief';
+    $('brief-heading').textContent=example?'Free sample brief':'Your free review brief';
     $('edit-plan').textContent=example?'Use or edit sample':'Edit scenario';
     const c=plan.chosen;
     const overview=[
@@ -240,7 +249,7 @@ function start(data){
     $('context').textContent=overview.filter(Boolean).join('\n');
     for(const el of document.querySelectorAll('#brief-panel details')) el.open=false;
     $('precedents').hidden=!plan.examples.length;
-    document.querySelector('[data-ask]').textContent=example?'Ask a separate question':'Request an analysis';
+    $('brief-options').querySelector('[data-ask]').textContent=example?'Start a new inquiry →':'Request a quote →';
     const topics=new Set(plan.references.map(r=>r.group));
     $('total').textContent=plan.references.length+' review items across '+topics.size+' topics';
     $('all-checks').open=false;
@@ -305,9 +314,17 @@ function start(data){
   }
   $('inputs').onsubmit=e=>{
     e.preventDefault();
+    if(step===1&&$('flight-extra').open){
+      $('flight-extra').open=false;
+      $('flight-toggle').focus();
+      return;
+    }
     if(step<3){example=false;show(step+1)}
   };
-  $('back').onclick=()=>show(Math.max(0,step-1));
+  $('back').onclick=()=>{
+    if(step===1&&$('flight-extra').open) $('flight-extra').open=false;
+    else show(Math.max(0,step-1));
+  };
   $('edit-plan').onclick=()=>show(0);
   $('clear-plan').onclick=()=>{example=false;load({});show(0)};
   $('inputs').onchange=()=>{$('clear-plan').hidden=step!==0||(!record&&!family.value)};
@@ -323,8 +340,8 @@ function start(data){
   for(const b of document.querySelectorAll('[data-ask]')){
     b.disabled=false;
     b.onclick=()=>{
-      if(example) return openInquiry();
-      const refs=plan.labels.filter(x=>!x.startsWith('Device or task')).concat(plan.link);
+      if(example||step!==3) return openInquiry();
+      const refs=plan.labels.filter(x=>!x.startsWith('Device or task')&&!/— (Undecided|Not yet identified|Not yet determined)$/.test(x)).concat(plan.link);
       openInquiry(refs,plan.flow.question,plan.chosen.device==='other'?'':plan.flow.label);
     };
   }
@@ -354,9 +371,10 @@ function start(data){
     filter();$('library').scrollIntoView();
   };
   $('flight-extra').addEventListener('toggle',()=>{
-    if(!$('flight-extra').open){
-      const labels=[$('service'),$('space')].filter(s=>s.value!=='unknown').map(s=>s.selectedOptions[0].textContent);
-      $('flight-toggle').textContent=labels.length?labels.join(' · '):$('platform').value==='iss'?'ISS service & space jurisdiction':'Space activity jurisdiction';
+    flightSummary();
+    if(step===1){
+      $('continue').textContent=$('flight-extra').open?'Done':'Next →';
+      $('back').hidden=$('flight-extra').open;
     }
   });
   $('status').hidden=true;
@@ -370,11 +388,19 @@ function start(data){
   show(shared?3:0,false);
   function route(){
     const id=location.hash.slice(1);
-    for(const name of ['library','install']) $(name).hidden=name!==id;
-    $('workspace').hidden=['library','install'].includes(id);
+    const views=['library','install','pricing'];
+    for(const name of views) $(name).hidden=name!==id;
+    $('workspace').hidden=views.includes(id);
+    document.querySelector('.price-nav').setAttribute('aria-current',id==='pricing'?'page':'false');
+    if(id==='pricing'){
+      freeLink.textContent=step===3?'Return to brief →':step?'Continue free brief →':'Build a free brief →';
+      $('pricing').querySelector('h2').tabIndex=-1;
+      $('pricing').querySelector('h2').focus({preventScroll:true});
+    }
+    for(const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
     document.querySelector('.banner').hidden=$('workspace').hidden||step!==0;
-    document.querySelector('footer').hidden=!$('workspace').hidden;
-    if(id==='start') show(step,false)
+    document.querySelector('footer').hidden=!$('workspace').hidden||id==='pricing';
+    if(id==='start') show(step,true)
     if(id==='brief-panel'&&step===3) $('workspace').scrollIntoView();
     else window.scrollTo({top:0,behavior:'instant'});
   }

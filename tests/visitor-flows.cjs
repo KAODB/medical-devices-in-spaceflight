@@ -10,6 +10,9 @@ async function test(b){
   const p=await b.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',permissions:['clipboard-read','clipboard-write']});
   const errors=[];
   p.on('pageerror',err=>errors.push(err.message));
+  p.on('request',r=>{
+    if(/paypal|ko-fi\.com|stripe\.com|buymeacoffee/.test(r.url())) errors.push('Unexpected payment request');
+  });
   p.setDefaultTimeout(6000);
   const l=s=>p.locator(s), click=s=>l(s).first().click();
   const open=async path=>{await p.goto(root+path);await p.evaluate(()=>document.fonts.ready)};
@@ -26,6 +29,20 @@ async function test(b){
   }
   await open('');
   assert.equal(await l('.paths>*:visible').count(),3);
+  await click('.price-nav');
+  await l('#pricing').waitFor();
+  assert.equal(await l('#pricing .offer:visible').count(),3);
+  assert.match(await l('#pricing').innerText(),/Free[\s\S]*US\$5[\s\S]*Coming soon[\s\S]*By quote/);
+  assert.equal(await l('#pricing .offer-action :is(a,button)').count(),3);
+  await click('#pricing [data-preview]');
+  assert.match(await l('#kit-preview').innerText(),/editable CSV/);
+  assert.equal(await l('#kit-preview dt').count(),3);
+  assert.equal(await l('#kit-preview :is(a,form)').count(),0);
+  await p.keyboard.press('Escape');
+  await click('#pricing [data-ask]');
+  assert.match(await l('#analysis-title').innerText(),/quote/);
+  await p.keyboard.press('Escape');
+  await click('.inside-nav');
   await click('.paths button');
   assert.equal(await l('#compose label:visible').count(),3);
   await l('#product').fill('Device & study');
@@ -88,6 +105,15 @@ async function test(b){
   const plan=engine.build(data,{device:'ultrasound',platform:'iss',activity:'research',market:'us'});
   assert.equal(await l('#first-check a:visible').count(),3);
   assert.ok((await l('#total').innerText()).startsWith(plan.references.length+' '));
+  assert.equal(await l('#brief-options .offer:visible').count(),3);
+  await click('#brief-options [data-preview]');
+  await click('#kit-preview .dialog-close');
+  await click('.price-nav');
+  await click('#pricing [data-ask]');
+  await click('#compose button');
+  assert.ok((await l('#message').innerText()).includes(plan.link));
+  await p.keyboard.press('Escape');
+  await click('#pricing .back-review');
   await click('#all-checks > summary');
   await collect('#results details strong','#results .pager button:last-child',plan.references.length);
   const [file]=await Promise.all([p.waitForEvent('download'),click('#save')]);
@@ -158,6 +184,10 @@ async function test(b){
   await click('#edit-plan');await click('#continue');await pick('platform','Roscosmos');
   assert.equal(await l('#partner').inputValue(),'roscosmos');
   await click('#flight-toggle');await pick('space','Australia');
+  assert.equal(await l('#mission-step label:visible').count(),2);
+  await click('#continue');
+  await l('#activity').waitFor();
+  assert.equal(await l('#space').inputValue(),'au');
   await click('#continue');await click('#continue');
   await click('#flight-summary');
   assert.match(await l('#flight-details').innerText(),/52017-2023/);

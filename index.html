@@ -26,6 +26,7 @@
 <svg width="38" height="36" viewBox="0 0 40 36" aria-hidden="true"><circle cx="19" cy="18" r="13" fill="none" stroke="#eef6ff" stroke-width="1.7"/><path d="M16.5 10.5h5v5h5v5h-5v5h-5v-5h-5v-5h5z" fill="#f7fbff"/><path d="M6 17C-12 36 20 28 34 13Q44 2 30 5" fill="none" stroke="#72baff" stroke-width="2"/><circle cx="34" cy="13" r="2.4" fill="#72baff"/></svg>
 Database <small>v0.1</small></a>
 <a class="inside-nav" href="#top">Home</a>
+<a class="price-nav" href="#pricing">Pricing</a>
 <details class="resources"><summary>Resources</summary><div>
 <a href="#sample">Sample analysis</a><a href="#report">Report &amp; downloads</a><a href="#method">Review method</a><a href="requirements/#install">Agent Skill</a>
 </div></details>
@@ -36,9 +37,9 @@ Database <small>v0.1</small></a>
 <h1>Medical devices<br>in spaceflight</h1>
 <p>Could your device work in orbit?</p>
 <div class="paths">
-<a href="#database"><svg class="icon" aria-hidden="true"><use href="#find"/></svg><span>Explore devices<small>Search 136 records and compare cases.</small></span></a>
-<a href="requirements/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="2"/><path d="M9 4V2h6v2M8 11l3 3 5-6M8 18h8"/></svg><span>Check requirements<small>Plan regulatory and flight reviews.</small></span></a>
-<button type="button" aria-haspopup="dialog" aria-controls="analysis-dialog"><svg class="icon" aria-hidden="true"><use href="#crew"/></svg><span>Request an analysis<small>Ask a physician to review your workflow.</small></span></button>
+<a href="#database"><svg class="icon" aria-hidden="true"><use href="#find"/></svg><span>Explore devices<small>Free · Search 136 records and 18 case notes.</small></span></a>
+<a href="requirements/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="2"/><path d="M9 4V2h6v2M8 11l3 3 5-6M8 18h8"/></svg><span>Check requirements<small>Free review brief · US$5 kit coming soon.</small></span></a>
+<button type="button" aria-haspopup="dialog" aria-controls="analysis-dialog"><svg class="icon" aria-hidden="true"><use href="#crew"/></svg><span>Request a consultation<small>By quote · A physician reviews your device.</small></span></button>
 </div>
 </div>
 <span class="credit">ISS &nbsp; / &nbsp; STS-133 &nbsp; · &nbsp; NASA</span>
@@ -46,7 +47,7 @@ Database <small>v0.1</small></a>
 <noscript>Enable JavaScript to explore cases or <a href="medical-devices-in-spaceflight-index-v0.1.csv">download the index</a>. Contact <a href="mailto:ivankao890206@gmail.com">ivankao890206@gmail.com</a>.</noscript>
 <main hidden>
 <div class="wrap explore-tabs" hidden><a href="#database">Device index</a><a href="#analyses">Compare cases</a><a href="#cases">Case notes</a></div>
-<section id="analyses"<section id="analyses" aria-label="Case comparisons"><div class="wrap">
+<section id="analyses" aria-label="Case comparisons"><div class="wrap">
 <div class="topics">
 <h2>Compare cases</h2>
 <div class="choices" role="group" aria-label="Comparison topic">
@@ -65,6 +66,11 @@ Database <small>v0.1</small></a>
 <div id="pair" aria-live="polite"></div>
 </div></section>
 <div class="wrap">
+<section id="pricing" hidden>
+<div class="kicker">Pricing</div>
+<h2>What do you need for your review?</h2>
+<div id="pricing-options"></div>
+</section>
 <section id="database">
 <h2>Explore devices</h2>
 <p class="sub">Search 136 records, including studies and planned flights. Open a record to see details.</p>
@@ -88,7 +94,7 @@ Database <small>v0.1</small></a>
 <div id="pages"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
 <div id="empty" hidden><p>No matching entries. Try a device type or a shorter term.</p><button class="text-btn" id="reset">Clear filters</button> · <button class="text-btn" id="ask-missing">Ask about a device</button></div>
 <p class="small">“Inferred” marks a classification the source implies. Platform, year and status fields have not all been checked twice. <a href="#method">Review method</a></p>
-<div class="more-actions"><a href="requirements/">Check requirements →</a><button class="text-btn" aria-controls="analysis-dialog">Request an analysis →</button></div>
+<div class="more-actions"><a href="requirements/">Build a free brief →</a><a href="#pricing">Compare options</a><button class="text-btn" aria-controls="analysis-dialog">Request a quote →</button></div>
 </section>
 <section id="contact">
 <details id="sample">
@@ -100,12 +106,12 @@ Database <small>v0.1</small></a>
 <p><b>Portable X-ray on Fram2</b><br>Radiologists rated all 14 images at or above the study’s diagnostic threshold. In a post hoc analysis of 12 chest, abdominal and pelvic images, positioning scored lower in flight. Two participants underwent in-flight imaging. <a href="https://pubmed.ncbi.nlm.nih.gov/42446357/">Radiology, 2026 ↗</a></p>
 <p><b>What remains unknown</b><br>The studies used different imaging methods. Neither establishes how reliably an operator of a new device can spot an inadequate image without help.</p>
 <p><b>Questions for the next review</b><br>Who decides whether a view is usable? What can that person see before transmission? Which studies measured repeat attempts or the time to a usable image?</p>
-<button type="button" id="sample-request" class="text-btn">Request a similar brief →</button>
+<button type="button" id="sample-request" class="text-btn">Ask for a quote on a similar review →</button>
 </div></details><div class="cta-card">
 <div><h2>How does your device compare?</h2>
-<p>Request a physician’s review of flight records for devices like yours. A written comparison covers the clinical task, how crews performed it and which questions the published evidence leaves open.</p>
+<p>A physician can compare providers for your device, review the clinical workflow and identify evidence gaps. You’ll receive a proposed scope and fee before deciding whether to proceed.</p>
 <small>Scope limited to evidence and clinical workflows. Excludes engineering certification and flight approval.</small></div>
-<button type="button" class="btn btn-blue" aria-haspopup="dialog" aria-controls="analysis-dialog">Request an analysis</button>
+<button type="button" class="btn btn-blue" aria-haspopup="dialog" aria-controls="analysis-dialog">Request a quote</button>
 </div></section>
 <section id="cases">
 <h2>Case notes</h2>
@@ -131,9 +137,9 @@ Database <small>v0.1</small></a>
 </section>
 <div id="note-pages" class="pager"><button id="earlier">← Previous</button><span id="note-count" aria-live="polite"></span><button id="later">Next →</button></div>
 <section id="report">
-<h2>Report &amp; downloads</h2>
+<h2>Free report &amp; downloads</h2>
 <p class="sub">Medical devices in spaceflight · Version 0.1 · December 2026</p>
-<p>The report covers the full index, 18 cases, the review method and its limitations. Supplemental sources shown on this site are separate from the original review.</p>
+<p>The report covers the full index, 18 cases, the review method and its limitations. The <a href="#pricing">US$5 preparation kit</a> adds a six-task worksheet for one example study.</p>
 <div class="more-actions"><a href="medical-devices-in-spaceflight-index-v0.1.csv" download>Download CSV ↓</a><a href="medical-devices-in-spaceflight-report-v0.1.pdf">Download PDF ↓</a>
 <a class="text-btn" href="https://github.com/KAODB/medical-devices-in-spaceflight">GitHub repository ↗</a></div>
 </section>
@@ -209,6 +215,7 @@ function cell(text, cls) { const td = document.createElement('td'); if (cls) td.
 </script>
 <script src="choices.js"></script>
 <script src="contact.js"></script>
+<script src="offers.js"></script>
 <script src="explorer.js"></script>
 </body>
 </html>
