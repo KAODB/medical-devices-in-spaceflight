@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regulatory &amp; flight requirements · Medical devices in spaceflight</title>
+<meta name="description" content="Build a review brief for a spaceflight medical device. Find the sources and questions to take to a regulatory lead, research sponsor or flight provider.">
+<meta property="og:title" content="Spaceflight medical devices · Regulatory &amp; flight requirements">
+<meta property="og:description" content="Choose a clinical task and mission. Get a source-linked brief with questions for your next review.">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body id="top">
+<nav aria-label="Main"><div class="wrap"><a class="brand" href="../" aria-label="Database v0.1 home">
+<svg width="38" height="36" viewBox="0 0 40 36" aria-hidden="true"><circle cx="19" cy="18" r="13" fill="none" stroke="#eef6ff" stroke-width="1.7"/><path d="M16.5 10.5h5v5h5v5h-5v5h-5v-5h-5v-5h5z" fill="#f7fbff"/><path d="M6 17C-12 36 20 28 34 13Q44 2 30 5" fill="none" stroke="#72baff" stroke-width="2"/><circle cx="34" cy="13" r="2.4" fill="#72baff"/></svg>
+Database <small>v0.1</small></a><div class="links"><a href="../#database">Device index</a><a href="#library">Source library</a><a href="#install">Agent Skill</a></div><button type="button" data-ask class="btn btn-blue" disabled>Request an analysis</button></div></nav>
+<header class="banner"><div class="wrap">
+<div class="overline">Medical devices in spaceflight &nbsp; / &nbsp; Planning guide</div>
+<h1>Regulatory &amp; flight requirements</h1>
+<p>Choose a task and mission to prepare questions for your regulatory lead, study sponsor and flight provider.</p>
+<div class="shortcuts"><a href="#library">Browse sources ↓</a><a href="#install">Install the Agent Skill ↓</a></div>
+</div></header>
+<main class="wrap">
+<div class="presets"><strong>Try a scenario</strong><button data-example="imaging">ISS ultrasound</button><button data-example="lab">Commercial lab test</button><button data-example="monitor">Taiwan wearable</button></div>
+<noscript>Enable JavaScript to build a brief, or use the <a href="https://github.com/KAODB/medical-devices-in-spaceflight/tree/main/skills/space-medtech-review">offline skill</a>.</noscript>
+<div id="status" role="status">Loading the source library…</div>
+<div id="workspace" hidden>
+<div id="first-check" aria-live="polite"></div>
+<div class="workbench">
+<form id="inputs">
+<div class="row"><h2>Scenario</h2><button type="button" id="clear-plan" class="text-btn">Reset</button></div>
+<p id="record-name" hidden></p>
+<div id="fields"></div>
+<div id="flags"></div>
+<a class="jump" href="#brief-panel">View brief ↓</a>
+</form>
+<article id="brief-panel">
+<div class="row"><div class="kicker">Clinical workflow</div><span id="stamp"></span></div>
+<h2 id="task"></h2><p id="prepare"></p>
+<div id="examples"></div>
+<div class="row actions"><button id="save" class="btn btn-blue">Download brief ↓</button><button id="share" class="text-btn">Copy scenario link</button><span role="status" id="copied"></span></div>
+<p class="caution" id="disclaimer"></p>
+<h3>Confirm first</h3><ul id="gaps"></ul>
+<div class="row"><h3>Sources to check</h3><span id="total" aria-live="polite"></span></div>
+<div id="results"></div>
+<div class="consult"><h3>Need a clinical evidence review?</h3><p>A physician can compare your proposed workflow with published missions and identify gaps for your regulatory team. The review excludes legal opinions and certification.</p><button class="text-btn" data-ask>Request an analysis →</button></div>
+</article></div></div>
+<section id="library"><div class="kicker">All scenarios</div>
+<h2>Source library</h2>
+<p>Search by authority, document number or topic. The questions are editorial prompts. Check current editions and contract terms with the responsible team.</p>
+<div class="tools"><input type="search" id="search" placeholder="Search FDA, HRMRB, SSP 51721…" aria-label="Search sources"><select id="group" aria-label="Source topic"><option value="">All topics</option></select><span id="matches" role="status"></span></div>
+<div id="all"></div>
+</section>
+<section id="install"><div class="kicker">Agent Skill</div>
+<h2>Run the same review in your agent</h2>
+<p>Install <strong>space-medtech-review</strong> from the repository in a project directory. The local brief generator needs Node.js 18 or later and no API key. Your agent may use the web to verify current rules.</p>
+<div class="command"><code id="command">npx skills add KAODB/medical-devices-in-spaceflight --skill space-medtech-review</code><button id="copy-command">Copy</button></div>
+<p>Try asking <em>“Use space-medtech-review to compare an ISS ultrasound study with a commercial demonstration outside the ISS. Which questions change?”</em></p>
+<a href="https://github.com/KAODB/medical-devices-in-spaceflight/tree/main/skills/space-medtech-review">Inspect the skill on GitHub ↗</a>
+</section>
+</main>
+<footer><div class="wrap"><a href="../">Medical devices in spaceflight</a> · <a href="../#sample">Sample brief</a> · <a href="https://github.com/KAODB/medical-devices-in-spaceflight/issues">Report a correction</a></div></footer>
+<dialog id="analysis-dialog" aria-labelledby="analysis-title" aria-describedby="analysis-prompt">
+<form method="dialog">
+<h2 id="analysis-title" tabindex="-1" autofocus>Request an analysis</h2>
+<p id="analysis-prompt">Request a physician’s review of similar devices and clinical workflows. Omit confidential or patient information.</p>
+<label for="brief">Message draft</label>
+<textarea id="brief" rows="5" maxlength="1000"></textarea>
+<button type="button" id="copy-draft" class="text-btn">Copy for LinkedIn</button><span role="status" class="small" id="copy-result"></span>
+<a class="contact-option" href="mailto:ivankao890206@gmail.com?subject=Space%20medicine%20analysis">
+<span>Email<small>ivankao890206@gmail.com</small></span><span aria-hidden="true">→</span>
+</a>
+<a class="contact-option" href="https://www.linkedin.com/in/ivankaomd/" target="_blank" rel="noopener noreferrer">
+<span>LinkedIn<small>Jui-Chang Kao<span class="sr"> (opens in a new tab)</span></small></span><span aria-hidden="true">↗</span>
+</a>
+<button class="dialog-close" aria-label="Close">×</button>
+</form>
+</dialog>
+<script>const $ = id => document.getElementById(id);</script>
+<script src="../contact.js"></script>
+<script src="../skills/space-medtech-review/scripts/brief.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

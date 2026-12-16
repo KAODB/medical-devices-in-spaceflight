@@ -290,3 +290,7 @@ body:has(dialog[open]){overflow:hidden}
 .actions .sample-link{font-size:13px;color:var(--muted)}
 @media(max-width:860px){.links-row{align-items:flex-start;flex-direction:column}}
 @media(max-width:400px){.actions{gap:10px}.actions .btn{padding-inline:8px;font-size:13px}.actions .sample-link{font-size:12px}}
+.req-entry{display:inline-block;color:var(--blue);font-size:14px;font-weight:750;margin-top:16px;text-underline-offset:4px}
+.hero .req-entry{color:#c0e1ff}
+@media(max-width:1250px){.links a[href="#method"]{display:none}}
+@media(max-width:1040px){.links a[href="#cases"]{display:none}}

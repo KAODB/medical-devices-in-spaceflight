@@ -1,0 +1,962 @@
+{
+  "checked": "2026-12-16",
+  "groups": {
+    "market": "Medical device regulation",
+    "quality": "Quality & risk",
+    "flight": "Mission safety",
+    "human": "Human factors",
+    "test": "Environmental verification",
+    "research": "Human research"
+  },
+  "flow": {
+    "ultrasound": {
+      "label": "Ultrasound",
+      "question": "If the connection drops, can the operator recognize a view that needs repeating?",
+      "prepare": "Document the protocol, training, reference images and who confirms scan quality before the session ends.",
+      "examples": [
+        "A-03",
+        "A-05"
+      ]
+    },
+    "imaging": {
+      "label": "Other imaging",
+      "question": "Who decides whether an image must be repeated before the equipment is put away?",
+      "prepare": "List the views needed, who checks image quality and what happens if transfer fails.",
+      "examples": [
+        "A-03",
+        "A-05"
+      ]
+    },
+    "lab": {
+      "label": "Lab tests & sample handling",
+      "question": "If the flight packaging changes, what evidence still supports the test result?",
+      "prepare": "Separate the stability of unused reagents from the stability of collected specimens. Record storage conditions for each.",
+      "examples": [
+        "H-04",
+        "H-06"
+      ]
+    },
+    "monitor": {
+      "label": "Monitoring & wearables",
+      "question": "Which measurements need to reach a clinician in real time?",
+      "prepare": "Describe sensor contact, data gaps and which alerts the crew can interpret without a link.",
+      "examples": [
+        "B-01",
+        "G-23"
+      ]
+    },
+    "care": {
+      "label": "Treatment & emergency care",
+      "question": "What could delay a crew member who rarely uses this equipment?",
+      "prepare": "Map the steps that depend on training, equipment layout or an available specialist.",
+      "examples": [
+        "D-03",
+        "D-09"
+      ]
+    },
+    "software": {
+      "label": "Software & remote care",
+      "question": "When connectivity drops, which decisions can still be made on board?",
+      "prepare": "Document local functions, the transfer path and who reviews each output.",
+      "examples": [
+        "A-03",
+        "H-10"
+      ]
+    },
+    "fluid": {
+      "label": "Fluids & delivery systems",
+      "question": "Which assumptions about orientation or transport affect the clinical task?",
+      "prepare": "Identify changes to handling and the evidence available for the exact configuration.",
+      "examples": [
+        "D-01",
+        "D-12"
+      ]
+    },
+    "human": {
+      "label": "Crew equipment & human factors",
+      "question": "Which part of the task is most vulnerable to use error?",
+      "prepare": "Describe the intended operator, loose components, task sequence and evidence from representative users.",
+      "examples": [
+        "F-08",
+        "E-05"
+      ]
+    },
+    "other": {
+      "label": "Other or not yet defined",
+      "question": "Who will use the device, for which decision and on which mission?",
+      "prepare": "Write down the intended use, the proposed flight activity and what a successful demonstration would establish.",
+      "examples": []
+    }
+  },
+  "cases": {
+    "A-03": [
+      "Butterfly iQ · ISS",
+      "The crew captured images with onboard instructions. The usual cloud workflow was unavailable in this demonstration.",
+      "https://ntrs.nasa.gov/citations/20220000520"
+    ],
+    "A-05": [
+      "SpaceXray · Fram2",
+      "The crew trained for four hours. Only two participants underwent imaging in orbit.",
+      "https://pubmed.ncbi.nlm.nih.gov/42446357/"
+    ],
+    "H-04": [
+      "0g-VFI · Inspiration4",
+      "Flight certification led to removal of the desiccant. The authors linked test failures mainly to humidity.",
+      "https://www.nature.com/articles/s41586-024-07648-x"
+    ],
+    "H-06": [
+      "Microsampling · Polaris Dawn",
+      "The team packed collected samples with desiccant. This procedure covered different materials and a different mission.",
+      "https://doi.org/10.1002/jcph.70240"
+    ],
+    "B-01": [
+      "Bio-Monitor · ISS",
+      "Crew could view readings during a session and transfer data through a base afterward.",
+      "https://www.asc-csa.gc.ca/eng/sciences/bio-monitor.asp"
+    ],
+    "G-23": [
+      "Holter monitoring · ISS",
+      "The study varied recording duration. A protocol change alone cannot establish a hardware change.",
+      "https://humans-in-space.jaxa.jp/en/biz-lab/experiment/theme/detail/000917.html"
+    ],
+    "D-03": [
+      "Respiratory Support Pack · ground tests",
+      "In ground simulations, a revised cue card reduced completion time by about three minutes.",
+      "https://ntrs.nasa.gov/citations/20070017985"
+    ],
+    "D-09": [
+      "spaceMIRA · ISS",
+      "Surgeons worked with simulated tissue during a demonstration involving command delay.",
+      "https://research.unl.edu/blog/surgical-robot-passes-space-test-with-flying-colors/"
+    ],
+    "H-10": [
+      "Tempus Pro · Polaris Dawn",
+      "The mission team reported difficulty with the interface and cables during the study.",
+      "https://polarisprogram.com/polaris-dawn-crew-meets-with-principal-investigators-of-science-and-research-experiments-to-discuss-initial-findings/"
+    ],
+    "D-01": [
+      "IVGEN · ISS",
+      "The study describes a spring that maintains pressure on a resin bed under launch loads.",
+      "https://ntrs.nasa.gov/citations/20110014585"
+    ],
+    "D-12": [
+      "IVGen Mini · design comparison",
+      "The two mass estimates counted different accessories.",
+      "https://ntrs.nasa.gov/citations/20260004142"
+    ],
+    "F-08": [
+      "KUDUwave · ISS",
+      "A computer space bar replaced a separate response button. This account comes from manufacturer employees.",
+      "https://www.entandaudiologynews.com/features/audiology-features/post/kuduwave-testing-aboard-the-iss"
+    ],
+    "E-05": [
+      "MyotonPRO · ISS",
+      "The ESA account discusses battery testing and containment of glass fragments.",
+      "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Shaping_the_Future/Measuring_muscles_in_microgravity"
+    ]
+  },
+  "records": {
+    "A-01": [
+      "ultrasound",
+      "Ultrasound 2 (ISS Ultrasound-2, HRF Ultrasound 2)"
+    ],
+    "A-02": [
+      "ultrasound",
+      "HRF Ultrasound (Human Research Facility, Ultrasound 1)"
+    ],
+    "A-03": [
+      "ultrasound",
+      "Butterfly iQ/iQ+ (ISS technology demonstration; Inspiration4)"
+    ],
+    "A-04": [
+      "ultrasound",
+      "ECHO (CNES remotely operated ultrasound, motorized probe)"
+    ],
+    "A-05": [
+      "imaging",
+      "SpaceXray (portable X-ray, Fram2 mission)"
+    ],
+    "A-06": [
+      "ultrasound",
+      "American Flight Echocardiograph (AFE, Shuttle cardiac ultrasound)"
+    ],
+    "A-07": [
+      "ultrasound",
+      "LSLE Echocardiograph (Spacelab cardiac ultrasound)"
+    ],
+    "A-08": [
+      "ultrasound",
+      "Vivid iq (ISS, replaces Ultrasound 2)"
+    ],
+    "A-09": [
+      "ultrasound",
+      "SonoScape X5 (Shenzhou-12/Tiangong)"
+    ],
+    "A-10": [
+      "ultrasound",
+      "CNES first space ultrasound (PVH mission, Salyut 7)"
+    ],
+    "A-11": [
+      "ultrasound",
+      "As de Coeur (French ultrasound on Mir)"
+    ],
+    "B-01": [
+      "monitor",
+      "Bio-Monitor (Canadian Space Agency smart garment system)"
+    ],
+    "B-02": [
+      "monitor",
+      "Holter Monitor 2 (HM2, 24-hour ECG, ISS Human Research Facility)"
+    ],
+    "B-03": [
+      "monitor",
+      "HRF Holter (first-generation Human Research Facility Holter)"
+    ],
+    "B-04": [
+      "monitor",
+      "Actiwatch (Actiwatch-L and Spectrum wrist activity/sleep recorders)"
+    ],
+    "B-05": [
+      "monitor",
+      "Cardiolab (cardiovascular equipment, Columbus Physiology Module)"
+    ],
+    "B-06": [
+      "monitor",
+      "Portapres (portable continuous finger blood pressure monitor)"
+    ],
+    "B-07": [
+      "monitor",
+      "MagIC-Space (smart vest, ASI Wearable Monitoring experiment)"
+    ],
+    "B-08": [
+      "monitor",
+      "Thermolab (double-sensor non-invasive core body temperature)"
+    ],
+    "B-09": [
+      "monitor",
+      "CorTemp 100 ingestible temperature capsule (STS-90/STS-95 sleep study)"
+    ],
+    "B-10": [
+      "software",
+      "EveryWear (CNES tablet app with wireless wearable sensors)"
+    ],
+    "B-11": [
+      "monitor",
+      "Operational Bioinstrumentation System (OBS; incl. Apollo BIS)"
+    ],
+    "B-12": [
+      "monitor",
+      "BP/ECG (ISS blood pressure and ECG monitoring set)"
+    ],
+    "B-13": [
+      "monitor",
+      "HRM2 (second-generation heart rate monitor, Polar)"
+    ],
+    "B-14": [
+      "monitor",
+      "Basic vital-signs items in ISS medical kit"
+    ],
+    "B-15": [
+      "monitor",
+      "BEAT / Wireless Compose-2 SmartTex ballistocardiography garment"
+    ],
+    "B-16": [
+      "monitor",
+      "MetabolicSpace (portable metabolic, heart rate, core temperature)"
+    ],
+    "B-17": [
+      "monitor",
+      "PhysioTool (CNES waist-worn multi-parameter portable monitoring set)"
+    ],
+    "C-01": [
+      "lab",
+      "Portable Clinical Blood Analyzer (PCBA; CARDIOLAB: PBAD)"
+    ],
+    "C-02": [
+      "lab",
+      "Reflotron IV dry-chemistry analyzer (Mir)"
+    ],
+    "C-03": [
+      "lab",
+      "rHEALTH ONE (ISS flow cytometer technology demonstration)"
+    ],
+    "C-04": [
+      "lab",
+      "HemoCue WBC DIFF (ISS five-part WBC differential demonstration)"
+    ],
+    "C-05": [
+      "lab",
+      "Bio-Analyzer (Canadian Space Agency)"
+    ],
+    "C-06": [
+      "lab",
+      "Microflow (Canadian fiber-optic flow cytometer)"
+    ],
+    "C-07": [
+      "monitor",
+      "Commercial continuous glucose monitoring (CGM, Ax-4 Suite Ride study)"
+    ],
+    "C-08": [
+      "lab",
+      "1DROP microfluidic chip and reader (Capillary Driven Microfluidics)"
+    ],
+    "C-09": [
+      "lab",
+      "ISS blood draw, centrifuge and freezing workflow (MELFI)"
+    ],
+    "C-10": [
+      "lab",
+      "Saliva collection (Salivette frozen method and dry saliva book)"
+    ],
+    "C-11": [
+      "lab",
+      "Inspiration4 dried blood spot and saliva collection (Inspiration4)"
+    ],
+    "C-12": [
+      "lab",
+      "Chemstrip-type urine test strips (CHeCS medical equipment)"
+    ],
+    "D-01": [
+      "fluid",
+      "IVGEN (Intravenous Fluid Generation demonstration)"
+    ],
+    "D-02": [
+      "care",
+      "ISS Automated External Defibrillator (AED)"
+    ],
+    "D-03": [
+      "care",
+      "Respiratory Support Pack (RSP)"
+    ],
+    "D-04": [
+      "care",
+      "Crew Medical Restraint System (CMRS)"
+    ],
+    "D-05": [
+      "fluid",
+      "Shuttle Orbiter Medical System (SOMS) IV administration set"
+    ],
+    "D-06": [
+      "fluid",
+      "Fluid Therapy System (FTS; includes SWIS and FTS pump)"
+    ],
+    "D-07": [
+      "care",
+      "Advanced Life Support Pack (ALSP)"
+    ],
+    "D-08": [
+      "care",
+      "Intubation Kit/Airway (IKA; intubating laryngeal mask airway)"
+    ],
+    "D-09": [
+      "care",
+      "spaceMIRA (space version of MIRA miniature surgical robot)"
+    ],
+    "D-10": [
+      "care",
+      "Bioprint FirstAid (handheld bioprinter)"
+    ],
+    "D-11": [
+      "care",
+      "Spaceflight medication packaging and storage"
+    ],
+    "D-12": [
+      "fluid",
+      "IVGen Mini (miniaturized in-orbit IV fluid generation module)"
+    ],
+    "D-13": [
+      "fluid",
+      "CCPK Eyewash (Crew Contamination Protection Kit)"
+    ],
+    "E-01": [
+      "human",
+      "T2 treadmill (COLBERT)"
+    ],
+    "E-02": [
+      "human",
+      "CEVIS cycle ergometer"
+    ],
+    "E-03": [
+      "monitor",
+      "Portable Pulmonary Function System (PPFS)"
+    ],
+    "E-04": [
+      "monitor",
+      "Airway Monitoring exhaled NO analyzer (NIOX MINO, space version)"
+    ],
+    "E-05": [
+      "monitor",
+      "Myotones: MyotonPRO handheld muscle tone meter (space version)"
+    ],
+    "E-06": [
+      "monitor",
+      "MetabolicSpace wearable cardiopulmonary metabolic measurement system"
+    ],
+    "E-07": [
+      "human",
+      "ESA Flywheel Exercise Device (FWED)"
+    ],
+    "E-08": [
+      "human",
+      "EasyMotionSkin whole-body electrical stimulation suit (EasyMotion-2)"
+    ],
+    "F-01": [
+      "imaging",
+      "OCT1 optical coherence tomography (Heidelberg Spectralis, gen 1)"
+    ],
+    "F-02": [
+      "imaging",
+      "OCT2 optical coherence tomography (Heidelberg Spectralis OCT2)"
+    ],
+    "F-03": [
+      "imaging",
+      "Fundus camera (OIS Merge EyeScan)"
+    ],
+    "F-04": [
+      "imaging",
+      "Ophthalmoscope with camera (Welch Allyn PanOptic, ProVizion)"
+    ],
+    "F-05": [
+      "imaging",
+      "Handheld fundus camera (modified Kowa RC-2, Shuttle DSO 474)"
+    ],
+    "F-06": [
+      "monitor",
+      "Tono-Pen tonometer (Reichert Avia Tono-Pen)"
+    ],
+    "F-07": [
+      "monitor",
+      "Self-tonometer (Draeger, later Ocuton S)"
+    ],
+    "F-08": [
+      "human",
+      "On-orbit hearing assessment: KUDUwave Pro-TMP (gen 2)"
+    ],
+    "F-09": [
+      "human",
+      "On-orbit hearing assessment: EarQ (gen 1)"
+    ],
+    "F-10": [
+      "monitor",
+      "Brain and cochlear fluid pressure analyzer (Marchbanks MMS-11)"
+    ],
+    "F-11": [
+      "human",
+      "Otoacoustic emissions analyzer (Otodynamics Otoport Advance)"
+    ],
+    "F-12": [
+      "human",
+      "Acoustic Diagnostics (Italian Space Agency payload)"
+    ],
+    "F-13": [
+      "monitor",
+      "Multi-electrode EEG module MEEMM (ESA European Physiology Module)"
+    ],
+    "F-14": [
+      "monitor",
+      "Portable sleep monitor (Temec Vitaport-2, Physiometrix net; Neurolab)"
+    ],
+    "F-15": [
+      "monitor",
+      "Nightcap sleep monitoring headband (NASA-Mir program)"
+    ],
+    "F-16": [
+      "human",
+      "Off-axis rotating chair with eye recording (ESA, Neurolab ATLAS)"
+    ],
+    "F-17": [
+      "monitor",
+      "Eye Tracking Device (ETD, DLR/ESA)"
+    ],
+    "F-18": [
+      "imaging",
+      "Transcranial Doppler (Neurolab autonomic nervous system experiment)"
+    ],
+    "F-19": [
+      "human",
+      "OCULUS Smartfield visual field analyzer"
+    ],
+    "F-20": [
+      "monitor",
+      "Skylab sleep monitoring system (experiment M133)"
+    ],
+    "G-01": [
+      "human",
+      "Braslet / Braslet-M thigh cuffs"
+    ],
+    "G-02": [
+      "human",
+      "Chibis / Chibis-M lower body negative pressure suit"
+    ],
+    "G-03": [
+      "human",
+      "Reflotron IV dry chemistry analyzer (Mir)"
+    ],
+    "G-04": [
+      "human",
+      "Kentavr pressure suit (lower body and abdomen compression)"
+    ],
+    "G-05": [
+      "human",
+      "Penguin (Pingvin / Penguin-3) axial load suit"
+    ],
+    "G-06": [
+      "other",
+      "Traditional Chinese medicine four-diagnosis instrument (Tiangong)"
+    ],
+    "G-07": [
+      "monitor",
+      "Tiangong medical monitoring set (ECG, hemodynamics, sleep, biochem)"
+    ],
+    "G-08": [
+      "ultrasound",
+      "In-orbit ultrasound and laser Doppler cardiovascular tests (SZ-12)"
+    ],
+    "G-09": [
+      "lab",
+      "Urine metabolite Raman spectroscopy health monitoring system"
+    ],
+    "G-10": [
+      "care",
+      "Wearable acupoint stimulation suit / stimulator"
+    ],
+    "G-11": [
+      "human",
+      "Bone loss countermeasure device (mechanical stimulation)"
+    ],
+    "G-12": [
+      "monitor",
+      "Optical noninvasive muscle measurement system"
+    ],
+    "G-13": [
+      "imaging",
+      "Two-photon microscope skin imaging"
+    ],
+    "G-14": [
+      "monitor",
+      "Electroencephalography (EEG) recording (working memory task)"
+    ],
+    "G-15": [
+      "monitor",
+      "Noninvasive eye-cranial pressure gradient measurement"
+    ],
+    "G-16": [
+      "monitor",
+      "Muscle status monitoring wristband (future space hospital)"
+    ],
+    "G-17": [
+      "care",
+      "Tonus-3 (electrical muscle stimulator)"
+    ],
+    "G-18": [
+      "monitor",
+      "Gamma-1M medical monitoring system (Russian segment service module)"
+    ],
+    "G-19": [
+      "lab",
+      "Urolux urine analyzer (ISS Russian segment)"
+    ],
+    "G-20": [
+      "monitor",
+      "Beta-08 (Orlan suit monitoring) and Alpha-11 (Soyuz TM monitoring)"
+    ],
+    "G-21": [
+      "monitor",
+      "Sonocard contactless sleep ballistocardiography (Russian ISS study)"
+    ],
+    "G-22": [
+      "monitor",
+      "24-hour Holter ECG and continuous blood pressure recording on Mir"
+    ],
+    "G-23": [
+      "monitor",
+      "Fukuda Denshi FM-180 Holter ECG (JAXA Biological Rhythms 24/48 Hrs)"
+    ],
+    "G-24": [
+      "other",
+      "Onboard Diagnostic Kit 2 (ODK2, JAXA)"
+    ],
+    "G-25": [
+      "other",
+      "Tianhe examination cabinet (ultrasound, CBC, fundus, bone density)"
+    ],
+    "G-26": [
+      "human",
+      "Tiangong treadmill (with gravity simulator harness) and space bicycle"
+    ],
+    "G-27": [
+      "monitor",
+      "Pneumocard autonomic function system (Russian ISS experiment)"
+    ],
+    "H-01": [
+      "monitor",
+      "Apple Watch Series 6 (Inspiration4)"
+    ],
+    "H-02": [
+      "ultrasound",
+      "Butterfly iQ+ handheld ultrasound with iPhone 12 (Inspiration4)"
+    ],
+    "H-03": [
+      "care",
+      "ResQGARD ITD7 impedance threshold device (Inspiration4)"
+    ],
+    "H-04": [
+      "lab",
+      "0g-VFI immunoassay + GattaCo A-PON plasma cartridge (Inspiration4)"
+    ],
+    "H-05": [
+      "software",
+      "iPad mini 4 + NASA Cognition test (Joggle Research) (Inspiration4)"
+    ],
+    "H-06": [
+      "lab",
+      "Mitra VAMS microsampler with BD Microtainer lancet (Polaris Dawn)"
+    ],
+    "H-07": [
+      "care",
+      "CPR chest-compression piston (Polaris Dawn, Dragon cabin CPR posture)"
+    ],
+    "H-08": [
+      "monitor",
+      "SENSIMED Triggerfish smart contact lens (Polaris Dawn)"
+    ],
+    "H-09": [
+      "human",
+      "QuickSee handheld wavefront autorefractor (Polaris Dawn)"
+    ],
+    "H-10": [
+      "software",
+      "Tempus Pro monitor, ultrasound and telemedicine (Polaris Dawn)"
+    ],
+    "H-11": [
+      "human",
+      "Hytro wearable blood flow restriction (BFR) shorts/cuffs"
+    ],
+    "H-12": [
+      "human",
+      "Delfi active blood flow restriction system (model to be verified)"
+    ],
+    "H-13": [
+      "monitor",
+      "Suite Ride: insulin pens and continuous glucose monitoring (Ax-4)"
+    ],
+    "H-14": [
+      "monitor",
+      "brain.space Sensei dry-electrode EEG headset (Ax-1 Neurowellness)"
+    ],
+    "H-15": [
+      "lab",
+      "Healthy.io phone/tablet urinalysis kit (Ax-1 Urinalysis in Space)"
+    ],
+    "H-16": [
+      "imaging",
+      "SlitTrek head-mounted eye imaging platform (Ax-1 Ocular Imaging)"
+    ],
+    "H-17": [
+      "human",
+      "AstroRad personal radiation shielding vest"
+    ],
+    "H-18": [
+      "human",
+      "EMSi EMG-monitoring compression garment (Ax-3, Italy REA)"
+    ],
+    "H-19": [
+      "human",
+      "END-SANS nanofiber ocular insert (Ax-4, Hungary HUNOR)"
+    ],
+    "H-20": [
+      "monitor",
+      "Garmin smartwatches (TRISH EXPAND, multiple missions)"
+    ],
+    "H-21": [
+      "monitor",
+      "BioIntelliSense BioButton multiparameter patch (TRISH EXPAND; Fram2)"
+    ],
+    "H-22": [
+      "other",
+      "Polaris Dawn handheld ultrasound and Dexcom G6 (mission level only)"
+    ],
+    "H-23": [
+      "monitor",
+      "Oura Ring with onboard edge computing (Ax-4, Booz Allen demo)"
+    ],
+    "H-24": [
+      "lab",
+      "Hormona test and app (Fram2; specimen and metrics to be verified)"
+    ],
+    "H-25": [
+      "other",
+      "Other Ax-4 studies with human measurement devices (brief notes)"
+    ],
+    "H-26": [
+      "software",
+      "Reflective Eye Test tablet visual function test (Ax-1)"
+    ],
+    "H-27": [
+      "human",
+      "MIT gravity loading countermeasure Skinsuit (Ax-2)"
+    ],
+    "H-28": [
+      "other",
+      "Other Fram2 equipment (mission level only)"
+    ]
+  },
+  "options": {
+    "platform": {
+      "unknown": "Not selected",
+      "iss": "International Space Station",
+      "nasa": "Other NASA mission",
+      "commercial": "Commercial flight outside the ISS"
+    },
+    "activity": {
+      "unknown": "Not yet determined",
+      "research": "Research involving people",
+      "bench": "Equipment test only",
+      "care": "Clinical use by crew"
+    },
+    "market": {
+      "unknown": "Other or undecided",
+      "us": "United States",
+      "eu": "European Union",
+      "tw": "Taiwan"
+    },
+    "study": {
+      "unknown": "Other or undecided",
+      "us": "US study rules to review",
+      "tw": "Taiwan study rules to review",
+      "eu": "EU study rules to review"
+    }
+  },
+  "references": [
+    {
+      "id": "FDA",
+      "group": "market",
+      "type": "Regulator guidance",
+      "title": "FDA · US study and market pathways",
+      "scope": "For US sales, start with intended use and device classification. FDA lists multiple pathways, including exemptions.",
+      "question": "Does the proposed use change the users, medical claims or setting covered by the existing authorization?",
+      "owner": "US regulatory lead",
+      "url": "https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-assistance/how-study-and-market-your-device"
+    },
+    {
+      "id": "EU",
+      "group": "market",
+      "type": "EU regulations",
+      "title": "EU MDR 2017/745 and IVDR 2017/746",
+      "scope": "The EU has distinct frameworks for medical devices and in vitro diagnostic devices. Check the applicable consolidated regulation and transition provisions.",
+      "question": "Which function is intended for medical use? Does it examine a human specimen outside the body?",
+      "owner": "EU regulatory lead",
+      "url": "https://health.ec.europa.eu/medical-devices-new-regulations/overview_en"
+    },
+    {
+      "id": "TW",
+      "group": "market",
+      "type": "Taiwan law",
+      "title": "Taiwan Medical Devices Act · Articles 22, 25 and 34",
+      "scope": "Manufacture, product registration and export-only arrangements raise separate questions. Check product-specific notices and exceptions.",
+      "question": "Who manufactures and supplies the device? Which manufacturing permit, registration or export provisions apply to this arrangement?",
+      "owner": "Taiwan regulatory lead or TFDA",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=L0030106"
+    },
+    {
+      "id": "TWCLASS",
+      "group": "market",
+      "type": "Taiwan regulation",
+      "title": "Taiwan · Medical device classification",
+      "scope": "Article 3 distinguishes risk classes. Use the current classification schedule for the exact intended use.",
+      "question": "Which listing fits the claim, and does any accessory or software need separate consideration?",
+      "owner": "Taiwan regulatory lead",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030120"
+    },
+    {
+      "id": "QMSR",
+      "group": "quality",
+      "type": "US regulation",
+      "title": "FDA QMSR · 21 CFR Part 820",
+      "scope": "The QMSR took effect on February 2, 2026. It incorporates ISO 13485:2016 by reference and includes US provisions.",
+      "question": "Is this manufacturing activity in scope? How are changes to the flight version documented?",
+      "owner": "US quality lead",
+      "url": "https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr"
+    },
+    {
+      "id": "QMS",
+      "group": "quality",
+      "type": "Technical standard",
+      "title": "ISO 13485:2016 · Quality management",
+      "scope": "A medical device quality system standard. Check which version is incorporated or requested for this product.",
+      "question": "Who controls the configuration sent to the mission and keeps records of supplier changes?",
+      "owner": "Quality lead",
+      "url": "https://www.iso.org/standard/13485"
+    },
+    {
+      "id": "RISK",
+      "group": "quality",
+      "type": "Technical standard",
+      "title": "ISO 14971:2019 · Risk management",
+      "scope": "A device risk management framework. Check recognition and applicable editions in the relevant market.",
+      "question": "Which assumptions in the risk file change with a new user, storage condition or loss of connectivity?",
+      "owner": "Clinical and quality leads",
+      "url": "https://www.iso.org/standard/14971"
+    },
+    {
+      "id": "ISS",
+      "group": "flight",
+      "type": "ISS program document",
+      "title": "SSP 51721 · ISS safety requirements",
+      "scope": "The public record is the baseline edition. Confirm the controlled revision and requirements for this payload before relying on it.",
+      "question": "Which hazards must be addressed for the proposed configuration, including batteries, loose parts and containment?",
+      "owner": "ISS payload integrator",
+      "url": "https://ntrs.nasa.gov/citations/20210009936"
+    },
+    {
+      "id": "REVIEW",
+      "group": "flight",
+      "type": "ISS program document",
+      "title": "SSP 30599 · ISS safety review process",
+      "scope": "The linked copy is Revision F. The integrator should identify the controlling version and the review process for the payload.",
+      "question": "Who submits the safety evidence, which reviews apply and when is the first submission due?",
+      "owner": "ISS safety representative",
+      "url": "https://ntrs.nasa.gov/citations/20210009935"
+    },
+    {
+      "id": "PLATFORM",
+      "group": "flight",
+      "type": "Planning guidance",
+      "title": "NASA Flight Opportunities · Platform planning",
+      "scope": "These planning lessons are examples. Obtain the actual operator documents for the intended vehicle, destination and mission.",
+      "question": "Who owns integration? Request the applicable interface documents, safety review schedule and current revisions.",
+      "owner": "Flight provider or mission integrator",
+      "url": "https://www.nasa.gov/stmd-flight-opportunities/fo-resources/lessons-learned-library/top-tips-for-each-type-of-flight-platform/"
+    },
+    {
+      "id": "NASA",
+      "group": "human",
+      "type": "Agency standard",
+      "title": "NASA-STD-3001 · Volumes 1 and 2",
+      "scope": "Volume 1 addresses crew health and care. Volume 2 addresses design and operations. NASA tailors applicability by program and procurement strategy.",
+      "question": "Which requirements flow into the contract, and how is performance by the intended operator assessed?",
+      "owner": "Program human factors lead",
+      "url": "https://www.nasa.gov/ochmo/human-spaceflight-and-aviation-standards/"
+    },
+    {
+      "id": "HF",
+      "group": "human",
+      "type": "Technical standard",
+      "title": "IEC 62366-1 · Usability engineering",
+      "scope": "The linked 2015 base publication covers usability in relation to safety. Check amendments and the edition recognized by the relevant authority.",
+      "question": "Which critical task could fail when a crew member has limited training or a long interval since practice?",
+      "owner": "Usability lead",
+      "url": "https://webstore.iec.ch/en/publication/21863"
+    },
+    {
+      "id": "FDAHF",
+      "group": "human",
+      "type": "Regulator guidance",
+      "title": "FDA · Human factors and usability",
+      "scope": "FDA recommendations address intended users, uses and use environments.",
+      "question": "Does the existing usability evidence cover the proposed operators and the mission setting?",
+      "owner": "Human factors and regulatory leads",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/applying-human-factors-and-usability-engineering-medical-devices"
+    },
+    {
+      "id": "PAYLOAD",
+      "group": "test",
+      "type": "Design guidance",
+      "title": "NASA · ISS payload design guide",
+      "scope": "This May 2024 guide introduces payload design and integration. Obtain the mission verification plan before selecting tests.",
+      "question": "Which launch and cabin conditions matter for this configuration? What evidence will the integrator accept for each?",
+      "owner": "Payload integration engineer",
+      "url": "https://www.nasa.gov/wp-content/uploads/2024/05/iss-payload-design-guide-20240515.pdf"
+    },
+    {
+      "id": "GEVS",
+      "group": "test",
+      "type": "Program standard",
+      "title": "GSFC · General Environmental Verification Standard",
+      "scope": "A Goddard Space Flight Center reference for its flight programs and projects. Consult only as an example unless the project adopts it.",
+      "question": "Which environmental requirements and verification methods does the project actually invoke?",
+      "owner": "Project verification lead",
+      "url": "https://standards.nasa.gov/node/791"
+    },
+    {
+      "id": "IRB",
+      "group": "research",
+      "type": "Agency process",
+      "title": "NASA IRB · Human subjects research",
+      "scope": "For NASA involvement, ask the responsible research office to determine oversight, including studies using identifiable data or specimens.",
+      "question": "What activities involve individuals or identifiable private data? Which institution is responsible for the determination?",
+      "owner": "Research sponsor and NASA IRB as appropriate",
+      "url": "https://www.nasa.gov/irb-submission-guidance/"
+    },
+    {
+      "id": "HRMRB",
+      "group": "research",
+      "type": "ISS process",
+      "title": "ISS Human Research Multilateral Review Board",
+      "scope": "NASA states that ISS human subjects research requires HRMRB review and acknowledgment. Confirm timing with the study team.",
+      "question": "Does the activity qualify as human subjects research on the ISS? Who coordinates partner reviews and the HRMRB agenda?",
+      "owner": "Study sponsor and HRMRB coordinator",
+      "url": "https://www.nasa.gov/irb-hrmrb/"
+    },
+    {
+      "id": "IDE",
+      "group": "research",
+      "type": "US investigation rules",
+      "title": "FDA IDE · 21 CFR Part 812",
+      "scope": "Where US device investigation rules apply, distinguish exempt, significant-risk and nonsignificant-risk studies. Approval procedures differ.",
+      "question": "What supports the proposed risk determination, and which FDA and institutional reviews apply before enrollment?",
+      "owner": "Sponsor, IRB and US regulatory lead",
+      "url": "https://www.fda.gov/medical-devices/investigational-device-exemption-ide/ide-approval-process"
+    },
+    {
+      "id": "TWSTUDY",
+      "group": "research",
+      "type": "Taiwan law",
+      "title": "Taiwan Medical Devices Act · Article 37",
+      "scope": "For a device clinical trial under Taiwan law, verify approval and consent provisions, including the announced exception for certain nonsignificant-risk trials.",
+      "question": "Does this protocol fall under Article 37, and which ethics and regulatory reviews apply?",
+      "owner": "Taiwan trial sponsor and ethics office",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=L0030106"
+    },
+    {
+      "id": "GCP",
+      "group": "research",
+      "type": "Technical standard",
+      "title": "ISO 14155:2026 · Clinical investigation",
+      "scope": "Good clinical practice for device investigations involving people. ISO states this standard does not directly apply to in vitro diagnostic devices. Confirm local adoption and scope.",
+      "question": "Is this a clinical investigation of a medical device or an IVD performance study? Which rules govern the protocol?",
+      "owner": "Clinical research lead",
+      "url": "https://www.iso.org/standard/14155"
+    },
+    {
+      "id": "IMPORT",
+      "group": "market",
+      "type": "FDA import guidance",
+      "title": "FDA · US imports and foreign establishments",
+      "scope": "For devices manufactured abroad and offered for US import, check foreign establishment registration, device listing, US agent and importer roles.",
+      "question": "Which establishment makes the device, who imports it and what documents cover this shipment?",
+      "owner": "US regulatory lead and importer",
+      "url": "https://www.fda.gov/medical-devices/importing-and-exporting-medical-devices/importing-medical-devices-and-radiation-emitting-electronic-products-us"
+    },
+    {
+      "id": "IVD",
+      "group": "research",
+      "type": "EU guidance",
+      "title": "MDCG 2025-5 · IVD performance studies",
+      "scope": "June 2025 guidance addresses performance studies under the IVDR. A laboratory task alone does not establish that the product is an IVD.",
+      "question": "What is the intended purpose of the test, where are specimens collected and which applications or notifications need confirmation?",
+      "owner": "Sponsor and competent authority in the relevant member state",
+      "url": "https://health.ec.europa.eu/document/download/f22f559b-dee5-43b4-9595-3ccdcca9f7ad_en?filename=mdcg_2025-5_en.pdf"
+    },
+    {
+      "id": "USOUND",
+      "group": "market",
+      "type": "FDA device guidance",
+      "title": "FDA · Diagnostic ultrasound systems and transducers",
+      "scope": "This guidance concerns 510(k) submissions and certain modifications. Applicability depends on the actual product and claims.",
+      "question": "Do the operator, intended use, probes or software differ from the cleared configuration, if any?",
+      "owner": "US regulatory lead",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/marketing-clearance-diagnostic-ultrasound-systems-and-transducers"
+    }
+  ]
+}

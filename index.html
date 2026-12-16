@@ -25,7 +25,7 @@
 <a class="brand" href="#top" aria-label="Database v0.1 home">
 <svg width="38" height="36" viewBox="0 0 40 36" aria-hidden="true"><circle cx="19" cy="18" r="13" fill="none" stroke="#eef6ff" stroke-width="1.7"/><path d="M16.5 10.5h5v5h5v5h-5v5h-5v-5h-5v-5h5z" fill="#f7fbff"/><path d="M6 17C-12 36 20 28 34 13Q44 2 30 5" fill="none" stroke="#72baff" stroke-width="2"/><circle cx="34" cy="13" r="2.4" fill="#72baff"/></svg>
 Database <small>v0.1</small></a>
-<div class="links"><a href="#analyses">Comparisons</a><a href="#database">Device index</a><a href="#cases">Case notes</a><a href="#sample">Sample brief</a><a href="#report">Report</a><a href="#method">Method</a><a href="https://github.com/KAODB/medical-devices-in-spaceflight">GitHub ↗</a></div>
+<div class="links"><a href="#analyses">Comparisons</a><a href="#database">Device index</a><a href="requirements/">Requirements</a><a href="#cases">Case notes</a><a href="#sample">Sample brief</a><a href="#report">Report</a><a href="#method">Method</a><a href="https://github.com/KAODB/medical-devices-in-spaceflight">GitHub ↗</a></div>
 <button type="button" class="btn btn-blue" aria-haspopup="dialog" aria-controls="analysis-dialog">Request an analysis</button>
 </div></nav>
 <header class="hero">
@@ -39,6 +39,7 @@ Database <small>v0.1</small></a>
 <button class="btn btn-blue">Search</button>
 </form>
 <div class="try">Try <button>Ultrasound</button><button>Crew training</button><button>Blood tests</button></div>
+<a class="req-entry" href="requirements/">Explore regulatory &amp; flight requirements →</a>
 <a class="credit" href="https://images.nasa.gov/details/s133e011159">ISS &nbsp; / &nbsp; STS-133 &nbsp; · &nbsp; NASA ↗</a>
 </div>
 </header>
@@ -162,7 +163,7 @@ Database <small>v0.1</small></a>
 <p>Of the 37 entries classified as modified commercial devices, three are inferred. For 79 entries, the origin was unclear. Missing documentation cannot establish whether a modification took place.</p>
 <p>Of 390 claims with constraint codes, 146 involved operations and 72 involved data. Thermal conditions and radiation each appeared four times. These counts reflect published documentation and do not measure engineering difficulty.</p></details>
 </div></main>
-<footer><div class="wrap">Database and report version 0.1 · December 2026 · <a href="https://github.com/KAODB/medical-devices-in-spaceflight">GitHub</a> · <a href="https://github.com/KAODB/medical-devices-in-spaceflight/issues">Report a correction</a> · <a href="#top">Back to top</a><br>
+<footer><div class="wrap">Database and report version 0.1 · December 2026 · <a href="https://github.com/KAODB/medical-devices-in-spaceflight">GitHub</a> · <a href="https://github.com/KAODB/medical-devices-in-spaceflight/issues">Report a correction</a> · <a href="requirements/#install">Agent Skill</a> · <a href="#top">Back to top</a><br>
 Cite as: Kao, Jui-Chang (2026). Medical Devices in Spaceflight: database and report, version 0.1. <a href="https://kaodb.github.io/medical-devices-in-spaceflight/">https://kaodb.github.io/medical-devices-in-spaceflight/</a><br>ISS photograph by NASA · <a href="https://images.nasa.gov/details/s133e011159">STS-133, March 2011</a></div></footer>
 
 
@@ -214,6 +215,7 @@ fillBar($('rbar'), rparts); fillLegend($('rleg'), rparts);
 RC.forEach(([label]) => $('rel').add(new Option(label, label)));
 function cell(text, cls) { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; return td; }
 </script>
+<script src="contact.js"></script>
 <script src="explorer.js"></script>
 </body>
 </html>

@@ -126,51 +126,22 @@ function source(label, url){
   return a;
 }
 
-const analysisDialog=$('analysis-dialog');
-const mail=analysisDialog.querySelector('a[href^="mailto:"]');
-const mailBase=mail.href;
-const draft=$('brief');
-const drafts=new Map();
-let draftKey;
-function setMail(){
-  mail.href=mailBase+'&body='+encodeURIComponent(draft.value);
-  $('copy-result').textContent='';
+function ask(ids=[],question='',device=''){
+  openInquiry(ids.map(id=>notes.get(id)?.name||id+' · '+byId.get(id).entry),question,device);
 }
-function ask(ids=[], question='', device=''){
-  const refs=ids.map(id=>notes.get(id)?.name||id+' · '+byId.get(id).entry);
-  draftKey=JSON.stringify([ids,question,device]);
-  draft.value=drafts.get(draftKey)??[
-    'Device or product type: '+device,
-    'Intended user and task: ',
-    'Review question: '+question,
-    refs.length?'\nReference records:\n'+refs.join('\n'):''
-  ].join('\n').trimEnd();
-  setMail();
-  draft.setSelectionRange(0,0);
-  analysisDialog.showModal();
-  draft.scrollTop=0;
-}
-$('sample-request').addEventListener('click',()=>ask(['A-03','A-05'],comparisons[1].question));
-draft.addEventListener('input',()=>{drafts.set(draftKey,draft.value);setMail()});
-$('copy-draft').addEventListener('click',async()=>{
-  try {
-    await navigator.clipboard.writeText(draft.value);
-    $('copy-result').textContent=' Copied';
-  } catch {
-    draft.focus();draft.select();
-    $('copy-result').textContent=' Text selected. Use Copy.';
-  }
-});
 document.querySelectorAll('[aria-controls="analysis-dialog"]').forEach(b=>b.addEventListener('click',()=>ask()));
-for(const dialog of document.querySelectorAll('dialog')){
-  dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close()});
-}
+$('sample-request').addEventListener('click',()=>ask(['A-03','A-05'],comparisons[1].question));
 $('record').querySelector('.dialog-close').addEventListener('click',()=>$('record').close());
 
 function promptFor(id){
   const box=el('div',undefined,'question');
   box.append(el('div',questions[id]),action('Request an analysis →',()=>ask([id],questions[id])));
   return box;
+}
+function guideLink(id){
+  const guide=el('a','Explore review questions for this record →','req-entry');
+  guide.href='requirements/?record='+id;
+  return guide;
 }
 function caseNote(id){
   const n=notes.get(id), update=updates[id], box=el('div',undefined,'note');
@@ -181,7 +152,7 @@ function caseNote(id){
   n.sources.forEach(a=>box.append(source(a.textContent,a.href)));
   const review=el('details',undefined,'review');
   review.append(el('summary','Original claims and review notes'),n.original.cloneNode(true));
-  box.append(promptFor(id),review);
+  box.append(promptFor(id),guideLink(id),review);
   return box;
 }
 
@@ -228,6 +199,7 @@ function showRecord(id){
     box.append(el('p',entry.claims_checked?'The public index lists review totals for this entry. Detailed source notes are available on request.':'This entry has no reviewed change claims. The record alone cannot establish whether the device was modified.'));
     box.append(action('Request a comparison →',()=>ask([id],'Which comparable devices have flight evidence for this task?'),'btn btn-blue'));
   }
+  if(!notes.has(id)) box.append(guideLink(id));
   $('record').showModal();
   $('record').scrollTop=0;
 }

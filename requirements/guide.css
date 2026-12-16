@@ -1,0 +1,79 @@
+.banner{background:var(--navy);color:#f6faff;padding:37px 0 34px}
+.overline{font-size:13px;color:#a8c9f6;font-weight:650}
+h1{font-size:clamp(32px,4vw,52px);margin:10px 0 12px;letter-spacing:-.045em}
+.banner p{color:#dce5f3;max-width:660px;margin:0}
+.shortcuts,.presets,.row,.command{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.shortcuts{gap:24px;margin-top:19px}
+.shortcuts a{font-size:14px;color:#b8d7ff;font-weight:700}
+.presets{gap:10px;padding:26px 0;font-size:14px}
+.presets strong{margin-right:4px}
+.presets button{font-weight:650;padding:9px 13px;background:white;border:1px solid #c5d2e5;border-radius:6px}
+.presets button[aria-pressed=true],.presets button:hover{border-color:#2162c8;color:#134ca8;background:#eaf3ff}
+.workbench{display:grid;grid-template-columns:minmax(270px,31%) 1fr;gap:clamp(20px,4vw,58px);align-items:start}
+#first-check{margin:0 0 26px;border-left:3px solid var(--blue);background:#eef4fc;padding:13px 18px;font-size:14px}
+#first-check p{font-size:17px;margin:4px 0;font-weight:600}
+#first-check strong{color:#174992}
+#first-check a{color:#174992;text-underline-offset:3px}
+#inputs{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+#inputs h2{font-size:22px;margin:0}
+.row{justify-content:space-between}
+#fields label{display:block;font-size:14px;font-weight:650;margin-top:17px}
+select{display:block;width:100%;min-width:0;margin-top:6px;font-weight:500;height:44px}
+#record-name,.caution,#stamp,#total,#matches,.owner,#examples small{font-size:13px;color:var(--muted)}
+#flags label{font-size:14px;margin-top:16px;display:flex;gap:6px;align-items:center;cursor:pointer}
+#flags input{flex:none;margin:0}
+.jump{display:none}
+#brief-panel{min-width:0}
+#task{margin:12px 0;font-size:clamp(25px,2.4vw,34px)}
+#prepare{font-size:17px;color:#3d516e;margin:10px 0 20px}
+#examples{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:10px}
+#examples:empty{display:none}
+#examples h3,#examples small{grid-column:1/-1;margin:0}
+.example{border-top:2px solid #87addd;padding:14px 0 0;font-size:14px}
+.example a:first-child{font-size:15px;font-weight:750;text-decoration:none}
+.example p{margin:6px 0}
+.example a:last-child{font-size:13px}
+.row.actions{justify-content:flex-start;margin:23px 0 12px}
+.caution{margin:0 0 26px}
+h3{font-size:21px;margin:0}
+ul{padding-left:21px;margin:12px 0 27px}
+li{margin:8px 0;font-size:15px}
+h4{font-size:14px;color:var(--blue);margin:24px 0 6px}
+details{border-bottom:1px solid var(--line);padding:0 0 12px}
+details summary{position:relative;list-style:none;cursor:pointer;padding:12px 32px 0 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';position:absolute;right:6px;top:18px;font-size:22px;color:var(--blue)}
+details[open] summary:after{content:'−'}
+summary small{display:block;font-size:12px;color:var(--muted)}
+details p{font-size:15px;max-width:740px;margin:10px 0}
+details p.owner{font-size:13px}
+details a{font-size:14px}
+.question-line{font-weight:750}
+.consult{margin-top:26px;border-left:3px solid var(--blue);padding:4px 0 4px 18px}
+.consult p{font-size:15px;margin:9px 0}
+section p{max-width:770px}
+#group{width:auto;margin:0}
+.command{background:var(--navy);color:#e4f1ff;padding:16px 20px;border-radius:8px;justify-content:space-between}
+.command button{color:#b2d3ff;font-weight:700}
+code{font-size:14px;overflow-wrap:anywhere}
+@media(min-width:840px) and (min-height:810px){#inputs{position:sticky;top:84px}}
+@media(max-width:839px){
+.workbench{grid-template-columns:minmax(0,1fr);gap:28px}
+#fields{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+#fields label{min-width:0}
+.jump{display:inline-block;margin-top:18px;font-size:15px;font-weight:700}
+}
+@media(max-width:550px){
+#fields,#examples{grid-template-columns:100%}
+#inputs{padding:16px}
+#fields label{margin-top:12px}
+.banner{padding:24px 0}
+.banner p,#prepare{font-size:15px}
+.presets strong{width:100%}
+.presets{gap:6px;font-size:13px;padding:18px 0}
+.presets button{padding:8px 10px}
+#group{width:100%}
+#stamp{width:100%}
+.shortcuts{gap:12px}
+.shortcuts a{font-size:13px}
+}

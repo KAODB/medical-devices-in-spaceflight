@@ -1,0 +1,4 @@
+interface:
+  display_name: "Space MedTech Review"
+  short_description: "Map device and mission review questions to primary sources"
+  default_prompt: "Use $space-medtech-review to prepare a source-linked review brief for a proposed spaceflight medical device."
