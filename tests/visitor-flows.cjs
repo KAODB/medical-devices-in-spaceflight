@@ -59,7 +59,25 @@ async function test(b){
   await click('.inside-nav');
   await click('.paths a');
   await l('#database').waitFor();
-  await collect('#rows .id','#next',136);
+  assert.equal(await l('#rows tr').count(),4);
+  while(await l('#more').isVisible()) await click('#more');
+  assert.equal(new Set(await l('#rows .id').allTextContents()).size,136);
+  for(const [term,id] of [['ventilators','D-03'],['stethoscope','B-14'],['glucometer','C-07'],['pulse oximeter','B-14'],['oxygen','D-03']]){
+    await l('#q').fill(term);
+    assert.ok((await l('#rows .id').allTextContents()).includes(id),term);
+  }
+  await l('#q').fill('asthma inhaler');
+  assert.match(await l('#related-search').innerText(),/Closest records[\s\S]*E-04/);
+  await click('#related-search a');
+  await l('#record[open]').waitFor();
+  assert.match(p.url(),/#record-E-04$/);
+  await p.keyboard.press('Escape');
+  await p.waitForURL(/#database$/);
+  await open('#record-D-02');
+  assert.match(await l('#record-title').innerText(),/AED/);
+  await open('');
+  assert.ok(await l('.hero').isVisible());
+  await open('#database');
   await click('#filters');
   await click('#filter-fields .choose-option');
   await collect('.pick-list button','.picker .pager button:last-child',9);
