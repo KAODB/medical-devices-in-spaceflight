@@ -136,7 +136,7 @@ $('record').querySelector('.dialog-close').addEventListener('click',()=>$('recor
 
 function promptFor(id){
   const box=el('div',undefined,'question');
-  box.append(el('div',questions[id]),action('Request a quote →',()=>ask([id],questions[id])));
+  box.append(el('div',questions[id]),action('Discuss this case →',()=>ask([id],questions[id])));
   return box;
 }
 function guideLink(id){
@@ -193,8 +193,6 @@ function revealHash(){
   const views=['database','analyses','cases','contact','report','method','pricing'];
   const view=note?'cases':hash==='sample'?'contact':views.includes(hash)?hash:'';
   document.body.classList.toggle('landing',!view);
-  if(view==='pricing') document.querySelector('.price-nav').setAttribute('aria-current','page');
-  else document.querySelector('.price-nav').removeAttribute('aria-current');
   document.querySelector('.hero').hidden=!!view;
   document.querySelector('main').hidden=!view;
   document.querySelector('footer').hidden=!['report','method'].includes(view);
@@ -234,7 +232,7 @@ function showRecord(id){
   if(notes.has(id)) box.append(caseNote(id));
   else {
     box.append(el('p',entry.claims_checked?'The public index lists review totals for this entry. Detailed source notes are available on request.':'This entry has no reviewed change claims. The record alone cannot establish whether the device was modified.'));
-    box.append(action('Get a comparison quote →',()=>ask([id],'Which comparable devices have flight evidence for this task?'),'btn btn-blue'));
+    box.append(action('Request a consultation →',()=>ask([id],'Which comparable devices have flight evidence for this task?'),'btn btn-blue'));
   }
   if(!notes.has(id)) box.append(guideLink(id));
   $('record').showModal();
@@ -280,7 +278,7 @@ function compare(index){
     sides.append(side);
   }
   const row=el('div',undefined,'links-row');
-  row.append(el('strong',pair.question),action('Get a comparison quote →',()=>ask(pair.sides.map(a=>a[0]),pair.question),'btn'));
+  row.append(el('strong',pair.question),action('Request a consultation →',()=>ask(pair.sides.map(a=>a[0]),pair.question),'btn'));
   const brief=el('a','See a sample brief ↓','text-btn sample-link');
   brief.href='#sample';
   brief.addEventListener('click',()=>{$('sample').open=true});

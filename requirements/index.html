@@ -13,7 +13,7 @@
 <body id="top">
 <nav aria-label="Main"><div class="wrap"><a class="brand" href="../" aria-label="Database v0.1 home">
 <svg width="38" height="36" viewBox="0 0 40 36" aria-hidden="true"><circle cx="19" cy="18" r="13" fill="none" stroke="#eef6ff" stroke-width="1.7"/><path d="M16.5 10.5h5v5h5v5h-5v5h-5v-5h-5v-5h5z" fill="#f7fbff"/><path d="M6 17C-12 36 20 28 34 13Q44 2 30 5" fill="none" stroke="#72baff" stroke-width="2"/><circle cx="34" cy="13" r="2.4" fill="#72baff"/></svg>
-Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><a class="price-nav" href="#pricing">Pricing</a><details class="resources"><summary>Resources</summary><div>
+Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><details class="resources"><summary>Resources</summary><div>
 <a href="#library">Source library</a><a href="#install">Agent Skill</a><a href="../#database">Device index</a><a href="../#sample">Sample analysis</a>
 </div></details></div></nav>
 <header class="banner"><div class="wrap">
@@ -30,7 +30,8 @@ Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><a clas
 <div class="progress" aria-hidden="true"><i></i><i></i><i></i></div>
 <fieldset id="device-step">
 <legend>What are you working on?</legend>
-<p id="record-name" hidden></p>
+<label>Device record <span class="small">(optional)</span><select id="item"><option value="">Search all 136 records</option></select></label>
+<p id="record-name" hidden>Check the suggested task and adjust it if needed.</p>
 <label>Clinical area<select id="family">
 <option value="">Choose an area</option><option value="0">Imaging &amp; monitoring</option><option value="1">Lab tests &amp; treatment</option><option value="2">Crew support, software or other</option>
 </select></label>
@@ -62,19 +63,16 @@ Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><a clas
 <div class="kicker">Clinical workflow</div>
 <h2 id="task"></h2><p id="prepare"></p>
 <p class="caution" id="disclaimer"></p>
-<div class="row brief-tools"><button id="share" class="text-btn">Copy scenario link</button><span role="status" id="copied"></span></div>
-<div id="next-options" aria-labelledby="options-title">
-<h2 id="options-title">What would help your team?</h2>
-<div id="brief-options"></div>
-</div>
+<div class="row brief-tools"><button id="save" class="btn btn-blue">Download free brief ↓</button><button id="share" class="text-btn">Copy scenario link</button><span role="status" id="copied"></span></div>
 <details id="unresolved"><summary>Confirm first</summary><ul id="gaps"></ul></details>
 <details id="precedents"><summary>Related tasks across missions</summary><div id="examples"></div></details>
 
 <a id="station-index" hidden></a><p id="stamp"></p>
+<div id="next-options"><a href="#pricing">Explore worksheets and professional consultation →</a></div>
 </article></div>
 <section id="pricing" hidden>
 <a href="#start" class="back-review">← Back to review</a>
-<h2>Pricing</h2>
+<h2>What would help your team?</h2>
 <div id="pricing-options"></div>
 </section>
 <section id="library" hidden><div class="kicker">All scenarios</div>

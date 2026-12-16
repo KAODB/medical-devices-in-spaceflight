@@ -6,17 +6,18 @@ analysisDialog.setAttribute('aria-labelledby','analysis-title');
 analysisDialog.innerHTML=`
 <form id="inquiry">
 <button type="button" class="dialog-close" aria-label="Close">×</button>
-<h2 id="analysis-title" tabindex="-1" autofocus>Request a consultation quote</h2>
+<h2 id="analysis-title" tabindex="-1" autofocus>Request an appointment</h2>
 <div id="compose">
-<p>A physician can compare flight providers and review evidence for your device. The inquiry is free. You decide after receiving a quote.</p>
-<label>Device or product<input id="product" maxlength="120" placeholder="Handheld ultrasound"></label>
-<label>Who will use it, and for what?<input id="operator" maxlength="180" placeholder="A crew member checking image quality"></label>
+<p>A physician can review clinical evidence and compare flight providers. You’ll receive a proposed time, scope and fee before you confirm.</p>
+<label>Device or product<input id="product" maxlength="120" placeholder="Wearable ECG monitor"></label>
+<label>Who will use it, and for what?<input id="operator" maxlength="180" placeholder="A crew member tracking heart rhythm"></label>
 <label>What would you like to know?<textarea id="brief" rows="3" maxlength="550" placeholder="Which validation steps would change if we switched flight providers?"></textarea></label>
+<label>Preferred time and time zone (optional)<input id="availability" maxlength="100" placeholder="Tue or Thu, 9–11 am, New York"></label>
 <p class="privacy">Leave out patient details and confidential information.</p>
-<button type="submit" class="btn btn-blue">Review inquiry →</button>
+<button type="submit" class="btn btn-blue">Review request →</button>
 </div>
 <div id="send" hidden>
-<p>Choose email or LinkedIn to send your inquiry. Requesting a quote is free.</p>
+<p>Send this request by email or LinkedIn. Your appointment is pending until you both confirm a time and fee.</p>
 <div id="message" role="region" tabindex="0" aria-label="Inquiry draft"></div>
 <div class="draft-tools"><button type="button" class="text-btn" id="edit">← Edit</button><button type="button" class="text-btn" id="copy-draft">Copy message</button></div>
 <div id="copy-result" class="small" role="status"></div>
@@ -25,13 +26,13 @@ analysisDialog.innerHTML=`
 </div>
 </form>`;
 document.body.append(analysisDialog);
-const inquiryFields=['product','operator','brief'].map($);
+const inquiryFields=['product','operator','brief','availability'].map($);
 const drafts=new Map();
 let draftKey,references;
 function inquiryStage(preview){
   $('compose').hidden=preview;
   $('send').hidden=!preview;
-  $('analysis-title').textContent=preview?'Review your message':'Request a consultation quote';
+  $('analysis-title').textContent=preview?'Review your message':'Request an appointment';
   $('copy-result').textContent='';
   $('analysis-title').focus({preventScroll:true});
   analysisDialog.scrollTop=0;
@@ -39,7 +40,7 @@ function inquiryStage(preview){
 function openInquiry(refs=[],question='',device='',task=''){
   references=refs;
   draftKey=JSON.stringify([refs,question,device,task]);
-  const values=drafts.get(draftKey)??[device,task,question];
+  const values=drafts.get(draftKey)??[device,task,question,''];
   inquiryFields.forEach((field,i)=>field.value=values[i]);
   analysisDialog.showModal();
   inquiryStage(false);
@@ -47,14 +48,14 @@ function openInquiry(refs=[],question='',device='',task=''){
 $('inquiry').oninput=()=>drafts.set(draftKey,inquiryFields.map(field=>field.value));
 $('inquiry').onsubmit=e=>{
   e.preventDefault();
-  const [device,task,question]=inquiryFields.map(field=>field.value.trim());
-  const lines=['Could you outline the scope and fee for a space medical device feasibility assessment?',device&&'Device: '+device,task&&'User and task: '+task,
-    question];
+  const [device,task,question,availability]=inquiryFields.map(field=>field.value.trim());
+  const lines=['Could we schedule a consultation about a space medical device? Please suggest a time and outline the scope and fee.',device&&'Device: '+device,task&&'User and task: '+task,
+    question,availability&&'Preferred time and time zone: '+availability];
   if(references.length) lines.push('References\n'+references.join('\n'));
   const text=lines.filter(Boolean).join('\n\n');
   $('message').textContent=text;
   $('message').scrollTop=0;
-  $('email').href='mailto:ivankao890206@gmail.com?subject=Quote%20request%20for%20a%20space%20medical%20device%20assessment&body='+encodeURIComponent(text);
+  $('email').href='mailto:ivankao890206@gmail.com?subject=Appointment%20request%20for%20a%20space%20medical%20device%20consultation&body='+encodeURIComponent(text);
   inquiryStage(true);
 };
 $('edit').onclick=()=>inquiryStage(false);

@@ -29,7 +29,6 @@ async function copy(text,node){
 $('copy-command').onclick=()=>copy($('command').textContent,$('copy-command'));
 function start(data){
   let plan,record;
-  mountOffers($('brief-options'),true);
   mountOffers($('pricing-options'));
   const freeLink=$('pricing-options').querySelector('a');
   freeLink.href='#start';
@@ -50,6 +49,22 @@ function start(data){
   Object.assign(aliases,{kibo:'日本 宇宙航空研究開発機構 きぼう Kibō',russian:'俄羅斯 俄國 Роскосмос РС МКС',ros:'Russian Orbital Station 俄羅斯',shepard:'Blue Origin suborbital',ru:'Roscosmos Russia 俄羅斯 俄國',jp:'JAXA Japan 日本',kr:'Korea 韓國',in:'ISRO India 印度',us:'USA NASA United States 美國',cn:'China CMSA 中國 中国',via_spacebd:'JAXA external 日本',via_ice:'ESA Columbus'});
   let step=0, example=false;
   const family=$('family');
+  const item=$('item');
+  for(const [id,[task,name]] of Object.entries(data.records)){
+    const option=new Option(id+' · '+name,id);
+    option.dataset.alias=data.flow[task].label;
+    item.add(option);
+  }
+  limitChoices(item,'Search device records');
+  item.onchange=()=>{
+    record=item.value||undefined;
+    $('record-name').hidden=!record;
+    if(record){
+      const task=data.records[record][0];
+      family.value=String(families.findIndex(ids=>ids.includes(task)));
+      populateDevice(task);
+    }
+  };
   function populateDevice(value){
     const select=$('device');
     select.replaceChildren(new Option('Choose a task',''));
@@ -143,7 +158,7 @@ function start(data){
     missionFields();
     $('flight-extra').open=false;
     $('record-name').hidden=!record;
-    if(record) $('record-name').textContent=record+' · '+data.records[record][1]+'. Change the suggested task if needed.';
+    assign('item',record||'');
   }
   function show(n,focus=true){
     step=n;
@@ -249,7 +264,7 @@ function start(data){
     $('context').textContent=overview.filter(Boolean).join('\n');
     for(const el of document.querySelectorAll('#brief-panel details')) el.open=false;
     $('precedents').hidden=!plan.examples.length;
-    $('brief-options').querySelector('[data-ask]').textContent=example?'Start a new inquiry →':'Request a quote →';
+    setPreview(plan.chosen.device,record?record+' · '+data.records[record][1]:'');
     const topics=new Set(plan.references.map(r=>r.group));
     $('total').textContent=plan.references.length+' review items across '+topics.size+' topics';
     $('all-checks').open=false;
@@ -342,7 +357,7 @@ function start(data){
     b.onclick=()=>{
       if(example||step!==3) return openInquiry();
       const refs=plan.labels.filter(x=>!x.startsWith('Device or task')&&!/— (Undecided|Not yet identified|Not yet determined)$/.test(x)).concat(plan.link);
-      openInquiry(refs,plan.flow.question,plan.chosen.device==='other'?'':plan.flow.label);
+      openInquiry(refs,plan.flow.question,record?data.records[record][1]:(plan.chosen.device==='other'?'':plan.flow.label));
     };
   }
   for(const [key,label] of Object.entries(data.groups)) $('group').add(new Option(label,key));
@@ -391,8 +406,8 @@ function start(data){
     const views=['library','install','pricing'];
     for(const name of views) $(name).hidden=name!==id;
     $('workspace').hidden=views.includes(id);
-    document.querySelector('.price-nav').setAttribute('aria-current',id==='pricing'?'page':'false');
     if(id==='pricing'){
+      if(step!==3) setPreview();
       freeLink.textContent=step===3?'Return to brief →':step?'Continue free brief →':'Build a free brief →';
       $('pricing').querySelector('h2').tabIndex=-1;
       $('pricing').querySelector('h2').focus({preventScroll:true});

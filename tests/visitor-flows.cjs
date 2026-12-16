@@ -29,7 +29,9 @@ async function test(b){
   }
   await open('');
   assert.equal(await l('.paths>*:visible').count(),3);
-  await click('.price-nav');
+  assert.doesNotMatch(await l('body').innerText(),/pricing|quote|US\$|appointment|paid|consultation/i);
+  await click('.paths a');
+  await click('#database [href="#pricing"]');
   await l('#pricing').waitFor();
   assert.equal(await l('#pricing .offer:visible').count(),3);
   assert.match(await l('#pricing').innerText(),/Free[\s\S]*US\$5[\s\S]*Coming soon[\s\S]*By quote/);
@@ -40,19 +42,19 @@ async function test(b){
   assert.equal(await l('#kit-preview :is(a,form)').count(),0);
   await p.keyboard.press('Escape');
   await click('#pricing [data-ask]');
-  assert.match(await l('#analysis-title').innerText(),/quote/);
-  await p.keyboard.press('Escape');
-  await click('.inside-nav');
-  await click('.paths button');
-  assert.equal(await l('#compose label:visible').count(),3);
+  assert.match(await l('#analysis-title').innerText(),/appointment/);
+  assert.equal(await l('#compose label:visible').count(),4);
   await l('#product').fill('Device & study');
+  await l('#availability').fill('Thu 15:00 Taipei');
   await click('#compose button');
   assert.equal(new URL(await l('#email').getAttribute('href')).searchParams.get('body'),await l('#message').textContent());
+  assert.match(await l('#message').innerText(),/Thu 15:00 Taipei/);
   await click('#copy-draft');
   assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),await l('#message').textContent());
   await click('#edit');
   assert.equal(await l('#product').inputValue(),'Device & study');
   await p.keyboard.press('Escape');
+  await click('.inside-nav');
   await click('.paths a');
   await l('#database').waitFor();
   await collect('#rows .id','#next',136);
@@ -72,7 +74,7 @@ async function test(b){
   await p.keyboard.press('Escape');
   assert.ok(await l('#record').isVisible());
   await p.keyboard.press('Escape');
-  await click('[href="#analyses"]');
+  await click('.explore-tabs [href="#analyses"]');
   await click('#choose-pair');
   await click('#custom .choose-option');
   await collect('.pick-list button','.picker .pager button:last-child',18);
@@ -92,10 +94,12 @@ async function test(b){
   assert.equal(await l('#family').inputValue(),'');
   await click('#samples summary');
   await click('[data-example=imaging]');
+  await click('#next-options a');
   await click('[data-ask]');
   await click('#compose button');
   assert.doesNotMatch(await l('#message').innerText(),/ISS|ultrasound|platform=/i);
   await p.keyboard.press('Escape');
+  await click('#pricing .back-review');
   await click('#edit-plan');
   for(let step=0;step<3;step++){
     assert.ok(await l('fieldset:visible label:visible').count()<=3);
@@ -105,10 +109,11 @@ async function test(b){
   const plan=engine.build(data,{device:'ultrasound',platform:'iss',activity:'research',market:'us'});
   assert.equal(await l('#first-check a:visible').count(),3);
   assert.ok((await l('#total').innerText()).startsWith(plan.references.length+' '));
-  assert.equal(await l('#brief-options .offer:visible').count(),3);
-  await click('#brief-options [data-preview]');
+  assert.doesNotMatch(await l('body').innerText(),/US\$|by quote|pricing/i);
+  await click('#next-options a');
+  await click('#pricing [data-preview]');
+  assert.equal(await l('#kit-group').inputValue(),'ultrasound');
   await click('#kit-preview .dialog-close');
-  await click('.price-nav');
   await click('#pricing [data-ask]');
   await click('#compose button');
   assert.ok((await l('#message').innerText()).includes(plan.link));
@@ -118,9 +123,28 @@ async function test(b){
   await collect('#results details strong','#results .pager button:last-child',plan.references.length);
   const [file]=await Promise.all([p.waitForEvent('download'),click('#save')]);
   assert.equal(fs.readFileSync(await file.path(),'utf8'),engine.markdown(plan));
+  await click('#next-options a');
   await click('[data-ask]');await click('#compose button');
   assert.ok((await l('#message').innerText()).includes(plan.link));
   await p.keyboard.press('Escape');
+  await open('requirements/');
+  await l('#family').waitFor();
+  assert.equal(await l('#item option').count(),137);
+  await pick('item','G-03');
+  assert.equal(await l('#device').inputValue(),'lab');
+  for(let i=0;i<3;i++) await click('#continue');
+  await click('#next-options a');
+  await click('#pricing [data-preview]');
+  assert.match(await l('#kit-context').innerText(),/G-03/);
+  assert.match(await l('#kit-task').innerText(),/storage/);
+  for(const [id,flow] of Object.entries(data.flow)){
+    await pick('kit-group',flow.label);
+    assert.equal(await l('#kit-group').inputValue(),id);
+    assert.ok((await l('#kit-action').textContent()).length>20);
+  }
+  await p.keyboard.press('Escape');
+  await click('#pricing [data-ask]');
+  assert.match(await l('#product').inputValue(),/Reflotron/);
   await open('requirements/?device=lab&platform=commercial&activity=research&market=eu&study=eu');
   await l('#brief-panel').waitFor();
   assert.match(await l('#first-check').innerText(),/MDCG/);

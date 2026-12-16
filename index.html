@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Medical devices in spaceflight</title>
-<meta name="description" content="Search 136 spaceflight records and compare how crews used medical devices, from emergency kits to portable X-ray systems.">
+<meta name="description" content="Explore 136 device and procedure records, compare 18 cases and build a free review brief for your mission.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://kaodb.github.io/medical-devices-in-spaceflight/">
+<meta property="og:image:alt" content="The International Space Station above Earth, photographed during STS-133">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Medical devices in spaceflight">
-<meta property="og:description" content="Search 136 spaceflight records and compare how crews used medical devices, from emergency kits to portable X-ray systems.">
+<meta property="og:description" content="Explore 136 device and procedure records, compare 18 cases and build a free review brief for your mission.">
 <meta property="og:image" content="https://kaodb.github.io/medical-devices-in-spaceflight/assets/iss.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/manrope.woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
@@ -26,7 +29,6 @@
 <svg width="38" height="36" viewBox="0 0 40 36" aria-hidden="true"><circle cx="19" cy="18" r="13" fill="none" stroke="#eef6ff" stroke-width="1.7"/><path d="M16.5 10.5h5v5h5v5h-5v5h-5v-5h-5v-5h5z" fill="#f7fbff"/><path d="M6 17C-12 36 20 28 34 13Q44 2 30 5" fill="none" stroke="#72baff" stroke-width="2"/><circle cx="34" cy="13" r="2.4" fill="#72baff"/></svg>
 Database <small>v0.1</small></a>
 <a class="inside-nav" href="#top">Home</a>
-<a class="price-nav" href="#pricing">Pricing</a>
 <details class="resources"><summary>Resources</summary><div>
 <a href="#sample">Sample analysis</a><a href="#report">Report &amp; downloads</a><a href="#method">Review method</a><a href="requirements/#install">Agent Skill</a>
 </div></details>
@@ -35,11 +37,11 @@ Database <small>v0.1</small></a>
 <div class="orbit"><img src="assets/iss.webp" alt="" fetchpriority="high"></div>
 <div class="wrap">
 <h1>Medical devices<br>in spaceflight</h1>
-<p>Could your device work in orbit?</p>
+<p>A free database for teams developing medical devices for spaceflight.</p>
 <div class="paths">
-<a href="#database"><svg class="icon" aria-hidden="true"><use href="#find"/></svg><span>Explore devices<small>Free · Search 136 records and 18 case notes.</small></span></a>
-<a href="requirements/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="2"/><path d="M9 4V2h6v2M8 11l3 3 5-6M8 18h8"/></svg><span>Check requirements<small>Free review brief · US$5 kit coming soon.</small></span></a>
-<button type="button" aria-haspopup="dialog" aria-controls="analysis-dialog"><svg class="icon" aria-hidden="true"><use href="#crew"/></svg><span>Request a consultation<small>By quote · A physician reviews your device.</small></span></button>
+<a href="#database"><svg class="icon" aria-hidden="true"><use href="#find"/></svg><span>Explore devices<small>Search 136 records and 18 case notes.</small></span></a>
+<a href="requirements/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="2"/><path d="M9 4V2h6v2M8 11l3 3 5-6M8 18h8"/></svg><span>Check requirements<small>Find sources for your device and mission.</small></span></a>
+<a href="#analyses"><svg class="icon" aria-hidden="true"><use href="#crew"/></svg><span>Compare cases<small>See how crews used similar equipment.</small></span></a>
 </div>
 </div>
 <span class="credit">ISS &nbsp; / &nbsp; STS-133 &nbsp; · &nbsp; NASA</span>
@@ -67,7 +69,7 @@ Database <small>v0.1</small></a>
 </div></section>
 <div class="wrap">
 <section id="pricing" hidden>
-<div class="kicker">Pricing</div>
+<div class="kicker">Optional services</div>
 <h2>What do you need for your review?</h2>
 <div id="pricing-options"></div>
 </section>
@@ -94,7 +96,7 @@ Database <small>v0.1</small></a>
 <div id="pages"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
 <div id="empty" hidden><p>No matching entries. Try a device type or a shorter term.</p><button class="text-btn" id="reset">Clear filters</button> · <button class="text-btn" id="ask-missing">Ask about a device</button></div>
 <p class="small">“Inferred” marks a classification the source implies. Platform, year and status fields have not all been checked twice. <a href="#method">Review method</a></p>
-<div class="more-actions"><a href="requirements/">Build a free brief →</a><a href="#pricing">Compare options</a><button class="text-btn" aria-controls="analysis-dialog">Request a quote →</button></div>
+<div class="more-actions"><a href="requirements/">Build a free brief →</a><a href="#pricing">Worksheets &amp; consultation</a></div>
 </section>
 <section id="contact">
 <details id="sample">
@@ -106,12 +108,12 @@ Database <small>v0.1</small></a>
 <p><b>Portable X-ray on Fram2</b><br>Radiologists rated all 14 images at or above the study’s diagnostic threshold. In a post hoc analysis of 12 chest, abdominal and pelvic images, positioning scored lower in flight. Two participants underwent in-flight imaging. <a href="https://pubmed.ncbi.nlm.nih.gov/42446357/">Radiology, 2026 ↗</a></p>
 <p><b>What remains unknown</b><br>The studies used different imaging methods. Neither establishes how reliably an operator of a new device can spot an inadequate image without help.</p>
 <p><b>Questions for the next review</b><br>Who decides whether a view is usable? What can that person see before transmission? Which studies measured repeat attempts or the time to a usable image?</p>
-<button type="button" id="sample-request" class="text-btn">Ask for a quote on a similar review →</button>
+<button type="button" id="sample-request" class="text-btn">Discuss a similar case →</button>
 </div></details><div class="cta-card">
 <div><h2>How does your device compare?</h2>
-<p>A physician can compare providers for your device, review the clinical workflow and identify evidence gaps. You’ll receive a proposed scope and fee before deciding whether to proceed.</p>
+<p>A physician can compare providers for your device, review the clinical workflow and identify evidence gaps. Suggest a time to discuss your project.</p>
 <small>Scope limited to evidence and clinical workflows. Excludes engineering certification and flight approval.</small></div>
-<button type="button" class="btn btn-blue" aria-haspopup="dialog" aria-controls="analysis-dialog">Request a quote</button>
+<button type="button" class="btn btn-blue" aria-haspopup="dialog" aria-controls="analysis-dialog">Request an appointment</button>
 </div></section>
 <section id="cases">
 <h2>Case notes</h2>
@@ -139,7 +141,7 @@ Database <small>v0.1</small></a>
 <section id="report">
 <h2>Free report &amp; downloads</h2>
 <p class="sub">Medical devices in spaceflight · Version 0.1 · December 2026</p>
-<p>The report covers the full index, 18 cases, the review method and its limitations. The <a href="#pricing">US$5 preparation kit</a> adds a six-task worksheet for one example study.</p>
+<p>The report covers the full index, 18 cases, the review method and its limitations.</p>
 <div class="more-actions"><a href="medical-devices-in-spaceflight-index-v0.1.csv" download>Download CSV ↓</a><a href="medical-devices-in-spaceflight-report-v0.1.pdf">Download PDF ↓</a>
 <a class="text-btn" href="https://github.com/KAODB/medical-devices-in-spaceflight">GitHub repository ↗</a></div>
 </section>
