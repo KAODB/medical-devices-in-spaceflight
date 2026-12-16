@@ -34,12 +34,16 @@ async function test(b){
   await click('#database [href="#pricing"]');
   await l('#pricing').waitFor();
   assert.equal(await l('#pricing .offer:visible').count(),3);
-  assert.match(await l('#pricing').innerText(),/Free[\s\S]*US\$5[\s\S]*Coming soon[\s\S]*By quote/);
+  assert.match(await l('#pricing').innerText(),/Free[\s\S]*In development[\s\S]*By appointment/);
+  assert.doesNotMatch(await l('#pricing').innerText(),/\$|price|quote|fee\b/i);
   assert.equal(await l('#pricing .offer-action :is(a,button)').count(),3);
   assert.equal(await l('#pricing [href="#report"]').count(),1);
   await click('#pricing [href="#report"]');
   await l('#report').waitFor();
   assert.match(await l('#report').innerText(),/118 equipment groups/);
+  await click('#copy-credit');
+  assert.match(await p.evaluate(()=>navigator.clipboard.readText()),/^Medical Devices in Spaceflight by Jui-Chang Kao, CC BY 4\.0, https:/);
+  assert.match(await l('footer').innerText(),/Compiled by Ivan Kao, MD[\s\S]*CC BY 4\.0/);
   const [zip]=await Promise.all([p.waitForEvent('download'),click('[href$=".zip"]')]);
   assert.ok(fs.statSync(await zip.path()).size>20000);
   await open('#pricing');
@@ -91,6 +95,8 @@ async function test(b){
   assert.match(await l('#record').innerText(),/Kapton tape[\s\S]*What they leave out[\s\S]*HospiMedica/);
   assert.doesNotMatch(await l('#record').innerText(),/Not found|on request/);
   assert.equal(await l('#record .sources a').count(),3);
+  await l('#record').getByText('Copy citation').click();
+  assert.match(await p.evaluate(()=>navigator.clipboard.readText()),/AED.*\[D-02\].*CC BY 4\.0.*#record-D-02$/);
   await p.keyboard.press('Escape');
   await l('#q').fill('Butterfly');
   await click('#rows button');

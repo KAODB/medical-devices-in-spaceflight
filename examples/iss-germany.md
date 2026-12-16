@@ -1,5 +1,9 @@
 # Spaceflight device review
 
+- Ultrasound
+
+If the connection drops, can the operator recognize a view that needs repeating?
+
 - Device or task — Ultrasound
 - Station or flight — International Space Station (ISS)
 - ISS partner — Not yet identified
@@ -91,8 +95,8 @@ National sources
 
 These records illustrate specific circumstances. They do not establish a rule for another flight.
 
-- [A-03 · Butterfly iQ · ISS](https://kaodb.github.io/medical-devices-in-spaceflight/#case-A-03) — The crew captured images with onboard instructions. The usual cloud workflow was unavailable in this demonstration. [Source](https://ntrs.nasa.gov/citations/20220000520)
-- [A-05 · SpaceXray · Fram2](https://kaodb.github.io/medical-devices-in-spaceflight/#case-A-05) — The crew trained for four hours. Only two participants underwent imaging in orbit. [Source](https://pubmed.ncbi.nlm.nih.gov/42446357/)
+- [A-03 · Butterfly iQ · ISS](https://kaodb.github.io/medical-devices-in-spaceflight/#case-A-03) — shared task group · Ultrasound. The crew captured images with onboard instructions. The usual cloud workflow was unavailable in this demonstration. [Source](https://ntrs.nasa.gov/citations/20220000520)
+- [A-05 · SpaceXray · Fram2](https://kaodb.github.io/medical-devices-in-spaceflight/#case-A-05) — shared task group · Ultrasound. The crew trained for four hours. Only two participants underwent imaging in orbit. [Source](https://pubmed.ncbi.nlm.nih.gov/42446357/)
 
 ## All 19 review items
 
@@ -249,3 +253,5 @@ The Commission links country-specific investigation and performance study requir
 Which local annex, language and ethics procedures apply at the selected sites?
 
 [Reopen this scenario](https://kaodb.github.io/medical-devices-in-spaceflight/requirements/?device=ultrasound&platform=iss&partner=unknown&activity=research&market=de&study=de&manufacture=de)
+
+Source: [Medical Devices in Spaceflight](https://kaodb.github.io/medical-devices-in-spaceflight/) by Jui-Chang Kao, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep this line when you share or adapt the brief.

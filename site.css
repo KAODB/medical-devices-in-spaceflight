@@ -455,3 +455,10 @@ body:has(dialog[open]){overflow:hidden}
 #record .req-entry{margin:0}
 #more{display:block;width:100%;margin-top:12px;padding:12px;border:1px solid #c4d4e6;border-radius:8px;background:var(--card);color:var(--blue);font-size:15px;font-weight:700}
 #more:hover{background:#edf4ff}
+#credit-line{color:var(--text);font-weight:600;overflow-wrap:anywhere}
+footer{line-height:1.8}
+/* The footer sits at the bottom of short pages. */
+body{display:flex;flex-direction:column;min-height:100svh}
+body>*{flex:none}
+body>main{width:100%;flex:1 0 auto}
+:is(#database,#analyses,#cases){scroll-margin-top:100px}

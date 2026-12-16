@@ -1,5 +1,9 @@
 # Spaceflight device review
 
+- Ultrasound
+
+If the connection drops, can the operator recognize a view that needs repeating?
+
 - Device or task — Ultrasound
 - Station or flight — International Space Station (ISS)
 - ISS partner — Not yet identified
@@ -71,8 +75,8 @@ National sources
 
 These records illustrate specific circumstances. They do not establish a rule for another flight.
 
-- [A-03 · Butterfly iQ · ISS](https://kaodb.github.io/medical-devices-in-spaceflight/#case-A-03) — The crew captured images with onboard instructions. The usual cloud workflow was unavailable in this demonstration. [Source](https://ntrs.nasa.gov/citations/20220000520)
-- [A-05 · SpaceXray · Fram2](https://kaodb.github.io/medical-devices-in-spaceflight/#case-A-05) — The crew trained for four hours. Only two participants underwent imaging in orbit. [Source](https://pubmed.ncbi.nlm.nih.gov/42446357/)
+- [A-03 · Butterfly iQ · ISS](https://kaodb.github.io/medical-devices-in-spaceflight/#case-A-03) — shared task group · Ultrasound. The crew captured images with onboard instructions. The usual cloud workflow was unavailable in this demonstration. [Source](https://ntrs.nasa.gov/citations/20220000520)
+- [A-05 · SpaceXray · Fram2](https://kaodb.github.io/medical-devices-in-spaceflight/#case-A-05) — shared task group · Ultrasound. The crew trained for four hours. Only two participants underwent imaging in orbit. [Source](https://pubmed.ncbi.nlm.nih.gov/42446357/)
 
 ## All 15 review items
 
@@ -197,3 +201,5 @@ The ISS is a partnership. The Russian segment and partner facilities can have di
 Which partner sponsors the work and who controls the facility, equipment interfaces and crew time?
 
 [Reopen this scenario](https://kaodb.github.io/medical-devices-in-spaceflight/requirements/?device=ultrasound&platform=iss&partner=unknown&activity=research&market=us&study=unknown&manufacture=unknown)
+
+Source: [Medical Devices in Spaceflight](https://kaodb.github.io/medical-devices-in-spaceflight/) by Jui-Chang Kao, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep this line when you share or adapt the brief.

@@ -498,7 +498,7 @@ function start(data){
     }
     for(const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
     document.querySelector('.banner').hidden=$('workspace').hidden||step!==0;
-    document.querySelector('footer').hidden=!$('workspace').hidden||id==='pricing';
+    $('footer-nav').hidden=!$('workspace').hidden||id==='pricing';
     if(id==='start') show(step,true)
     if(id==='brief-panel'&&step===3) $('workspace').scrollIntoView();
     else window.scrollTo({top:0,behavior:'instant'});

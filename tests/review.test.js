@@ -220,3 +220,15 @@ test('Every record states findings and cites numbered https sources',()=>{
     for(const [text,refs] of facts) assert.ok(text&&refs.length&&refs.every(n=>sources[n-1]),id+' · '+text);
   }
 });
+
+test('Downloads name the author and license',()=>{
+  const read=file=>fs.readFileSync(__dirname+'/../'+file,'utf8');
+  const credit=/Jui-Chang Kao, \[?CC BY 4\.0/;
+  assert.match(markdown(plan({record:'H-04'})),credit);
+  for(const file of fs.readdirSync(__dirname+'/../examples')) assert.match(read('examples/'+file),credit,file);
+  const rows=read('worksheets/Spaceflight-worksheets.csv').trim().split('\r\n');
+  assert.equal(rows.length,817);
+  assert.ok(rows.slice(1).every(row=>credit.test(row)));
+  assert.match(read('LICENSE'),/^Attribution 4\.0 International/);
+  assert.match(read('README.md'),credit);
+});

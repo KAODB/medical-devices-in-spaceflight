@@ -243,7 +243,8 @@ const SpaceReview = (() => {
     for(const c of plan.examples) lines.push('- ['+c.id+' · '+c.title+']('+c.record+') — '+c.reason+'. '+c.finding+' [Source]('+c.url+')');
     lines.push('','## All '+plan.references.length+' review items','');
     for(const r of plan.references) lines.push('### ['+r.title+']('+r.url+')','','*'+r.type+'* · '+r.owner,'',r.scope,'',r.question,'');
-    lines.push('[Reopen this scenario]('+plan.link+')','');
+    lines.push('[Reopen this scenario]('+plan.link+')','',
+      'Source: [Medical Devices in Spaceflight](https://kaodb.github.io/medical-devices-in-spaceflight/) by Jui-Chang Kao, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep this line when you share or adapt the brief.','');
     return lines.join('\n');
   }
   return {build,similar,cleanProfile,markdown,flags,fields,optionsFor,jurisdiction};

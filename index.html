@@ -9,6 +9,7 @@
 <meta property="og:url" content="https://kaodb.github.io/medical-devices-in-spaceflight/">
 <meta property="og:image:alt" content="The International Space Station above Earth, photographed during STS-133">
 <meta property="og:type" content="website">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 <meta property="og:title" content="Medical devices in spaceflight">
 <meta property="og:description" content="Explore 136 device and procedure records, compare 18 cases and build a free review brief for your mission.">
 <meta property="og:image" content="https://kaodb.github.io/medical-devices-in-spaceflight/assets/iss.webp">
@@ -41,7 +42,7 @@ Database <small>v0.1</small></a>
 <div class="paths">
 <a href="#database"><svg class="icon" aria-hidden="true"><use href="#find"/></svg><span>Explore devices<small>Search 136 records and 18 case notes.</small></span></a>
 <a href="requirements/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="2"/><path d="M9 4V2h6v2M8 11l3 3 5-6M8 18h8"/></svg><span>Check requirements<small>Find sources for your device and mission.</small></span></a>
-<a href="#analyses"><svg class="icon" aria-hidden="true"><use href="#crew"/></svg><span>Compare cases<small>See how crews used similar equipment.</small></span></a>
+<a href="#analyses"><svg class="icon" aria-hidden="true"><use href="#crew"/></svg><span>Compare cases<small>Set two cases side by side, by clinical task.</small></span></a>
 </div>
 </div>
 <span class="credit">ISS &nbsp; / &nbsp; STS-133 &nbsp; · &nbsp; NASA</span>
@@ -69,13 +70,12 @@ Database <small>v0.1</small></a>
 </div></section>
 <div class="wrap">
 <section id="pricing" hidden>
-<div class="kicker">Optional services</div>
 <h2>What do you need for your review?</h2>
 <div id="pricing-options"></div>
 </section>
 <section id="database">
 <h2>Explore devices</h2>
-<p class="sub">Search 136 records covering 118 equipment groups, procedures and mission lists. <a href="#report">How we count</a></p>
+<p class="sub">Search 136 records with findings and sources: 118 equipment groups, plus procedures, mission lists and cross-listings. <a href="#report">How we count</a></p>
 <div class="tools">
 <label class="sr" for="q">Search records</label><input id="q" type="search" placeholder="Device, mission or task">
 <button type="button" id="filters" aria-controls="filter-fields" aria-expanded="false">Filters</button>
@@ -98,7 +98,7 @@ Database <small>v0.1</small></a>
 <div id="related-search" aria-live="polite"></div>
 <a id="unlisted" class="btn btn-blue" href="requirements/#describe">Describe a device →</a> <button class="text-btn" id="ask-missing">Ask about a device</button></div>
 <p class="small">“Inferred” marks a classification the source implies. Platform, year and status fields have not all been checked twice. <a href="#method">Review method</a></p>
-<div class="more-actions"><a href="requirements/">Build a free brief →</a><a href="#report">Free worksheets</a><a href="#pricing">Report &amp; consultation</a></div>
+<div class="more-actions"><a href="requirements/">Build a free brief →</a><a href="#report">Free worksheets</a><a href="#pricing">Ask for help</a></div>
 </section>
 <section id="contact">
 <details id="sample">
@@ -113,7 +113,7 @@ Database <small>v0.1</small></a>
 <button type="button" id="sample-request" class="text-btn">Discuss a similar case →</button>
 </div></details><div class="cta-card">
 <div><h2>How does your device compare?</h2>
-<p>A physician can compare providers for your device, review the clinical workflow and identify evidence gaps. Suggest a time to discuss your project.</p>
+<p>Ivan Kao, MD, compiled this database and can talk through your clinical workflow, flight providers and evidence gaps. Suggest a time to discuss your project.</p>
 <small>Scope limited to evidence and clinical workflows. Excludes engineering certification and flight approval.</small></div>
 <button type="button" class="btn btn-blue" aria-haspopup="dialog" aria-controls="analysis-dialog">Request an appointment</button>
 </div></section>
@@ -142,6 +142,7 @@ Database <small>v0.1</small></a>
 <div id="note-pages" class="pager"><button id="earlier">← Previous</button><span id="note-count" aria-live="polite"></span><button id="later">Next →</button></div>
 <section id="report">
 <h2>Free worksheets &amp; reports</h2>
+<p class="sub" id="credit">Free to use, adapt and share, including at work. Please credit the source: <span id="credit-line">Medical Devices in Spaceflight by Jui-Chang Kao, CC BY 4.0, https://kaodb.github.io/medical-devices-in-spaceflight/</span> <button type="button" class="text-btn" id="copy-credit">Copy credit line</button> <span id="credit-status" role="status"></span></p>
 <div class="downloads">
 <article class="card"><div class="kicker">01 · Team worksheets</div><h3>Plan a review</h3>
 <p>Nine six-step templates. Filter the CSV by record ID to get the six rows for that task group. Records in the same group share a template.</p>
@@ -193,7 +194,8 @@ Database <small>v0.1</small></a>
 <p>Of the 37 entries classified as modified commercial devices, three are inferred. For 79 entries, the origin was unclear. Missing documentation cannot establish whether a modification took place.</p>
 <p>Of 390 claims with constraint codes, 146 involved operations and 72 involved data. Thermal conditions and radiation each appeared four times. These counts reflect published documentation and do not measure engineering difficulty.</p></details>
 </div></main>
-<footer hidden><div class="wrap">Database and report version 0.1 · December 2026 · <a href="https://github.com/KAODB/medical-devices-in-spaceflight">GitHub</a> · <a href="https://github.com/KAODB/medical-devices-in-spaceflight/issues">Report a correction</a><br>
+<footer hidden><div class="wrap">Compiled by <a href="https://kaodb.github.io/">Ivan Kao, MD</a> (Jui-Chang Kao), incoming emergency medicine resident in Kaohsiung, Taiwan.<br>
+Free to use with credit under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Version 0.1 · December 2026 · <a href="https://github.com/KAODB/medical-devices-in-spaceflight">GitHub</a> · <a href="https://github.com/KAODB/medical-devices-in-spaceflight/issues">Report a correction</a><br>
 Cite as: Kao, Jui-Chang (2026). Medical Devices in Spaceflight: database and report, version 0.1. <a href="https://kaodb.github.io/medical-devices-in-spaceflight/">https://kaodb.github.io/medical-devices-in-spaceflight/</a><br>ISS photograph by NASA · <a href="https://images.nasa.gov/details/s133e011159">STS-133, March 2011</a></div></footer>
 
 
