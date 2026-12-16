@@ -66,7 +66,7 @@ F-03,Fundus camera (OIS Merge EyeScan),Equipment group,F-03,Other imaging,ISS,Re
 F-04,"Ophthalmoscope with camera (Welch Allyn PanOptic, ProVizion)",Equipment group,F-04,Other imaging,ISS,Retired (inferred)
 F-05,"Handheld fundus camera (modified Kowa RC-2, Shuttle DSO 474)",Equipment group,F-05,Other imaging,Space Shuttle (STS-34; STS-50),One-time flight
 F-06,Tono-Pen tonometer (Reichert Avia Tono-Pen),Equipment group,F-06,Monitoring & wearables,ISS,Not found
-F-07,"Self-tonometer (Draeger, later Ocuton S)",Equipment group,F-07,Monitoring & wearables,Space Shuttle (Spacelab D1); Mir; Space Shuttle (Spacelab D2),One-time flight
+F-07,"Self-tonometer (Draeger, later Ocuton S)",Equipment group,F-07,Monitoring & wearables,Mir; Space Shuttle (Spacelab D2),One-time flight
 F-08,On-orbit hearing assessment: KUDUwave Pro-TMP (gen 2),Equipment group,F-08,Crew equipment & human factors,ISS,In use on orbit
 F-09,On-orbit hearing assessment: EarQ (gen 1),Equipment group,F-09,Crew equipment & human factors,ISS,Retired
 F-10,Brain and cochlear fluid pressure analyzer (Marchbanks MMS-11),Equipment group,F-10,Monitoring & wearables,ISS,One-time flight

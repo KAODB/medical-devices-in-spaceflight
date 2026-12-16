@@ -208,3 +208,15 @@ test('Record, route, activity and regulatory roles alter report tasks',()=>{
   assert.doesNotMatch(item.link,/wearable|dialysis|pump|crew/);
   assert.equal(build(data,{device:'other'},{name:'xxqxn'}).examples.length,0);
 });
+
+test('Every record states findings and cites numbered https sources',()=>{
+  const read=file=>fs.readFileSync(__dirname+'/../'+file,'utf8');
+  const records=JSON.parse(read('index.html').match(/^const DATA = (.*);$/m)[1]);
+  const notes=JSON.parse(read('records.js').match(/const RECORD_NOTES = ([\s\S]*);/)[1]);
+  assert.deepEqual(Object.keys(notes).sort(),records.map(r=>r.id).sort());
+  for(const [id,{use,facts,gap,terms,sources}] of Object.entries(notes)){
+    assert.ok(use&&gap&&terms&&facts.length&&facts.length<=4,id);
+    for(const [label,url] of sources) assert.ok(label&&new URL(url).protocol==='https:',id);
+    for(const [text,refs] of facts) assert.ok(text&&refs.length&&refs.every(n=>sources[n-1]),id+' · '+text);
+  }
+});
