@@ -10,6 +10,16 @@ const SpaceReview = (() => {
     const jurisdictions={unknown:'Undecided',eu:'European Union',...data.countries};
     return {...data.options,market:jurisdictions,study:jurisdictions,manufacture:countries};
   }
+  function jurisdiction(data,role,code,device){
+    if(code==='unknown') return null;
+    const national=data.countrySources[code]?.[role]||[];
+    const regional=code==='eu'||data.eu.includes(code)
+      ? ['EU','EUCONTACT','MDR',...(device==='lab'?['IVDR']:[])] : [];
+    const level=national.length?'national':regional.length?'regional':'missing';
+    const status={national:'National sources',regional:'EU sources only',missing:'No local source yet'}[level];
+    const name=code==='eu'?'European Union':data.countries[code];
+    return {role,label:fields[role],code,name,level,status,national,regional};
+  }
   function build(data,input={}){
     const options={device:data.flow,...optionsFor(data)};
     const chosen={},labels=[],gaps=[];
@@ -47,36 +57,25 @@ const SpaceReview = (() => {
     }
     if(nasa) add('NASA');
     if(platform==='nasa') add('GEVS');
-    const eu=code=>code==='eu'||data.eu.includes(code);
-    const sales={us:['FDA','QMSR','FDAHF'],tw:['TW','TWCLASS'],cn:['CN'],jp:['JP'],ca:['CA'],ru:['RU'],in:['IN'],gb:['GB'],no:['NO'],ch:['CH']};
-    const studies={us:'IDE',tw:'TWSTUDY',cn:'CNETH',jp:'JP',ca:'CAINV',in:'IN',gb:'GBINV',no:'NOINV',ch:'CHINV'};
-    const local=[];
-    function missing(key,code){
-      add('WHO');
-      local.push(fields[key]+' — '+data.countries[code]);
+    const jurisdictionChecks=['market','study','manufacture']
+      .map(role=>jurisdiction(data,role,chosen[role],device)).filter(Boolean);
+    const local=[],primary={};
+    for(const check of jurisdictionChecks){
+      const {role,label,name,national,regional,status}=check;
+      add(...national,...regional);
+      if(national.length) primary[role]=national[0];
+      else {
+        local.push(label+' · '+name+' — '+status);
+        if(!regional.length) add('WHO');
+      }
+      if(role==='study'&&regional.length&&device==='lab') add('IVD');
     }
-    if(eu(market)||eu(study)) add('EU','EUCONTACT');
-    if(sales[market]) add(...sales[market]);
-    else if(market==='unknown') gaps.push('Confirm the intended sales markets and medical claims for each product version.');
-    else if(!eu(market)) missing('market',market);
+    if(market==='unknown') gaps.push('Confirm the intended sales markets and medical claims for each product version.');
     if(market==='us'&&manufacture!=='unknown'&&manufacture!=='us') add('IMPORT');
     if(market==='us'&&device==='ultrasound') add('USOUND');
     if(market==='cn'&&device==='lab') add('CNIVD');
-    if(manufacture==='tw') add('TW','TWCLASS');
-    else if(manufacture==='unknown') gaps.push('Identify the manufacturing site and any cross-border supply steps.');
-    else {
-      const sites={us:'QMSR',cn:'CNMAKE',jp:'JPMAKE',ca:'CAMAKE',no:'NOMAKE',ru:'RUMAKE',in:'IN',gb:'GB',ch:'CH'};
-      if(sites[manufacture]) add(sites[manufacture]);
-      else if(eu(manufacture)) add('EU','EUCONTACT');
-      else missing('manufacture',manufacture);
-      gaps.push('Confirm manufacturing and export rules with the authority in '+data.countries[manufacture]+'. A market reference alone cannot establish factory or export requirements.');
-    }
-    if(studies[study]) add(studies[study]);
-    else if(study!=='unknown'&&!eu(study)) missing('study',study);
-    if(eu(study)){
-      if(device==='lab') add('IVD');
-      gaps.push('Confirm the national investigation or performance study process with the competent authority. National procedures are outside this guide.');
-    }
+    if(manufacture==='unknown') gaps.push('Identify the manufacturing site and any cross-border supply steps.');
+    else gaps.push('Confirm the role of the site in '+data.countries[manufacture]+', the legal manufacturer and any export obligations. These can involve different authorities.');
     if(activity==='research'||activity==='unknown'||study!=='unknown'){
       if(iss) add('HRMRB');
       if(nasa||iss) add('IRB');
@@ -88,21 +87,21 @@ const SpaceReview = (() => {
     if(activity!=='research') gaps.push('Check activity classification with the sponsor if people, identifiable data or specimens are involved.');
     if(activity==='care') gaps.push('Identify the clinician responsible for acting on the result and any change to the intended use.');
     if(device==='other') gaps.push('Define the device function and intended user before selecting clinical precedents.');
-    const coverage=local.length?'No local source in this guide for '+local.join(', ')+'. Verify with the relevant authority.':'';
+    const coverage=local.length?local.join('. ')+'. Verify national rules with the local authority.':'';
     if(coverage) gaps.unshift(coverage);
     const flow=data.flow[device];
     const examples=flow.examples.map(id=>({id,title:data.cases[id][0],finding:data.cases[id][1],url:data.cases[id][2],record:root+'#case-'+id}));
     if(platform==='unknown'&&market==='unknown') add('WHO');
     const references=data.references.filter(r=>selected.has(r.id));
     // Select distinct topics for the opening view. Keep every matching entry in the library and export.
-    const preferred=[route,station,'HRMRB','REVIEW','IVD',studies[study],'IMPORT','PLATFORM',...(sales[market]||[]),'EU','GCP','RISK','HF','WHO',...references.map(r=>r.id)];
+    const preferred=[route,station,'HRMRB','REVIEW','IVD',primary.study,'IMPORT','PLATFORM',primary.market,primary.manufacture,'EU','GCP','RISK','HF','WHO',...references.map(r=>r.id)];
     const highlights=[];
     for(const id of preferred){
       const ref=references.find(r=>r.id===id);
       if(ref&&!highlights.some(r=>r.group===ref.group)) highlights.push(ref);
       if(highlights.length===3) break;
     }
-    return {chosen,labels,gaps,coverage,flow,examples,references,highlights,first:highlights[0],disclaimer,checked:data.checked,link:root+'requirements/?'+new URLSearchParams(chosen)};
+    return {chosen,labels,gaps,coverage,jurisdictionChecks,flow,examples,references,highlights,first:highlights[0],disclaimer,checked:data.checked,link:root+'requirements/?'+new URLSearchParams(chosen)};
   }
   function markdown(plan){
     const lines=['# Spaceflight device review','',...plan.labels.map(x=>'- '+x),'','Source check · '+plan.checked,'',plan.disclaimer,'',
@@ -111,6 +110,14 @@ const SpaceReview = (() => {
       '## Clinical workflow','',plan.flow.question,'',plan.flow.prepare,'','## Confirm first','',
       ...plan.gaps.map(x=>'- '+x)];
     if(!plan.gaps.length) lines.push('Confirm the scope and owners below before scheduling reviews.');
+    if(plan.jurisdictionChecks.length) lines.push('','## Sources by location','','Check scope, current amendments and applicability for each role.');
+    for(const check of plan.jurisdictionChecks){
+      lines.push('','### '+check.label+' · '+check.name,'',check.status,'');
+      for(const id of [...check.national,...check.regional]){
+        const r=plan.references.find(item=>item.id===id);
+        lines.push('- ['+r.title+']('+r.url+')');
+      }
+    }
     if(plan.examples.length) lines.push('','## Related examples','','These records illustrate specific circumstances. They do not establish a rule for another flight.','');
     for(const c of plan.examples) lines.push('- ['+c.id+' · '+c.title+']('+c.record+') — '+c.finding+' [Source]('+c.url+')');
     lines.push('','## All '+plan.references.length+' review items','');
@@ -118,7 +125,7 @@ const SpaceReview = (() => {
     lines.push('[Reopen this scenario]('+plan.link+')','');
     return lines.join('\n');
   }
-  return {build,markdown,flags,fields,optionsFor};
+  return {build,markdown,flags,fields,optionsFor,jurisdiction};
 })();
 if(typeof module!=='undefined' && module.exports){
   module.exports=SpaceReview;

@@ -110,3 +110,17 @@ fieldset p,#context{font-size:14px;color:var(--muted)}
 #station-index{display:inline-block;margin-top:16px;font-weight:700;font-size:14px}
 @media(max-width:540px){#brief-panel #all-checks>summary{padding:11px}#total{font-size:14px}#toggle-text{font-size:13px}#first-check p{font-size:15px}}
 #all-checks[open] ~ :is(#first-check,#highlights-title){display:none}
+.source-status{display:block;font-size:12px;font-weight:500;line-height:1.4;color:inherit;opacity:.84}
+#market-step .choose-option{display:grid;grid-template-columns:1fr auto;text-align:left;gap:2px 12px;white-space:normal}
+#market-step .choose-option:after{grid-column:2;grid-row:1 / span 2;align-self:center}
+.pick-list button:has(.source-status){display:block;text-align:left}
+#brief-panel #local-checks{margin:0 0 12px;border:none;padding:0}
+#brief-panel #local-checks>summary{font-size:15px;color:var(--blue);padding-block:10px}
+#brief-panel #local-checks>summary:after{top:8px}
+#local-checks[open] ~ :is(#first-check,#highlights-title){display:none}
+#country-list section{padding:16px 0;border-top:1px solid var(--line)}
+#country-list h3{font-size:18px;margin:0 0 2px}
+#country-list p{margin:12px 0 4px}
+#country-list a{overflow-wrap:anywhere;font-size:15px}
+#country-list .regional{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:10px}
+#country-list .regional a{font-size:13px}

@@ -98,3 +98,43 @@ test('Station, local device jurisdiction and manufacturing remain independent',(
     assert.equal(p.first.id,data.stationRefs[platform]);
   }
 });
+
+test('Each role independently resolves all 249 locations and the 20 programme countries',()=>{
+  const programmes=Object.values(data.stationCountries).flat();
+  assert.deepEqual([...programmes].sort(),'us ca jp ru be dk fr de it nl no es se ch gb hu lu si cn in'.split(' ').sort());
+  for(const role of ['market','study','manufacture']){
+    const counts={national:0,regional:0,missing:0};
+    for(const code of Object.keys(data.countries)){
+      const p=plan({[role]:code});
+      assert.equal(p.jurisdictionChecks.length,1);
+      const [j]=p.jurisdictionChecks;
+      assert.equal(j.role,role);
+      assert.equal(j.code,code);
+      counts[j.level]++;
+      if(programmes.includes(code)||code==='tw') {
+        assert.equal(j.level,'national');
+        assert.ok(j.national.length);
+        assert.equal(p.coverage,'');
+      } else {
+        assert.equal(j.level,data.eu.includes(code)?'regional':'missing');
+        assert.ok(p.coverage.includes(j.name));
+      }
+      assert.equal(j.regional.includes('MDR'),data.eu.includes(code));
+      for(const id of [...j.national,...j.regional]){
+        const ref=p.references.find(r=>r.id===id);
+        assert.ok(ref,code+' '+role+' '+id);
+        assert.ok(markdown(p).includes(ref.url));
+      }
+    }
+    assert.deepEqual(counts,{national:21,regional:16,missing:212});
+  }
+});
+
+test('Cross-border role selection keeps station and national routes separate',()=>{
+  const selected=ids({platform:'iss',partner:'jaxa',market:'de',study:'ru',manufacture:'jp'});
+  for(const id of ['JAXA','DE_MARKET','MDR','RU_STUDY','JPMAKE']) assert.ok(selected.includes(id));
+  for(const id of ['DE_STUDY','DE_MANUFACTURE','RU','JP_MARKET','JP_STUDY','IVDR']) assert.ok(!selected.includes(id));
+  assert.ok(ids({study:'at',device:'lab'}).includes('IVDR'));
+  assert.deepEqual(plan({platform:'tiangong'}).jurisdictionChecks,[]);
+  assert.equal(plan({study:'eu'}).jurisdictionChecks[0].level,'regional');
+});

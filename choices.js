@@ -18,8 +18,17 @@ function limitChoices(select,title){
   trigger.type='button';
   trigger.className='choose-option';
   trigger.setAttribute('aria-haspopup','dialog');
+  function label(button,option){
+    button.textContent=option.textContent;
+    if(option.dataset.note){
+      const note=document.createElement('small');
+      note.textContent=option.dataset.note;
+      note.className='source-status';
+      button.append(' ',note);
+    }
+  }
   const sync=()=>{
-    trigger.textContent=select.selectedOptions[0].textContent;
+    label(trigger,select.selectedOptions[0]);
     trigger.setAttribute('aria-label',title+' · '+trigger.textContent);
   };
   select.hidden=true;
@@ -43,7 +52,7 @@ function limitChoices(select,title){
       list.replaceChildren();
       for(const o of rows.slice(page*4,page*4+4)){
         const b=document.createElement('button');
-        b.textContent=o.textContent;
+        label(b,o);
         b.disabled=o.disabled;
         b.setAttribute('aria-pressed',String(o.selected));
         b.onclick=()=>{

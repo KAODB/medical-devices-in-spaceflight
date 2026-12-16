@@ -39,7 +39,7 @@ Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><detail
 <fieldset id="mission-step" hidden><legend>Where and how will it be used?</legend>
 <p>Choose the station or flight first. Projects are for planning only. Verify access with the operator.</p></fieldset>
 <fieldset id="market-step" hidden><legend>Which rules should you check?</legend>
-<p>Choose each location separately. Search by name or country code. Local rules are available for selected jurisdictions only.</p></fieldset>
+<p id="location-help"></p></fieldset>
 <div class="row controls"><button type="button" id="back" class="text-btn">← Back</button><button id="continue" class="btn btn-blue">Next →</button></div>
 </form>
 <details id="samples"><summary>Try a sample scenario</summary>
@@ -49,7 +49,10 @@ Database <small>v0.1</small></a><a class="inside-nav" href="../">Home</a><detail
 <div class="row"><h2 id="brief-heading" tabindex="-1">Your review brief</h2><button class="text-btn" id="edit-plan">Edit scenario</button></div>
 <p id="context"></p>
 <p id="coverage" hidden></p>
-<details id="all-checks"><summary><span id="total"></span><span id="toggle-text">View all</span></summary><div id="results"></div></details>
+<details id="local-checks" name="source-view" hidden><summary id="country-title"></summary>
+<div id="country-list"></div>
+<p>Check current versions with the local authority. A station partner does not determine which national rules apply.</p></details>
+<details id="all-checks" name="source-view"><summary><span id="total"></span><span id="toggle-text">View all</span></summary><div id="results"></div></details>
 <h3 id="highlights-title">Three questions to start with</h3>
 <div id="first-check"></div>
 <div class="kicker">Clinical workflow</div>

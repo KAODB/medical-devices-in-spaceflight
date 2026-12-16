@@ -44,6 +44,18 @@ Document the protocol, training, reference images and who confirms scan quality 
 - Identify the manufacturing site and any cross-border supply steps.
 - Confirm the study jurisdictions and ethics review bodies with the sponsor, independently of the sales market.
 
+## Sources by location
+
+Check scope, current amendments and applicability for each role.
+
+### Target market · United States
+
+National sources
+
+- [FDA · US study and market pathways](https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-assistance/how-study-and-market-your-device)
+- [FDA QMSR · 21 CFR Part 820](https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr)
+- [FDA · Human factors and usability](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/applying-human-factors-and-usability-engineering-medical-devices)
+
 ## Related examples
 
 These records illustrate specific circumstances. They do not establish a rule for another flight.

@@ -1097,7 +1097,7 @@
       "group": "market",
       "type": "Authority guidance",
       "title": "China · NMPA registration and filing",
-      "scope": "Use this authority page to identify the current procedure for the product and the proposed local activity.",
+      "scope": "Check the NMPA registration and filing provisions for the medical claim and class, including the distinction between domestic and imported devices.",
       "question": "Which classification, registration or filing route covers the intended use in China?",
       "owner": "China regulatory lead",
       "url": "https://english.nmpa.gov.cn/2024-06/05/c_1049323.htm"
@@ -1127,7 +1127,7 @@
       "group": "market",
       "type": "Authority guidance",
       "title": "Japan · PMDA device consultations",
-      "scope": "Use this authority page to identify the current procedure for the product and the proposed local activity.",
+      "scope": "PMDA consultations can address the proposed clinical trial protocol or submission data package. Confirm the appropriate consultation category.",
       "question": "Would a PMDA consultation help clarify the clinical protocol and evidence package?",
       "owner": "Japan regulatory lead and sponsor",
       "url": "https://www.pmda.go.jp/english/review-services/consultations/0002.html"
@@ -1137,7 +1137,7 @@
       "group": "market",
       "type": "Authority guidance",
       "title": "Canada · Medical Devices Regulations",
-      "scope": "Use this authority page to identify the current procedure for the product and the proposed local activity.",
+      "scope": "Under the Medical Devices Regulations, SOR/98-282, check the distinction between a device licence and an establishment licence. Confirm the specific activities and exceptions.",
       "question": "Which device and establishment licensing questions apply to the proposed supply chain?",
       "owner": "Canadian regulatory lead",
       "url": "https://www.canada.ca/en/health-canada/corporate/about-health-canada/legislation-guidelines/acts-regulations/frequently-asked-questions-medical-devices-regulations.html"
@@ -1157,7 +1157,7 @@
       "group": "market",
       "type": "Authority guidance",
       "title": "Russia · Roszdravnadzor device registration",
-      "scope": "Use this authority page to identify the current procedure for the product and the proposed local activity.",
+      "scope": "The authority describes the Russian national device registration route. Verify the alternative EAEU framework and current transition dates.",
       "question": "Which national or regional procedure applies to the proposed product and date of submission?",
       "owner": "Russian regulatory lead",
       "url": "https://www.roszdravnadzor.gov.ru/medproducts/registration"
@@ -1167,7 +1167,7 @@
       "group": "market",
       "type": "Authority guidance",
       "title": "India · Medical Devices Rules",
-      "scope": "The base text dates from 2017. Check subsequent amendments and current CDSCO notices.",
+      "scope": "Review the 2017 rules on classification, manufacture and import, including the licensing provisions in Chapters IV and V. Confirm amendments and current CDSCO notices.",
       "question": "Which classification, licensing and investigation provisions apply under the current amended rules?",
       "owner": "India regulatory lead",
       "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/m_device/Medical%20Devices%20Rules,%202017.pdf?v=20260514095313"
@@ -1176,8 +1176,8 @@
       "id": "GB",
       "group": "market",
       "type": "Authority guidance",
-      "title": "UK · MHRA device regulation",
-      "scope": "Use this authority page to identify the current procedure for the product and the proposed local activity.",
+      "title": "UK · Medical Devices Regulations 2002 and MHRA guidance",
+      "scope": "Identify the relevant territory before choosing registration, marking or manufacturer representation. Great Britain and Northern Ireland have distinct arrangements.",
       "question": "Will the device enter Great Britain, Northern Ireland or both? Check the applicable route for each.",
       "owner": "UK regulatory lead",
       "url": "https://www.gov.uk/guidance/regulating-medical-devices-in-the-uk"
@@ -1197,7 +1197,7 @@
       "group": "market",
       "type": "Authority guidance",
       "title": "Switzerland · Swissmedic market access",
-      "scope": "Use this authority page to identify the current procedure for the product and the proposed local activity.",
+      "scope": "Identify the economic operator under the Swiss Medical Devices Ordinance or In Vitro Diagnostic Medical Devices Ordinance. Check the relevant registration and representation procedures.",
       "question": "Which local market access and economic operator obligations apply to this device?",
       "owner": "Swiss regulatory lead",
       "url": "https://www.swissmedic.ch/en/market-access/market-access-medical-devices-ivd.html"
@@ -1217,7 +1217,7 @@
       "group": "market",
       "type": "Authority guidance",
       "title": "Norway · DMP medical devices",
-      "scope": "Use this authority page to identify the current procedure for the product and the proposed local activity.",
+      "scope": "DMP publishes Norwegian rules and implementation guidance for devices. Verify the EEA version, local language provisions and operator duties.",
       "question": "Which Norwegian requirements and applicable European provisions cover this product?",
       "owner": "Norwegian regulatory lead",
       "url": "https://www.dmp.no/medisinsk-utstyr/veiledning-og-regelverk"
@@ -1301,6 +1301,506 @@
       "question": "Who acts as the legal manufacturer, and which obligations apply to this facility?",
       "owner": "Manufacturer and local quality lead",
       "url": "https://www.dmp.no/en/medical-devices/sale-import-and-distribution/the-different-roles-of-economic-operators/general-obligations-for-manufacturers-of-medical-devices"
+    },
+    {
+      "id": "BE_MARKET",
+      "group": "market",
+      "type": "National authority guidance",
+      "title": "Belgium · FAMHP device registration",
+      "scope": "Check the Belgian EUDAMED transition notice against the product type and first supply date. Custom-made devices have a distinct route.",
+      "question": "Does this model need a device record, and who submits it?",
+      "owner": "Belgium · regulatory lead",
+      "url": "https://www.afmps.be/fr/news/rappel_eudamed_fin_de_la_periode_transitoire_pour_lenregistrement_de_certains_dispositifs"
+    },
+    {
+      "id": "BE_STUDY",
+      "group": "research",
+      "type": "National authority guidance",
+      "title": "Belgium · FAMHP investigation routes",
+      "scope": "FAMHP separates clinical investigations of devices from IVD performance studies. The submission route depends on the protocol.",
+      "question": "Which FAMHP route and ethics committee will review the study?",
+      "owner": "Belgium · research sponsor",
+      "url": "https://www.afmps.be/fr/humain/produits_de_sante/dispositifs_medicaux/evaluation_clinique"
+    },
+    {
+      "id": "BE_MANUFACTURE",
+      "group": "quality",
+      "type": "National authority guidance",
+      "title": "Belgium · FAMHP manufacturer records",
+      "scope": "Belgian guidance distinguishes manufacturer registration of devices from exceptions for specific products. Identify the legal manufacturer before assigning a filing.",
+      "question": "Which legal entity maintains the registration and supports any claimed exception?",
+      "owner": "Belgium · manufacturer and quality lead",
+      "url": "https://www.afmps.be/fr/news/rappel_eudamed_fin_de_la_periode_transitoire_pour_lenregistrement_de_certains_dispositifs"
+    },
+    {
+      "id": "DK_MARKET",
+      "group": "market",
+      "type": "National authority guidance",
+      "title": "Denmark · Danish Medicines Agency · market access",
+      "scope": "Check the applicable European regulation and Danish executive orders. The agency also identifies the national incident reporting route.",
+      "question": "Which Danish product information and incident reporting processes cover the intended users?",
+      "owner": "Denmark · regulatory lead",
+      "url": "https://laegemiddelstyrelsen.dk/en/devices/registration-and-marketing/"
+    },
+    {
+      "id": "DK_STUDY",
+      "group": "research",
+      "type": "National authority guidance",
+      "title": "Denmark · Danish investigation application",
+      "scope": "The national guidance identifies the Danish Medicines Agency and medical research ethics committees for investigations requiring authorization.",
+      "question": "Does the protocol need authorization or notification, and what must each body receive?",
+      "owner": "Denmark · research sponsor",
+      "url": "https://laegemiddelstyrelsen.dk/en/devices/clinical-investigations/application/"
+    },
+    {
+      "id": "DK_MANUFACTURE",
+      "group": "quality",
+      "type": "National authority guidance",
+      "title": "Denmark · Danish actor verification",
+      "scope": "The Danish Medicines Agency checks the details of actors registering through its EUDAMED route. The registration number is tied to the actor role.",
+      "question": "Which actor role and registered address cover the legal manufacturer?",
+      "owner": "Denmark · manufacturer and quality lead",
+      "url": "https://laegemiddelstyrelsen.dk/da/udstyr/registrering/registrering-i-eudamed/"
+    },
+    {
+      "id": "FR_MARKET",
+      "group": "market",
+      "type": "National legislation",
+      "title": "France · Public Health Code · L5211-3",
+      "scope": "French law addresses conformity assessment and specific ANSM derogations under MDR Article 59. Flight history alone cannot establish a derogation.",
+      "question": "What documents cover the marketed configuration and intended use in France?",
+      "owner": "France · regulatory lead",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054702542"
+    },
+    {
+      "id": "FR_STUDY",
+      "group": "research",
+      "type": "National legislation",
+      "title": "France · Public Health Code · L1125-2",
+      "scope": "For investigations covered by this article the sponsor submits the project to a designated committee for the protection of participants (CPP). Check the ANSM route separately.",
+      "question": "Which CPP submission and ANSM procedure fit the study design?",
+      "owner": "France · research sponsor",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045631313"
+    },
+    {
+      "id": "FR_MANUFACTURE",
+      "group": "quality",
+      "type": "National legislation",
+      "title": "France · Public Health Code · L5211-3-1",
+      "scope": "The French activity declaration covers specified roles, including certain custom-made device manufacturers and contract sterilizers. Check the exact activities at the site.",
+      "question": "Does this facility perform a listed activity and who handles the declaration?",
+      "owner": "France · manufacturer and quality lead",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045630277"
+    },
+    {
+      "id": "DE_MARKET",
+      "group": "market",
+      "type": "National legislation",
+      "title": "Germany · MPDG § 8 · product information",
+      "scope": "The German language rule distinguishes the declaration of conformity from information supplied with the device. Check the conditions for any exception.",
+      "question": "Which German labels, instructions and conformity documents will accompany this configuration?",
+      "owner": "Germany · regulatory lead",
+      "url": "https://www.gesetze-im-internet.de/mpdg/__8.html"
+    },
+    {
+      "id": "DE_STUDY",
+      "group": "research",
+      "type": "National legislation",
+      "title": "Germany · MPDG § 31 · starting an investigation",
+      "scope": "The conditions for starting a German device investigation depend on its category. Check the ethics decision and competent federal authority procedure for this protocol.",
+      "question": "What evidence of ethics review and authority clearance is needed before the first participant?",
+      "owner": "Germany · research sponsor",
+      "url": "https://www.gesetze-im-internet.de/mpdg/__31.html"
+    },
+    {
+      "id": "DE_MANUFACTURE",
+      "group": "quality",
+      "type": "National authority guidance",
+      "title": "Germany · BfArM · EUDAMED registration",
+      "scope": "German guidance separates actor registration from product records and addresses legacy devices. Establish the legal manufacturer and any representative before assigning registrations.",
+      "question": "Do the manufacturer identifiers and device records match this product version?",
+      "owner": "Germany · manufacturer and quality lead",
+      "url": "https://www.bfarm.de/DE/Medizinprodukte/_FAQ/EUDAMED/EUDAMED-Registrierung/faq-liste.html"
+    },
+    {
+      "id": "IT_MARKET",
+      "group": "market",
+      "type": "National authority guidance",
+      "title": "Italy · Legislative Decrees 137/2022 and 138/2022",
+      "scope": "Italian implementation guidance distinguishes medical devices and IVDs and explains the transition between national data collection and EUDAMED.",
+      "question": "Which registration system applies to this device type on the supply date?",
+      "owner": "Italy · regulatory lead",
+      "url": "https://www.salute.gov.it/new/it/tema/dispositivi-medici/lattuazione-italia/"
+    },
+    {
+      "id": "IT_STUDY",
+      "group": "research",
+      "type": "National authority guidance",
+      "title": "Italy · Ministry of Health · non-CE and off-label investigations",
+      "scope": "The Ministry describes the application route for non-CE devices and for CE-marked devices studied outside their intended purpose. Other studies follow different routes.",
+      "question": "Does the mission change the intended purpose, and which submission and ethics opinion cover it?",
+      "owner": "Italy · research sponsor",
+      "url": "https://www.salute.gov.it/new/it/tema/dispositivi-medici/indagini-cliniche-con-dispositivi-non-marcati-ce/"
+    },
+    {
+      "id": "IT_MANUFACTURE",
+      "group": "quality",
+      "type": "National authority guidance",
+      "title": "Italy · Ministry of Health · actor validation",
+      "scope": "The Ministry verifies Italian actor registrations in EUDAMED. Map the legal entity, address and role before preparing the request.",
+      "question": "Which entity needs validation and which records establish its role?",
+      "owner": "Italy · manufacturer and quality lead",
+      "url": "https://www.salute.gov.it/new/it/tema/dispositivi-medici/registrazione-degli-attori/"
+    },
+    {
+      "id": "NL_MARKET",
+      "group": "market",
+      "type": "National authority guidance",
+      "title": "Netherlands · IGJ · labelling and instructions",
+      "scope": "Dutch-language labelling and instructions are the starting point. Check the conditions for professional-use exceptions against the actual operator.",
+      "question": "Does a non-specialist crew member meet the conditions for the proposed language choice?",
+      "owner": "Netherlands · regulatory lead",
+      "url": "https://www.igj.nl/zorgsectoren/medische-technologie/markttoelating/eisen-etiket-en-gebruiksaanwijzing"
+    },
+    {
+      "id": "NL_STUDY",
+      "group": "research",
+      "type": "National authority guidance",
+      "title": "Netherlands · CCMO · clinical investigations",
+      "scope": "CCMO sets out Dutch submission, review and follow-up routes for device investigations under the MDR. Determine the study category before selecting the reviewing body.",
+      "question": "Which Dutch review committee and submission route apply to the proposed use?",
+      "owner": "Netherlands · research sponsor",
+      "url": "https://english.ccmo.nl/investigators/clinical-investigations-with-medical-devices"
+    },
+    {
+      "id": "NL_MANUFACTURE",
+      "group": "quality",
+      "type": "National authority guidance",
+      "title": "Netherlands · Farmatec · device notifications",
+      "scope": "Farmatec distinguishes EUDAMED product registration from Dutch notifications for custom-made devices and existing NOTIS records.",
+      "question": "Which records must the manufacturer or representative maintain for this product?",
+      "owner": "Netherlands · manufacturer and quality lead",
+      "url": "https://english.farmatec.nl/medical-devices/notifications"
+    },
+    {
+      "id": "ES_MARKET",
+      "group": "market",
+      "type": "National authority guidance",
+      "title": "Spain · AEMPS · RECOPS",
+      "scope": "Check the marketing register under Royal Decree 192/2023 Article 18 or the IVD route under Royal Decree 942/2025 Article 15. Check exclusions and transition dates.",
+      "question": "Who first supplies the device in Spain, and which register covers that operator?",
+      "owner": "Spain · regulatory lead",
+      "url": "https://www.aemps.gob.es/productos-sanitarios/registros-nacionales-de-productos-recops-rps/registro-de-comercializacion-de-productos-sanitarios-recops/"
+    },
+    {
+      "id": "ES_STUDY",
+      "group": "research",
+      "type": "National authority guidance",
+      "title": "Spain · AEMPS · clinical investigation submissions",
+      "scope": "Spanish instructions address the sponsor dossier and review by a research ethics committee for medicines (CEIm). Verify the route and language for each document.",
+      "question": "Which AEMPS submission and CEIm opinion apply to this protocol?",
+      "owner": "Spain · research sponsor",
+      "url": "https://www.aemps.gob.es/productos-sanitarios/investigacionclinica-productossanitarios/instrucciones-de-la-aemps-para-la-realizacion-de-investigaciones-clinicas-con-productos-sanitarios-en-espana/"
+    },
+    {
+      "id": "ES_MANUFACTURE",
+      "group": "quality",
+      "type": "National authority guidance",
+      "title": "Spain · Royal Decree 192/2023 · Article 7",
+      "scope": "For devices within its scope, the decree identifies manufacturing, import, assembly and sterilization activities for facility licensing. Check the separate IVD rules when relevant.",
+      "question": "Which sites and subcontracted activities must be covered by a licence?",
+      "owner": "Spain · manufacturer and quality lead",
+      "url": "https://www.aemps.gob.es/productos-sanitarios/productos-sanitarios/comercializacion-de-productos-sanitarios-en-espana/cuales-son-las-obligaciones-y-requisitos-para-los-agentes-economicos-en-espana/"
+    },
+    {
+      "id": "SE_MARKET",
+      "group": "market",
+      "type": "National authority guidance",
+      "title": "Sweden · Swedish MPA · language requirements",
+      "scope": "Sweden requires Swedish device labelling and instructions for users, including professionals. Confirm the exact product and any permitted exception.",
+      "question": "Which Swedish user information and on-screen instructions need review before supply?",
+      "owner": "Sweden · regulatory lead",
+      "url": "https://www.lakemedelsverket.se/en/medical-devices/regulation/language-requirements/"
+    },
+    {
+      "id": "SE_STUDY",
+      "group": "research",
+      "type": "National authority guidance",
+      "title": "Sweden · Swedish MPA · clinical investigation",
+      "scope": "The Swedish MPA describes national submission and ethical review of device investigations. Confirm the applicable route for the protocol and intended purpose.",
+      "question": "Who files with the MPA and coordinates the ethics documentation?",
+      "owner": "Sweden · research sponsor",
+      "url": "https://www.lakemedelsverket.se/en/permission-approval-and-control/clinical-trials/medical-devices/clinical-investigation-of-medical-device"
+    },
+    {
+      "id": "SE_MANUFACTURE",
+      "group": "quality",
+      "type": "National authority guidance",
+      "title": "Sweden · Swedish MPA · national registration",
+      "scope": "National registration remains relevant to specific operators and devices. Check the Swedish registration categories alongside EUDAMED.",
+      "question": "Does the manufacturer or device fall within a Swedish registration category?",
+      "owner": "Sweden · manufacturer and quality lead",
+      "url": "https://www.lakemedelsverket.se/en/medical-devices/manufacture/registration/registration-at-the-swedish-mpa"
+    },
+    {
+      "id": "HU_MARKET",
+      "group": "market",
+      "type": "National authority guidance",
+      "title": "Hungary · NNGYK · lawful market placement",
+      "scope": "Hungarian guidance distinguishes notification and registration from product authorization. Match the role of the operator with the product conformity record.",
+      "question": "Who distributes the device locally and which Hungarian registration obligations apply?",
+      "owner": "Hungary · regulatory lead",
+      "url": "https://ogyei.gov.hu/az_orvostechnikai_eszkozok_legalis_forgalomba_hozatalanak_feltetelei"
+    },
+    {
+      "id": "HU_STUDY",
+      "group": "research",
+      "type": "National authority guidance",
+      "title": "Hungary · NNGYK · MDR investigations",
+      "scope": "Hungary distinguishes investigations for conformity assessment, post-market follow-up and other investigations. Review the national process under Decree 235/2009 as applicable.",
+      "question": "Which MDR study category, submission and ethics pathway fit the protocol?",
+      "owner": "Hungary · research sponsor",
+      "url": "https://ogyei.gov.hu/utmutato_az_mdr_szerinti_klinikai_vizsgalathoz"
+    },
+    {
+      "id": "HU_MANUFACTURE",
+      "group": "quality",
+      "type": "National authority guidance",
+      "title": "Hungary · NNGYK · EUDAMED actors",
+      "scope": "The Hungarian authority explains actor registration and the connection between a non-EU manufacturer and its representative established in Hungary.",
+      "question": "Who verifies the manufacturer or representative record, and which address determines that route?",
+      "owner": "Hungary · manufacturer and quality lead",
+      "url": "https://ogyei.gov.hu/eudamed_actor_modul/nyitooldal"
+    },
+    {
+      "id": "LU_MARKET",
+      "group": "market",
+      "type": "National authority guidance",
+      "title": "Luxembourg · Health Directorate · CE marking",
+      "scope": "Luxembourg’s portal describes conformity documentation for market placement and distinguishes device classes and IVDs.",
+      "question": "Which conformity declaration, certificate and local language requirements cover this product?",
+      "owner": "Luxembourg · regulatory lead",
+      "url": "https://guichet.public.lu/en/entreprises/import-export/intra-ue/produits-eee/dispositifs-medicaux.html"
+    },
+    {
+      "id": "LU_STUDY",
+      "group": "research",
+      "type": "National authority guidance",
+      "title": "Luxembourg · Health Directorate · clinical investigations",
+      "scope": "The national guide distinguishes investigation categories, the role of the CNER ethics committee and safety reporting. Check for updated submission instructions.",
+      "question": "Which CNER review and Health Directorate steps are needed for the intended use?",
+      "owner": "Luxembourg · research sponsor",
+      "url": "https://sante.public.lu/dam-assets/fr/espace-professionnel/recherche-biomedicale/clinical-investigations-in-luxembourg-version-en.pdf#page=4"
+    },
+    {
+      "id": "LU_MANUFACTURE",
+      "group": "quality",
+      "type": "National authority guidance",
+      "title": "Luxembourg · Health Directorate · manufacturer registration",
+      "scope": "The Directorate describes local registration and the European actor module. Confirm current transition arrangements for this operator.",
+      "question": "Which manufacturer and representative records must be maintained in Luxembourg?",
+      "owner": "Luxembourg · manufacturer and quality lead",
+      "url": "https://sante.public.lu/dam-assets/fr/politique-sante/ministere-sante/direction-sante/div-pharmacie-medicaments/medical-devices-en.pdf#page=2"
+    },
+    {
+      "id": "SI_MARKET",
+      "group": "market",
+      "type": "National authority guidance",
+      "title": "Slovenia · Medical Devices Act · ZMedPri-1",
+      "scope": "Slovenia supplements the EU rules with national provisions on language, distribution and exceptional access, among other subjects.",
+      "question": "What information must be supplied in Slovenian and which local distributor obligations apply?",
+      "owner": "Slovenia · regulatory lead",
+      "url": "https://www.jazmp.si/en/medical-devices/general-information-on-medical-devices/frequently-asked-questions-and-answers-qa/"
+    },
+    {
+      "id": "SI_STUDY",
+      "group": "research",
+      "type": "National authority guidance",
+      "title": "Slovenia · JAZMP · clinical investigations",
+      "scope": "JAZMP distinguishes applications and notifications for investigations taking place in Slovenia. Check sponsor documentation and the ethics opinion for the chosen route.",
+      "question": "Who submits to JAZMP and what is the required ethics sequence?",
+      "owner": "Slovenia · research sponsor",
+      "url": "https://www.jazmp.si/en/medical-devices/clinical-investigations/"
+    },
+    {
+      "id": "SI_MANUFACTURE",
+      "group": "quality",
+      "type": "National authority guidance",
+      "title": "Slovenia · JAZMP · economic operator registers",
+      "scope": "JAZMP maintains registers for specified activities of locally established economic operators under ZMedPri-1.",
+      "question": "Which registered role covers the Slovenian entity and which site details must be current?",
+      "owner": "Slovenia · manufacturer and quality lead",
+      "url": "https://jazmp.si/en/medical-devices/registers/"
+    },
+    {
+      "id": "RU_STUDY",
+      "group": "research",
+      "type": "National authority guidance",
+      "title": "Russia · Roszdravnadzor · Order 885n",
+      "scope": "The authority describes the national clinical testing route for registration and exceptions for particular device types. Check the applicable national or EAEU process before using it.",
+      "question": "Is a human study permit needed, and which ethics determination and facility records support it?",
+      "owner": "Russia · research sponsor",
+      "url": "https://www.roszdravnadzor.gov.ru/medproducts/clinical/conduct"
+    },
+    {
+      "id": "JP_STUDY",
+      "group": "research",
+      "type": "National authority guidance",
+      "title": "Japan · PMDA · medical device GCP",
+      "scope": "PMDA provides separate evidence checklists for sponsors and trial sites in device GCP inspections. Establish whether the proposed work falls within the applicable trial framework.",
+      "question": "Which trial notification, ethics review and sponsor or site records need confirmation?",
+      "owner": "Japan · research sponsor",
+      "url": "https://www.pmda.go.jp/review-services/inspections/devices/0005.html"
+    },
+    {
+      "id": "JP_MARKET",
+      "group": "market",
+      "type": "National authority guidance",
+      "title": "Japan · PMD Act · Japanese market access",
+      "scope": "PMDA distinguishes notification, certification and approval according to classification. Foreign suppliers should identify their Japanese marketing authorization holder.",
+      "question": "Which product classification and local marketing authorization holder cover this version?",
+      "owner": "Japan · regulatory lead",
+      "url": "https://www.pmda.go.jp/english/review-services/reviews/0004.html"
+    },
+    {
+      "id": "CA_STUDY",
+      "group": "research",
+      "type": "National legislation",
+      "title": "Canada · Medical Devices Regulations · Part 3",
+      "scope": "Sections 79–83 address investigational testing involving people, including sale or import for testing. The requirements depend on device class and activity.",
+      "question": "Does the sponsor hold the records and authorization applicable to this class and investigator?",
+      "owner": "Canada · research sponsor",
+      "url": "https://www.laws-lois.justice.gc.ca/eng/regulations/SOR-98-282/FullText.html"
+    },
+    {
+      "id": "GB_STUDY",
+      "group": "research",
+      "type": "National authority guidance",
+      "title": "United Kingdom · MHRA · Northern Ireland investigations",
+      "scope": "MHRA distinguishes Northern Ireland from Great Britain. Review the EU MDR pathway for Northern Ireland sites and the procedure for a study involving both regions.",
+      "question": "Are any sites in Northern Ireland, and is a combined submission relevant?",
+      "owner": "United Kingdom · research sponsor",
+      "url": "https://www.gov.uk/guidance/clinical-investigations-in-northern-ireland"
+    },
+    {
+      "id": "CN_STUDY",
+      "group": "research",
+      "type": "National authority guidance",
+      "title": "China · NMPA · device clinical trial review",
+      "scope": "The registration provisions describe technical review for trials requiring approval. This regulatory question is separate from institutional research ethics.",
+      "question": "Does the proposed trial fall within a category requiring NMPA approval, and who documents that determination?",
+      "owner": "China · research sponsor",
+      "url": "https://english.nmpa.gov.cn/2024-06/05/c_1049323.htm"
+    },
+    {
+      "id": "US_STUDY",
+      "group": "research",
+      "type": "National authority guidance",
+      "title": "United States · FDA · IDE sponsor duties",
+      "scope": "Investigational device sponsors have responsibilities for investigator selection, oversight, records and reporting. Determine which duties apply under 21 CFR Part 812.",
+      "question": "Which sponsor owns monitoring, device accountability and reporting for the study?",
+      "owner": "United States · research sponsor",
+      "url": "https://www.fda.gov/medical-devices/investigational-device-exemption-ide/ide-responsibilities"
+    },
+    {
+      "id": "NO_MARKET",
+      "group": "market",
+      "type": "National authority guidance",
+      "title": "Norway · DMP · Norwegian legislation and the EEA",
+      "scope": "Norway implements the European device framework through the EEA alongside national provisions. Confirm the current Norwegian instruments for the proposed activity.",
+      "question": "Which Norwegian requirements apply in addition to the relevant European rules?",
+      "owner": "Norway · regulatory lead",
+      "url": "https://www.dmp.no/en/medical-devices/guidance-and-regulations/the-legislation-for-medical-devices"
+    },
+    {
+      "id": "CH_MANUFACTURE",
+      "group": "quality",
+      "type": "National authority guidance",
+      "title": "Switzerland · Swissmedic · MedDO and IvDO",
+      "scope": "Swiss law distinguishes medical devices under MedDO and in vitro diagnostic devices under IvDO. Establish the role of the Swiss site and the intended market.",
+      "question": "Which manufacturer obligations and Swiss operator records apply to the legal entity?",
+      "owner": "Switzerland · manufacturer and quality lead",
+      "url": "https://www.swissmedic.ch/en/market-access/market-access-medical-devices-ivd/_Regulatorischer-Rahmen/Rechtliche-Grundlagen"
+    },
+    {
+      "id": "IN_STUDY",
+      "group": "research",
+      "type": "National legislation",
+      "title": "India · Medical Devices Rules 2017 · Rules 51–52",
+      "scope": "The rules distinguish an application for clinical investigation of an investigational device from the permission issued by the authority. Review amendments and the separate IVD performance route.",
+      "question": "Do forms MD-22 and MD-23 apply to this investigation, and which ethics clearance is required?",
+      "owner": "India · research sponsor",
+      "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/m_device/Medical%20Devices%20Rules,%202017.pdf?v=20260514095313#page=35"
+    },
+    {
+      "id": "MDR",
+      "group": "market",
+      "type": "Legislation",
+      "title": "EU MDR · 2017/745",
+      "scope": "For non-IVD devices check Article 10 for manufacturer duties, Article 52 for conformity assessment and Articles 62, 74 and 82 for investigation categories. Check current amendments.",
+      "question": "Which device classification, conformity procedure and investigation category fit the intended purpose?",
+      "owner": "European regulatory lead",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32017R0745"
+    },
+    {
+      "id": "IVDR",
+      "group": "market",
+      "type": "Legislation",
+      "title": "EU IVDR · 2017/746",
+      "scope": "Check Articles 10 and 48 for manufacturer obligations and conformity assessment. Review Articles 57 and 58 before selecting a performance study route. A laboratory workflow alone does not establish IVD status.",
+      "question": "Is the test intended to examine human specimens in vitro, and what is the intended medical claim?",
+      "owner": "IVD regulatory lead",
+      "url": "https://eur-lex.europa.eu/eli/reg/2017/746"
+    },
+    {
+      "id": "RULAW",
+      "group": "market",
+      "type": "Legislation",
+      "title": "Russia · Government Resolution 1684",
+      "scope": "National registration rules under Resolution 1684 must be distinguished from the EAEU route. Verify transitional provisions at submission.",
+      "question": "Which registration framework and submission date apply to this device?",
+      "owner": "Russian regulatory lead",
+      "url": "https://roszdravnadzor.gov.ru/i/upload/images/2025/2/27/1740670889.74686-1-817046.pdf#page=1"
+    },
+    {
+      "id": "DEETH",
+      "group": "research",
+      "type": "Legislation",
+      "title": "Germany · MPDG § 33",
+      "scope": "The national provision addresses submission to the ethics committee. Confirm the competent committee and route for the proposed sites.",
+      "question": "Who files the ethics application and how does it relate to the authority submission?",
+      "owner": "German sponsor",
+      "url": "https://www.gesetze-im-internet.de/mpdg/__33.html"
+    },
+    {
+      "id": "SELAW",
+      "group": "market",
+      "type": "Legislation",
+      "title": "Sweden · Act 2021:600",
+      "scope": "Swedish law supplements the European device regulations. Check the national provisions relevant to the operator and investigation type.",
+      "question": "Which Swedish provisions affect the planned supply or study?",
+      "owner": "Swedish regulatory lead",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2021600-med-kompletterande-bestammelser_sfs-2021-600/"
+    },
+    {
+      "id": "ESLAW",
+      "group": "market",
+      "type": "Legislation",
+      "title": "Spain · Royal Decree 192/2023",
+      "scope": "The decree addresses national controls including facility licences and clinical investigations. Confirm the consolidated text and the product type.",
+      "question": "Which national controls remain relevant for the specific Spanish site and use?",
+      "owner": "Spanish regulatory lead",
+      "url": "https://boe.es/diario_boe/txt.php?id=BOE-A-2023-7416&lang=es"
+    },
+    {
+      "id": "GB_MANUFACTURE",
+      "group": "quality",
+      "type": "National authority guidance",
+      "title": "UK · MHRA manufacturer evidence for Great Britain",
+      "scope": "For supply in Great Britain, the chosen conformity route determines how manufacturing processes, quality systems and supporting data are assessed. Confirm separate Northern Ireland arrangements and any export-only plans.",
+      "question": "Which manufacturing sites and quality records are covered by the chosen conformity route?",
+      "owner": "UK · manufacturer and quality lead",
+      "url": "https://www.gov.uk/guidance/medical-devices-how-to-comply-with-the-legal-requirements"
     }
   ],
   "countries": {
@@ -1599,5 +2099,287 @@
     "jaxa": "JAXA",
     "csa": "CSA",
     "roscosmos": "ISSCOOP"
+  },
+  "stationCountries": {
+    "iss": [
+      "us",
+      "ca",
+      "jp",
+      "ru",
+      "be",
+      "dk",
+      "fr",
+      "de",
+      "it",
+      "nl",
+      "no",
+      "es",
+      "se",
+      "ch",
+      "gb"
+    ],
+    "additionalESA": [
+      "hu",
+      "lu",
+      "si"
+    ],
+    "tiangong": [
+      "cn"
+    ],
+    "project": [
+      "in"
+    ]
+  },
+  "countrySources": {
+    "us": {
+      "market": [
+        "FDA",
+        "QMSR",
+        "FDAHF"
+      ],
+      "study": [
+        "US_STUDY",
+        "IDE"
+      ],
+      "manufacture": [
+        "QMSR"
+      ]
+    },
+    "tw": {
+      "market": [
+        "TW",
+        "TWCLASS"
+      ],
+      "study": [
+        "TWSTUDY"
+      ],
+      "manufacture": [
+        "TW",
+        "TWCLASS"
+      ]
+    },
+    "cn": {
+      "market": [
+        "CN"
+      ],
+      "study": [
+        "CN_STUDY",
+        "CNETH"
+      ],
+      "manufacture": [
+        "CNMAKE"
+      ]
+    },
+    "ca": {
+      "market": [
+        "CA"
+      ],
+      "study": [
+        "CA_STUDY",
+        "CAINV"
+      ],
+      "manufacture": [
+        "CAMAKE"
+      ]
+    },
+    "jp": {
+      "market": [
+        "JP_MARKET",
+        "JP"
+      ],
+      "study": [
+        "JP_STUDY",
+        "JP"
+      ],
+      "manufacture": [
+        "JPMAKE"
+      ]
+    },
+    "ru": {
+      "market": [
+        "RU",
+        "RULAW"
+      ],
+      "study": [
+        "RU_STUDY"
+      ],
+      "manufacture": [
+        "RUMAKE"
+      ]
+    },
+    "gb": {
+      "market": [
+        "GB"
+      ],
+      "study": [
+        "GBINV",
+        "GB_STUDY"
+      ],
+      "manufacture": [
+        "GB_MANUFACTURE"
+      ]
+    },
+    "ch": {
+      "market": [
+        "CH",
+        "CH_MANUFACTURE"
+      ],
+      "study": [
+        "CHINV"
+      ],
+      "manufacture": [
+        "CH_MANUFACTURE",
+        "CH"
+      ]
+    },
+    "no": {
+      "market": [
+        "NO_MARKET",
+        "NO"
+      ],
+      "study": [
+        "NOINV"
+      ],
+      "manufacture": [
+        "NOMAKE",
+        "NO_MARKET"
+      ]
+    },
+    "in": {
+      "market": [
+        "IN"
+      ],
+      "study": [
+        "IN_STUDY",
+        "IN"
+      ],
+      "manufacture": [
+        "IN"
+      ]
+    },
+    "be": {
+      "market": [
+        "BE_MARKET"
+      ],
+      "study": [
+        "BE_STUDY"
+      ],
+      "manufacture": [
+        "BE_MANUFACTURE"
+      ]
+    },
+    "dk": {
+      "market": [
+        "DK_MARKET"
+      ],
+      "study": [
+        "DK_STUDY"
+      ],
+      "manufacture": [
+        "DK_MANUFACTURE"
+      ]
+    },
+    "fr": {
+      "market": [
+        "FR_MARKET"
+      ],
+      "study": [
+        "FR_STUDY"
+      ],
+      "manufacture": [
+        "FR_MANUFACTURE"
+      ]
+    },
+    "de": {
+      "market": [
+        "DE_MARKET"
+      ],
+      "study": [
+        "DE_STUDY",
+        "DEETH"
+      ],
+      "manufacture": [
+        "DE_MANUFACTURE"
+      ]
+    },
+    "it": {
+      "market": [
+        "IT_MARKET"
+      ],
+      "study": [
+        "IT_STUDY"
+      ],
+      "manufacture": [
+        "IT_MANUFACTURE"
+      ]
+    },
+    "nl": {
+      "market": [
+        "NL_MARKET"
+      ],
+      "study": [
+        "NL_STUDY"
+      ],
+      "manufacture": [
+        "NL_MANUFACTURE"
+      ]
+    },
+    "es": {
+      "market": [
+        "ES_MARKET",
+        "ESLAW"
+      ],
+      "study": [
+        "ES_STUDY"
+      ],
+      "manufacture": [
+        "ES_MANUFACTURE"
+      ]
+    },
+    "se": {
+      "market": [
+        "SE_MARKET",
+        "SELAW"
+      ],
+      "study": [
+        "SE_STUDY"
+      ],
+      "manufacture": [
+        "SE_MANUFACTURE"
+      ]
+    },
+    "hu": {
+      "market": [
+        "HU_MARKET"
+      ],
+      "study": [
+        "HU_STUDY"
+      ],
+      "manufacture": [
+        "HU_MANUFACTURE"
+      ]
+    },
+    "lu": {
+      "market": [
+        "LU_MARKET"
+      ],
+      "study": [
+        "LU_STUDY"
+      ],
+      "manufacture": [
+        "LU_MANUFACTURE"
+      ]
+    },
+    "si": {
+      "market": [
+        "SI_MARKET"
+      ],
+      "study": [
+        "SI_STUDY"
+      ],
+      "manufacture": [
+        "SI_MANUFACTURE"
+      ]
+    }
   }
 }

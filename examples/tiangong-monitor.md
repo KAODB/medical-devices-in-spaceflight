@@ -19,11 +19,11 @@ Which project route, eligible host institution and payload team can support this
 
 [CMSA · China Space Station research program](https://www.cmse.gov.cn/xwzx/202607/t20260720_57699.html)
 
-**Chinese host institution and ethics committee**
+**China · research sponsor**
 
-Which institution reviews the use of participants, samples or identifiable information under this protocol?
+Does the proposed trial fall within a category requiring NMPA approval, and who documents that determination?
 
-[China · Health research ethics measures](https://www.nhc.gov.cn/wjw/c100394/202305/a0857e48690047788e27b57fc0a6008b/files/1733795771237_39944.pdf#page=26)
+[China · NMPA · device clinical trial review](https://english.nmpa.gov.cn/2024-06/05/c_1049323.htm)
 
 **China regulatory lead**
 
@@ -42,6 +42,23 @@ Describe sensor contact, data gaps and which alerts the crew can interpret witho
 - Ask the operator for the launch and operating environments, applicable tests and accepted evidence. The operator’s controlled documents are outside this library.
 - Identify the manufacturing site and any cross-border supply steps.
 
+## Sources by location
+
+Check scope, current amendments and applicability for each role.
+
+### Target market · China
+
+National sources
+
+- [China · NMPA registration and filing](https://english.nmpa.gov.cn/2024-06/05/c_1049323.htm)
+
+### Study jurisdiction · China
+
+National sources
+
+- [China · NMPA · device clinical trial review](https://english.nmpa.gov.cn/2024-06/05/c_1049323.htm)
+- [China · Health research ethics measures](https://www.nhc.gov.cn/wjw/c100394/202305/a0857e48690047788e27b57fc0a6008b/files/1733795771237_39944.pdf#page=26)
+
 ## Related examples
 
 These records illustrate specific circumstances. They do not establish a rule for another flight.
@@ -49,7 +66,7 @@ These records illustrate specific circumstances. They do not establish a rule fo
 - [B-01 · Bio-Monitor · ISS](https://kaodb.github.io/medical-devices-in-spaceflight/#case-B-01) — Crew could view readings during a session and transfer data through a base afterward. [Source](https://www.asc-csa.gc.ca/eng/sciences/bio-monitor.asp)
 - [G-23 · Holter monitoring · ISS](https://kaodb.github.io/medical-devices-in-spaceflight/#case-G-23) — The study varied recording duration. A protocol change alone cannot establish a hardware change. [Source](https://humans-in-space.jaxa.jp/en/biz-lab/experiment/theme/detail/000917.html)
 
-## All 8 review items
+## All 9 review items
 
 ### [ISO 13485:2016 · Quality management](https://www.iso.org/standard/13485)
 
@@ -103,7 +120,7 @@ Is a current cooperation agreement or call available to this team, and which org
 
 *Authority guidance* · China regulatory lead
 
-Use this authority page to identify the current procedure for the product and the proposed local activity.
+Check the NMPA registration and filing provisions for the medical claim and class, including the distinction between domestic and imported devices.
 
 Which classification, registration or filing route covers the intended use in China?
 
@@ -114,5 +131,13 @@ Which classification, registration or filing route covers the intended use in Ch
 The 2023 measures address life science and medical research involving people. Check local oversight and any additional device study rules with the sponsor.
 
 Which institution reviews the use of participants, samples or identifiable information under this protocol?
+
+### [China · NMPA · device clinical trial review](https://english.nmpa.gov.cn/2024-06/05/c_1049323.htm)
+
+*National authority guidance* · China · research sponsor
+
+The registration provisions describe technical review for trials requiring approval. This regulatory question is separate from institutional research ethics.
+
+Does the proposed trial fall within a category requiring NMPA approval, and who documents that determination?
 
 [Reopen this scenario](https://kaodb.github.io/medical-devices-in-spaceflight/requirements/?device=monitor&platform=tiangong&activity=research&market=cn&study=cn&manufacture=unknown)

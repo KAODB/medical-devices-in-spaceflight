@@ -30,6 +30,7 @@ $('copy-command').onclick=()=>copy($('command').textContent,$('copy-command'));
 function start(data){
   let plan,record;
   const options=SpaceReview.optionsFor(data);
+  $('location-help').textContent='Search by name or country code. '+Object.keys(data.countrySources).length+' of '+Object.keys(data.countries).length+' locations have national sources. Check each role separately.';
   const aliases={us:'USA United States of America 美國',jp:'日本',tw:'台灣 臺灣',cn:'PRC 中國 中国',gb:'UK Britain 英國',in:'印度',kr:'Korea',eu:'EU 歐盟',ru:'Russia 俄羅斯',ca:'加拿大',de:'德國',fr:'法國',ch:'瑞士',iss:'International Space Station 國際太空站',tiangong:'China CMSA CSS 天宮 天宫',bas:'ISRO India',ros:'Roscosmos Russia',reef:'Blue Origin',haven1:'Vast',haven2:'Vast',jaxa:'Kibō'};
   const params=Object.fromEntries(new URLSearchParams(location.search));
   const families=[['ultrasound','imaging','monitor'],['lab','care','fluid'],['human','software','other']];
@@ -47,12 +48,22 @@ function start(data){
   for(const [key,title] of Object.entries(SpaceReview.fields)){
     const label=create('label',title),select=create('select');
     select.id=key;
-    if(key!=='device') for(const [value,text] of Object.entries(options[key])){
+    const locationField=['market','study','manufacture'].includes(key);
+    const rows=key==='device'?[]:Object.entries(options[key]);
+    if(locationField){
+      const rank=code=>code==='unknown'?0:data.countrySources[code]?.[key]?.length?1:code==='eu'?2:3;
+      rows.sort(([a],[b])=>rank(a)-rank(b));
+    }
+    for(const [value,text] of rows){
       const item=new Option(text,value);
       item.dataset.alias=aliases[value]||'';
+      if(locationField){
+        const check=SpaceReview.jurisdiction(data,key,value);
+        if(check) item.dataset.note=check.status;
+      }
       select.add(item);
     }
-    if(['market','study','manufacture'].includes(key)) select.dataset.prompt='Country, territory or two-letter code';
+    if(locationField) select.dataset.prompt='Country, territory or two-letter code';
     label.append(select);
     $(key==='device'?'task-field':['platform','partner','activity'].includes(key)?'mission-step':'market-step').append(label);
     limitChoices(select,title);
@@ -128,6 +139,30 @@ function start(data){
     ];
     $('coverage').hidden=!plan.coverage;
     $('coverage').textContent=plan.coverage;
+    const checks=plan.jurisdictionChecks;
+    $('local-checks').hidden=!checks.length;
+    const nationalCount=checks.filter(item=>item.national.length).length;
+    $('country-title').textContent='National sources for '+nationalCount+' of '+checks.length+' selected '+(checks.length===1?'role':'roles');
+    $('country-list').replaceChildren(...checks.map(check=>{
+      const block=create('section');
+      block.append(create('h3',check.label+' · '+check.name));
+      if(check.level!=='national') block.append(create('small',check.status));
+      for(const key of check.national){
+        const r=plan.references.find(item=>item.id===key);
+        block.append(create('p',r.scope),external(r.title,r.url));
+      }
+      if(check.level==='missing') block.append(create('p','Ask the local authority which rules cover this activity. This guide has no national reference for it.'));
+      return block;
+    }));
+    const regional=checks.find(item=>item.regional.length);
+    if(regional){
+      const links=create('div',null,'regional');
+      for(const key of regional.regional.filter(id=>id!=='EU')){
+        const r=plan.references.find(item=>item.id===key);
+        links.append(external({MDR:'EU MDR',IVDR:'EU IVDR',EUCONTACT:'EU national authorities'}[key],r.url));
+      }
+      $('country-list').append(links);
+    }
     if(record) overview.unshift(plan.labels[0]);
     $('context').textContent=overview.filter(Boolean).join('\n');
     for(const el of document.querySelectorAll('#brief-panel details')) el.open=false;
