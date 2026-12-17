@@ -5773,7 +5773,7 @@
     ],
     "A-04": [
       "ISS",
-      "Not found",
+      "In use on orbit (inferred)",
       "Equipment group",
       "A-04"
     ],
@@ -5785,7 +5785,7 @@
     ],
     "A-06": [
       "Space Shuttle",
-      "Retired",
+      "Retired (inferred)",
       "Equipment group",
       "A-06"
     ],
@@ -5797,7 +5797,7 @@
     ],
     "A-08": [
       "ISS",
-      "In use on orbit (inferred)",
+      "In use on orbit",
       "Equipment group",
       "A-08"
     ],
@@ -5809,7 +5809,7 @@
     ],
     "A-10": [
       "Salyut 7; Space Shuttle",
-      "Retired",
+      "Retired (inferred)",
       "Equipment group",
       "A-10"
     ],
@@ -5850,8 +5850,8 @@
       "B-05"
     ],
     "B-06": [
-      "Not found",
-      "Not found",
+      "ISS",
+      "In use on orbit (inferred)",
       "Equipment group",
       "B-06"
     ],
@@ -5869,7 +5869,7 @@
     ],
     "B-09": [
       "Space Shuttle (STS-90; STS-95)",
-      "One-time flight",
+      "One-time flight on each of two missions",
       "Equipment group",
       "B-09"
     ],
@@ -5923,7 +5923,7 @@
     ],
     "C-01": [
       "Space Shuttle (STS-94; STS-107); ISS",
-      "Not found",
+      "Retired (inferred; 2010 sources differ)",
       "Equipment group",
       "C-01"
     ],
@@ -6001,25 +6001,25 @@
     ],
     "D-02": [
       "ISS",
-      "Not found",
+      "In use on orbit (as of 2011)",
       "Equipment group",
       "D-02"
     ],
     "D-03": [
       "ISS",
-      "Not found",
+      "In use on orbit (as of 2011)",
       "Equipment group",
       "D-03"
     ],
     "D-04": [
       "Space Shuttle (STS-81); ISS",
-      "Not found",
+      "In use on orbit (as of 2011)",
       "Equipment group",
       "D-04"
     ],
     "D-05": [
       "Space Shuttle (STS-29; STS-32)",
-      "Retired",
+      "Retired (inferred)",
       "Equipment group",
       "D-05"
     ],
@@ -6031,13 +6031,13 @@
     ],
     "D-07": [
       "ISS",
-      "Not found",
+      "In use on orbit (as of 2011)",
       "Equipment group",
       "D-07"
     ],
     "D-08": [
       "ISS",
-      "Not found",
+      "In use on orbit (as of 2011)",
       "Equipment group",
       "D-08"
     ],
@@ -6067,7 +6067,7 @@
     ],
     "D-13": [
       "ISS",
-      "Not found",
+      "In use on orbit (as of 2011)",
       "Equipment group",
       "D-13"
     ],
@@ -6079,19 +6079,19 @@
     ],
     "E-02": [
       "ISS",
-      "Not found",
+      "In use on orbit (as of 2017)",
       "Equipment group",
       "E-02"
     ],
     "E-03": [
       "ISS",
-      "Not found",
+      "In use on orbit (as of 2017)",
       "Equipment group",
       "E-03"
     ],
     "E-04": [
       "ISS",
-      "Completed (inferred)",
+      "Completed",
       "Equipment group",
       "E-04"
     ],
@@ -6103,7 +6103,7 @@
     ],
     "E-06": [
       "ISS",
-      "Not found",
+      "One-time flight (inferred)",
       "Cross-listing",
       "B-16"
     ],
@@ -6133,7 +6133,7 @@
     ],
     "F-03": [
       "ISS",
-      "Retired",
+      "Retired (inferred)",
       "Equipment group",
       "F-03"
     ],
@@ -6145,7 +6145,7 @@
     ],
     "F-05": [
       "Space Shuttle (STS-34; STS-50)",
-      "One-time flight",
+      "One-time flight on each of two missions",
       "Equipment group",
       "F-05"
     ],
@@ -6157,13 +6157,13 @@
     ],
     "F-07": [
       "Mir; Space Shuttle (Spacelab D2)",
-      "One-time flight",
+      "One-time flight on each of two missions",
       "Equipment group",
       "F-07"
     ],
     "F-08": [
       "ISS",
-      "In use on orbit",
+      "In use on orbit (as of 2021)",
       "Equipment group",
       "F-08"
     ],
@@ -6199,7 +6199,7 @@
     ],
     "F-14": [
       "Space Shuttle (STS-90, Neurolab; STS-95)",
-      "One-time flight",
+      "One-time flight on each of two missions",
       "Equipment group",
       "F-14"
     ],
@@ -6259,7 +6259,7 @@
     ],
     "G-04": [
       "ISS Russian segment; Soyuz",
-      "In use on orbit (inferred)",
+      "In use after Soyuz landings (as of 2016)",
       "Equipment group",
       "G-04"
     ],
@@ -6300,7 +6300,7 @@
       "G-10"
     ],
     "G-11": [
-      "Tiangong",
+      "Tiangong (inferred)",
       "Not found",
       "Equipment group",
       "G-11"
@@ -6324,7 +6324,7 @@
       ""
     ],
     "G-15": [
-      "Not found",
+      "Tiangong (inferred)",
       "Not found",
       "Procedure or measurement",
       ""
@@ -6336,7 +6336,7 @@
       "G-16"
     ],
     "G-17": [
-      "Not found",
+      "ISS (early missions)",
       "Not found",
       "Equipment group",
       "G-17"
@@ -6354,8 +6354,8 @@
       "G-19"
     ],
     "G-20": [
-      "Not found",
-      "Not found",
+      "ISS Russian segment; Soyuz",
+      "In use on orbit (as of 2004)",
       "Mixed list",
       ""
     ],
@@ -6367,7 +6367,7 @@
     ],
     "G-22": [
       "Mir",
-      "Retired",
+      "Retired (inferred)",
       "Procedure or measurement",
       ""
     ],
