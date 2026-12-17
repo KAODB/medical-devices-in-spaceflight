@@ -1,0 +1,28 @@
+name: Report an error
+description: A record, number, link or source is wrong
+title: "Correction: "
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Leave out patient information and confidential material.
+  - type: input
+    id: record
+    attributes:
+      label: Record ID or page
+      placeholder: D-02
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Copy the sentence and say what it should be.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Public source
+      description: Add a link, with the page or section if you have it.
+    validations:
+      required: true

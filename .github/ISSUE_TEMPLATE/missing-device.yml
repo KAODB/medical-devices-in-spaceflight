@@ -1,0 +1,37 @@
+name: Suggest a device or procedure
+description: Something that belongs in the database is missing
+title: "Missing: "
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Leave out patient information and confidential material.
+  - type: input
+    id: device
+    attributes:
+      label: Device or procedure
+    validations:
+      required: true
+  - type: input
+    id: mission
+    attributes:
+      label: Mission, station or vehicle
+      placeholder: ISS, Tiangong, Polaris Dawn
+  - type: dropdown
+    id: stage
+    attributes:
+      label: How far did it get?
+      options:
+        - Used in space
+        - Tested on a parabolic or suborbital flight
+        - Tested on the ground
+        - Planned or announced
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Public source
+      description: Add at least one link.
+    validations:
+      required: true
