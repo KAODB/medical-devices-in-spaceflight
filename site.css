@@ -462,3 +462,9 @@ body{display:flex;flex-direction:column;min-height:100svh}
 body>*{flex:none}
 body>main{width:100%;flex:1 0 auto}
 :is(#database,#analyses,#cases){scroll-margin-top:100px}
+/* Asked only where the law requires consent before counting a visit. */
+.visit-ask{position:fixed;z-index:5;left:12px;right:12px;bottom:12px;max-width:620px;margin:auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#101e34;font-size:14px;box-shadow:0 6px 24px rgba(7,18,33,.22)}
+.visit-ask p{flex:1;margin:0}
+.visit-ask button,#visit-switch{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:1px solid #64748b;border-radius:7px;background:#fff;color:#101e34;cursor:pointer}
+.privacy-page h2{margin-top:30px}
+.privacy-page p{max-width:70ch}
