@@ -82,6 +82,8 @@ async function test(b){
   await open('');
   assert.ok(await l('.hero').isVisible());
   await open('#database');
+  await click('.id-key summary');
+  assert.deepEqual(await l('.id-key li').allInnerTexts(),await p.evaluate(()=>[...new Set(DATA.map(r=>r.id[0]+' '+r.section))]));
   await click('#filters');
   await click('#filter-fields .choose-option');
   await collect('.pick-list button','.picker .pager button:last-child',9);
