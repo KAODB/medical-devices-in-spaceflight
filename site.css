@@ -115,7 +115,7 @@ nav .btn,.hero .btn{background:#2364dc}
 .side p{margin:0 0 10px;line-height:1.58;color:#354860;font-size:15px}
 .side{display:flex;flex-direction:column}
 .note-links{gap:20px;margin-top:auto}
-.note-links a,.note-links button,.text-btn,.heading a,.limits summary{color:var(--blue);font-size:14px;text-decoration:none;font-weight:750}
+.note-links a,.note-links button,.text-btn,.heading a,.limits summary,.id-key summary{color:var(--blue);font-size:14px;text-decoration:none;font-weight:750}
 .note-links a{color:var(--muted);font-weight:600}
 .note-links a:hover,.note-links button:hover,.text-btn:hover,.heading a:hover{text-decoration:underline}
 .links-row{font-size:15px}
@@ -147,6 +147,8 @@ td .flag{display:block;font-size:11px;text-transform:none;letter-spacing:0;margi
 #report .text-btn{margin-left:15px}
 .stats .grid{margin-block:16px}
 .limits{padding-top:16px}
+.id-key{margin:-4px 0 14px}.id-key summary{cursor:pointer}.id-key p{margin:8px 0;font-size:14px}.id-key ul{columns:2;margin:0;padding-left:18px;font-size:14px}
+@media (max-width:600px){.id-key ul{columns:1}}
 dialog{color:var(--text);border:none;border-radius:14px;padding:0;max-height:90dvh}
 dialog::backdrop{background:rgb(9 18 32 / 64%)}
 #record{width:min(700px,94vw)}
