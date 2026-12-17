@@ -2,23 +2,23 @@
 A-01,"Ultrasound 2 (ISS Ultrasound-2, HRF Ultrasound 2)",Equipment group,A-01,Ultrasound,ISS,Retired (inferred)
 A-02,"HRF Ultrasound (Human Research Facility, Ultrasound 1)",Equipment group,A-02,Ultrasound,ISS,Retired
 A-03,Butterfly iQ/iQ+ (ISS technology demonstration; Inspiration4),Equipment group,A-03,Ultrasound,ISS; Crew Dragon (Inspiration4),Not found
-A-04,"ECHO (CNES remotely operated ultrasound, motorized probe)",Equipment group,A-04,Ultrasound,ISS,Not found
+A-04,"ECHO (CNES remotely operated ultrasound, motorized probe)",Equipment group,A-04,Ultrasound,ISS,In use on orbit (inferred)
 A-05,"SpaceXray (portable X-ray, Fram2 mission)",Equipment group,A-05,Other imaging,Crew Dragon (Fram2),One-time flight
-A-06,"American Flight Echocardiograph (AFE, Shuttle cardiac ultrasound)",Equipment group,A-06,Ultrasound,Space Shuttle,Retired
+A-06,"American Flight Echocardiograph (AFE, Shuttle cardiac ultrasound)",Equipment group,A-06,Ultrasound,Space Shuttle,Retired (inferred)
 A-07,LSLE Echocardiograph (Spacelab cardiac ultrasound),Equipment group,A-07,Ultrasound,Space Shuttle (Spacelab; flight inferred),Retired (inferred)
-A-08,"Vivid iq (ISS, replaces Ultrasound 2)",Equipment group,A-08,Ultrasound,ISS,In use on orbit (inferred)
+A-08,"Vivid iq (ISS, replaces Ultrasound 2)",Equipment group,A-08,Ultrasound,ISS,In use on orbit
 A-09,SonoScape X5 (Shenzhou-12/Tiangong),Equipment group,A-09,Ultrasound,Tiangong; Shenzhou (Shenzhou-12),Not found
-A-10,"CNES first space ultrasound (PVH mission, Salyut 7)",Equipment group,A-10,Ultrasound,Salyut 7; Space Shuttle,Retired
+A-10,"CNES first space ultrasound (PVH mission, Salyut 7)",Equipment group,A-10,Ultrasound,Salyut 7; Space Shuttle,Retired (inferred)
 A-11,As de Coeur (French ultrasound on Mir),Equipment group,A-11,Ultrasound,Mir,Retired
 B-01,Bio-Monitor (Canadian Space Agency smart garment system),Equipment group,B-01,Monitoring & wearables,ISS,Not found
 B-02,"Holter Monitor 2 (HM2, 24-hour ECG, ISS Human Research Facility)",Equipment group,B-02,Monitoring & wearables,ISS (STS-126),In use on orbit
 B-03,HRF Holter (first-generation Human Research Facility Holter),Equipment group,B-03,Monitoring & wearables,ISS,Retired (inferred)
 B-04,Actiwatch (Actiwatch-L and Spectrum wrist activity/sleep recorders),Equipment group,B-04,Monitoring & wearables,Space Shuttle; ISS,In use on orbit
 B-05,"Cardiolab (cardiovascular equipment, Columbus Physiology Module)",Equipment group,B-05,Monitoring & wearables,ISS,Retired
-B-06,Portapres (portable continuous finger blood pressure monitor),Equipment group,B-06,Monitoring & wearables,Not found,Not found
+B-06,Portapres (portable continuous finger blood pressure monitor),Equipment group,B-06,Monitoring & wearables,ISS,In use on orbit (inferred)
 B-07,"MagIC-Space (smart vest, ASI Wearable Monitoring experiment)",Equipment group,B-07,Monitoring & wearables,ISS (ASI Futura mission),One-time flight (inferred)
 B-08,Thermolab (double-sensor non-invasive core body temperature),Equipment group,B-08,Monitoring & wearables,ISS,Not found
-B-09,CorTemp 100 ingestible temperature capsule (STS-90/STS-95 sleep study),Equipment group,B-09,Monitoring & wearables,Space Shuttle (STS-90; STS-95),One-time flight
+B-09,CorTemp 100 ingestible temperature capsule (STS-90/STS-95 sleep study),Equipment group,B-09,Monitoring & wearables,Space Shuttle (STS-90; STS-95),One-time flight on each of two missions
 B-10,EveryWear (CNES tablet app with wireless wearable sensors),Equipment group,B-10,Software & remote care,ISS,In use on orbit
 B-11,Operational Bioinstrumentation System (OBS; incl. Apollo BIS),Equipment group,B-11,Monitoring & wearables,Apollo; Skylab; Space Shuttle; ISS,Not found
 B-12,BP/ECG (ISS blood pressure and ECG monitoring set),Equipment group,B-12,Monitoring & wearables,ISS,Not found
@@ -27,7 +27,7 @@ B-14,Basic vital-signs items in ISS medical kit,Mixed list,,Monitoring & wearabl
 B-15,BEAT / Wireless Compose-2 SmartTex ballistocardiography garment,Equipment group,B-15,Monitoring & wearables,ISS (SpX-24),One-time flight (inferred)
 B-16,"MetabolicSpace (portable metabolic, heart rate, core temperature)",Equipment group,B-16,Monitoring & wearables,ISS,One-time flight (inferred)
 B-17,PhysioTool (CNES waist-worn multi-parameter portable monitoring set),Equipment group,B-17,Monitoring & wearables,ISS (inferred),Not found
-C-01,Portable Clinical Blood Analyzer (PCBA; CARDIOLAB: PBAD),Equipment group,C-01,Lab tests & sample handling,Space Shuttle (STS-94; STS-107); ISS,Not found
+C-01,Portable Clinical Blood Analyzer (PCBA; CARDIOLAB: PBAD),Equipment group,C-01,Lab tests & sample handling,Space Shuttle (STS-94; STS-107); ISS,Retired (inferred; 2010 sources differ)
 C-02,Reflotron IV dry-chemistry analyzer (Mir),Equipment group,C-02,Lab tests & sample handling,Mir,Not found
 C-03,rHEALTH ONE (ISS flow cytometer technology demonstration),Equipment group,C-03,Lab tests & sample handling,ISS,One-time flight
 C-04,HemoCue WBC DIFF (ISS five-part WBC differential demonstration),Equipment group,C-04,Lab tests & sample handling,ISS,One-time flight
@@ -40,40 +40,40 @@ C-10,Saliva collection (Salivette frozen method and dry saliva book),Procedure o
 C-11,Inspiration4 dried blood spot and saliva collection (Inspiration4),Procedure or measurement,,Lab tests & sample handling,Crew Dragon (Inspiration4),One-time flight
 C-12,Chemstrip-type urine test strips (CHeCS medical equipment),Equipment group,C-12,Lab tests & sample handling,Space Shuttle or ISS (not specified),Not found
 D-01,IVGEN (Intravenous Fluid Generation demonstration),Equipment group,D-01,Fluids & delivery systems,ISS,One-time flight
-D-02,ISS Automated External Defibrillator (AED),Equipment group,D-02,Treatment & emergency care,ISS,Not found
-D-03,Respiratory Support Pack (RSP),Equipment group,D-03,Treatment & emergency care,ISS,Not found
-D-04,Crew Medical Restraint System (CMRS),Equipment group,D-04,Treatment & emergency care,Space Shuttle (STS-81); ISS,Not found
-D-05,Shuttle Orbiter Medical System (SOMS) IV administration set,Equipment group,D-05,Fluids & delivery systems,Space Shuttle (STS-29; STS-32),Retired
+D-02,ISS Automated External Defibrillator (AED),Equipment group,D-02,Treatment & emergency care,ISS,In use on orbit (as of 2011)
+D-03,Respiratory Support Pack (RSP),Equipment group,D-03,Treatment & emergency care,ISS,In use on orbit (as of 2011)
+D-04,Crew Medical Restraint System (CMRS),Equipment group,D-04,Treatment & emergency care,Space Shuttle (STS-81); ISS,In use on orbit (as of 2011)
+D-05,Shuttle Orbiter Medical System (SOMS) IV administration set,Equipment group,D-05,Fluids & delivery systems,Space Shuttle (STS-29; STS-32),Retired (inferred)
 D-06,Fluid Therapy System (FTS; includes SWIS and FTS pump),Equipment group,D-06,Fluids & delivery systems,"Space Shuttle (SLS-1, pump only; STS-47, Spacelab-J)",One-time flight
-D-07,Advanced Life Support Pack (ALSP),Equipment group,D-07,Treatment & emergency care,ISS,Not found
-D-08,Intubation Kit/Airway (IKA; intubating laryngeal mask airway),Equipment group,D-08,Treatment & emergency care,ISS,Not found
+D-07,Advanced Life Support Pack (ALSP),Equipment group,D-07,Treatment & emergency care,ISS,In use on orbit (as of 2011)
+D-08,Intubation Kit/Airway (IKA; intubating laryngeal mask airway),Equipment group,D-08,Treatment & emergency care,ISS,In use on orbit (as of 2011)
 D-09,spaceMIRA (space version of MIRA miniature surgical robot),Equipment group,D-09,Treatment & emergency care,ISS,One-time flight
 D-10,Bioprint FirstAid (handheld bioprinter),Equipment group,D-10,Treatment & emergency care,ISS (Cosmic Kiss),One-time flight
 D-11,Spaceflight medication packaging and storage,Procedure or measurement,,Treatment & emergency care,Space Shuttle; ISS; Crew Dragon (Polaris Dawn),In use on orbit
 D-12,IVGen Mini (miniaturized in-orbit IV fluid generation module),Equipment group,D-12,Fluids & delivery systems,"ISS (CRS-24, Cygnus XL)",One-time flight
-D-13,CCPK Eyewash (Crew Contamination Protection Kit),Equipment group,D-13,Fluids & delivery systems,ISS,Not found
+D-13,CCPK Eyewash (Crew Contamination Protection Kit),Equipment group,D-13,Fluids & delivery systems,ISS,In use on orbit (as of 2011)
 E-01,T2 treadmill (COLBERT),Equipment group,E-01,Crew equipment & human factors,ISS,In use on orbit
-E-02,CEVIS cycle ergometer,Equipment group,E-02,Crew equipment & human factors,ISS,Not found
-E-03,Portable Pulmonary Function System (PPFS),Equipment group,E-03,Monitoring & wearables,ISS,Not found
-E-04,"Airway Monitoring exhaled NO analyzer (NIOX MINO, space version)",Equipment group,E-04,Monitoring & wearables,ISS,Completed (inferred)
+E-02,CEVIS cycle ergometer,Equipment group,E-02,Crew equipment & human factors,ISS,In use on orbit (as of 2017)
+E-03,Portable Pulmonary Function System (PPFS),Equipment group,E-03,Monitoring & wearables,ISS,In use on orbit (as of 2017)
+E-04,"Airway Monitoring exhaled NO analyzer (NIOX MINO, space version)",Equipment group,E-04,Monitoring & wearables,ISS,Completed
 E-05,Myotones: MyotonPRO handheld muscle tone meter (space version),Equipment group,E-05,Monitoring & wearables,ISS,Not found
-E-06,MetabolicSpace wearable cardiopulmonary metabolic measurement system,Cross-listing,B-16,Monitoring & wearables,ISS,Not found
+E-06,MetabolicSpace wearable cardiopulmonary metabolic measurement system,Cross-listing,B-16,Monitoring & wearables,ISS,One-time flight (inferred)
 E-07,ESA Flywheel Exercise Device (FWED),Equipment group,E-07,Crew equipment & human factors,ISS,Not found
 E-08,EasyMotionSkin whole-body electrical stimulation suit (EasyMotion-2),Equipment group,E-08,Crew equipment & human factors,ISS (Cosmic Kiss; Epsilon),In use on orbit
 F-01,"OCT1 optical coherence tomography (Heidelberg Spectralis, gen 1)",Equipment group,F-01,Other imaging,ISS,Retired
 F-02,OCT2 optical coherence tomography (Heidelberg Spectralis OCT2),Equipment group,F-02,Other imaging,ISS,In use on orbit
-F-03,Fundus camera (OIS Merge EyeScan),Equipment group,F-03,Other imaging,ISS,Retired
+F-03,Fundus camera (OIS Merge EyeScan),Equipment group,F-03,Other imaging,ISS,Retired (inferred)
 F-04,"Ophthalmoscope with camera (Welch Allyn PanOptic, ProVizion)",Equipment group,F-04,Other imaging,ISS,Retired (inferred)
-F-05,"Handheld fundus camera (modified Kowa RC-2, Shuttle DSO 474)",Equipment group,F-05,Other imaging,Space Shuttle (STS-34; STS-50),One-time flight
+F-05,"Handheld fundus camera (modified Kowa RC-2, Shuttle DSO 474)",Equipment group,F-05,Other imaging,Space Shuttle (STS-34; STS-50),One-time flight on each of two missions
 F-06,Tono-Pen tonometer (Reichert Avia Tono-Pen),Equipment group,F-06,Monitoring & wearables,ISS,Not found
-F-07,"Self-tonometer (Draeger, later Ocuton S)",Equipment group,F-07,Monitoring & wearables,Mir; Space Shuttle (Spacelab D2),One-time flight
-F-08,On-orbit hearing assessment: KUDUwave Pro-TMP (gen 2),Equipment group,F-08,Crew equipment & human factors,ISS,In use on orbit
+F-07,"Self-tonometer (Draeger, later Ocuton S)",Equipment group,F-07,Monitoring & wearables,Mir; Space Shuttle (Spacelab D2),One-time flight on each of two missions
+F-08,On-orbit hearing assessment: KUDUwave Pro-TMP (gen 2),Equipment group,F-08,Crew equipment & human factors,ISS,In use on orbit (as of 2021)
 F-09,On-orbit hearing assessment: EarQ (gen 1),Equipment group,F-09,Crew equipment & human factors,ISS,Retired
 F-10,Brain and cochlear fluid pressure analyzer (Marchbanks MMS-11),Equipment group,F-10,Monitoring & wearables,ISS,One-time flight
 F-11,Otoacoustic emissions analyzer (Otodynamics Otoport Advance),Equipment group,F-11,Crew equipment & human factors,ISS,One-time flight
 F-12,Acoustic Diagnostics (Italian Space Agency payload),Equipment group,F-12,Crew equipment & human factors,ISS,One-time flight
 F-13,Multi-electrode EEG module MEEMM (ESA European Physiology Module),Equipment group,F-13,Monitoring & wearables,ISS,Not found
-F-14,"Portable sleep monitor (Temec Vitaport-2, Physiometrix net; Neurolab)",Equipment group,F-14,Monitoring & wearables,"Space Shuttle (STS-90, Neurolab; STS-95)",One-time flight
+F-14,"Portable sleep monitor (Temec Vitaport-2, Physiometrix net; Neurolab)",Equipment group,F-14,Monitoring & wearables,"Space Shuttle (STS-90, Neurolab; STS-95)",One-time flight on each of two missions
 F-15,Nightcap sleep monitoring headband (NASA-Mir program),Equipment group,F-15,Monitoring & wearables,Mir,One-time flight
 F-16,"Off-axis rotating chair with eye recording (ESA, Neurolab ATLAS)",Equipment group,F-16,Crew equipment & human factors,"Space Shuttle (STS-90, Neurolab)",One-time flight
 F-17,"Eye Tracking Device (ETD, DLR/ESA)",Equipment group,F-17,Monitoring & wearables,ISS,Not found
@@ -83,25 +83,25 @@ F-20,Skylab sleep monitoring system (experiment M133),Equipment group,F-20,Monit
 G-01,Braslet / Braslet-M thigh cuffs,Equipment group,G-01,Crew equipment & human factors,Mir; ISS Russian segment,Not found
 G-02,Chibis / Chibis-M lower body negative pressure suit,Equipment group,G-02,Crew equipment & human factors,ISS Russian segment; Mir; Salyut stations,In use on orbit
 G-03,Reflotron IV dry chemistry analyzer (Mir),Cross-listing,C-02,Lab tests & sample handling,Mir; ISS Russian segment,Not found
-G-04,Kentavr pressure suit (lower body and abdomen compression),Equipment group,G-04,Crew equipment & human factors,ISS Russian segment; Soyuz,In use on orbit (inferred)
+G-04,Kentavr pressure suit (lower body and abdomen compression),Equipment group,G-04,Crew equipment & human factors,ISS Russian segment; Soyuz,In use after Soyuz landings (as of 2016)
 G-05,Penguin (Pingvin / Penguin-3) axial load suit,Equipment group,G-05,Crew equipment & human factors,Salyut stations; Mir; ISS,Not found
 G-06,Traditional Chinese medicine four-diagnosis instrument (Tiangong),Equipment group,G-06,Other or not yet defined,Tiangong (Shenzhou-12),In use on orbit
 G-07,"Tiangong medical monitoring set (ECG, hemodynamics, sleep, biochem)",Equipment group,G-07,Monitoring & wearables,Tiangong; Shenzhou (Shenzhou-17),In use on orbit (inferred)
 G-08,In-orbit ultrasound and laser Doppler cardiovascular tests (SZ-12),Procedure or measurement,,Ultrasound,Tiangong (Shenzhou-12),Not found
 G-09,Urine metabolite Raman spectroscopy health monitoring system,Equipment group,G-09,Lab tests & sample handling,Shenzhou (Shenzhou-14),Not found
 G-10,Wearable acupoint stimulation suit / stimulator,Equipment group,G-10,Treatment & emergency care,Shenzhou (Shenzhou-14),Not found
-G-11,Bone loss countermeasure device (mechanical stimulation),Equipment group,G-11,Crew equipment & human factors,Tiangong,Not found
+G-11,Bone loss countermeasure device (mechanical stimulation),Equipment group,G-11,Crew equipment & human factors,Tiangong (inferred),Not found
 G-12,Optical noninvasive muscle measurement system,Equipment group,G-12,Monitoring & wearables,Shenzhou (Shenzhou-14),Not found
 G-13,Two-photon microscope skin imaging,Equipment group,G-13,Other imaging,Tiangong (Shenzhou-15),Not found
 G-14,Electroencephalography (EEG) recording (working memory task),Procedure or measurement,,Monitoring & wearables,Tiangong,Not found
-G-15,Noninvasive eye-cranial pressure gradient measurement,Procedure or measurement,,Monitoring & wearables,Not found,Not found
+G-15,Noninvasive eye-cranial pressure gradient measurement,Procedure or measurement,,Monitoring & wearables,Tiangong (inferred),Not found
 G-16,Muscle status monitoring wristband (future space hospital),Equipment group,G-16,Monitoring & wearables,Qingzhou cargo spacecraft (Baixiang),Planned or in progress
-G-17,Tonus-3 (electrical muscle stimulator),Equipment group,G-17,Treatment & emergency care,Not found,Not found
+G-17,Tonus-3 (electrical muscle stimulator),Equipment group,G-17,Treatment & emergency care,ISS (early missions),Not found
 G-18,Gamma-1M medical monitoring system (Russian segment service module),Equipment group,G-18,Monitoring & wearables,ISS Russian segment,Not found
 G-19,Urolux urine analyzer (ISS Russian segment),Equipment group,G-19,Lab tests & sample handling,ISS Russian segment,Not found
-G-20,Beta-08 (Orlan suit monitoring) and Alpha-11 (Soyuz TM monitoring),Mixed list,,Monitoring & wearables,Not found,Not found
+G-20,Beta-08 (Orlan suit monitoring) and Alpha-11 (Soyuz TM monitoring),Mixed list,,Monitoring & wearables,ISS Russian segment; Soyuz,In use on orbit (as of 2004)
 G-21,Sonocard contactless sleep ballistocardiography (Russian ISS study),Equipment group,G-21,Monitoring & wearables,ISS Russian segment,Not found
-G-22,24-hour Holter ECG and continuous blood pressure recording on Mir,Procedure or measurement,,Monitoring & wearables,Mir,Retired
+G-22,24-hour Holter ECG and continuous blood pressure recording on Mir,Procedure or measurement,,Monitoring & wearables,Mir,Retired (inferred)
 G-23,Fukuda Denshi FM-180 Holter ECG (JAXA Biological Rhythms 24/48 Hrs),Equipment group,G-23,Monitoring & wearables,ISS,Completed
 G-24,"Onboard Diagnostic Kit 2 (ODK2, JAXA)",Equipment group,G-24,Other or not yet defined,ISS (Kibo),Completed
 G-25,"Tianhe examination cabinet (ultrasound, CBC, fundus, bone density)",Equipment group,G-25,Other or not yet defined,Tiangong (Shenzhou-12),Not found
