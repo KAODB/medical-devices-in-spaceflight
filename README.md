@@ -1,6 +1,6 @@
 # SpaceMed database
 
-A free, searchable database of 136 records on medical devices and procedures in spaceflight. Each record states what the sources report, what they leave out and where to read them.
+A free, searchable database of 136 records on medical devices and procedures in spaceflight. Each record states what the sources report, what they leave out and where to read them. Data on medications, human studies and animal studies comes next.
 
 **[Search SpaceMed database](https://kaodb.github.io/medical-devices-in-spaceflight/#database)** · [Plan a review](https://kaodb.github.io/medical-devices-in-spaceflight/requirements/) · [Download the CSV](medical-devices-in-spaceflight-index-v0.1.csv) · [Read the report](medical-devices-in-spaceflight-report-v0.1.pdf)
 
