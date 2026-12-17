@@ -175,6 +175,10 @@ async function test(b){
   await open('#database');
   await l('#q').fill('wearable dialysis device');
   assert.equal(await l('#related-search a').count(),3);
+  assert.match(await l('#notify-link').getAttribute('href'),/entry\.115737555=wearable%20dialysis%20device$/);
+  await l('#q').fill('jo@example.org');
+  assert.match(await l('#notify-link').getAttribute('href'),/usp=pp_url$/);
+  await l('#q').fill('wearable dialysis device');
   await click('#unlisted');
   await l('#describe-dialog').waitFor();
   assert.equal(await l('#concept').inputValue(),'wearable dialysis device');
