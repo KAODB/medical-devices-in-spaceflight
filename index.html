@@ -196,7 +196,7 @@ Database <small>v0.1</small></a>
 <p>Of 390 claims with constraint codes, 146 involved operations and 72 involved data. Thermal conditions and radiation each appeared four times. These counts reflect published documentation and do not measure engineering difficulty.</p></details>
 </div></main>
 <footer hidden><div class="wrap">Compiled by <a href="https://kaodb.github.io/">Ivan Kao, MD</a> (Jui-Chang Kao), incoming emergency medicine resident in Kaohsiung, Taiwan.<br>
-Free to use with credit under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Version 0.1 · December 2026 · <a href="https://github.com/KAODB/medical-devices-in-spaceflight">GitHub</a> · <a href="https://github.com/KAODB/medical-devices-in-spaceflight/issues">Report a correction</a><br>
+Free to use with credit under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Version 0.1 · December 2026 · <a href="https://github.com/KAODB/medical-devices-in-spaceflight">GitHub</a> · <a href="https://github.com/KAODB/medical-devices-in-spaceflight/issues">Report a correction</a> · <a href="privacy.html">Privacy</a><br>
 Cite as: Kao, Jui-Chang (2026). Medical Devices in Spaceflight: database and report, version 0.1. <a href="https://kaodb.github.io/medical-devices-in-spaceflight/">https://kaodb.github.io/medical-devices-in-spaceflight/</a><br>ISS photograph by NASA · <a href="https://images.nasa.gov/details/s133e011159">STS-133, March 2011</a></div></footer>
 
 
@@ -229,6 +229,7 @@ fillBar($('rbar'), rparts); fillLegend($('rleg'), rparts);
 RC.forEach(([label]) => $('rel').add(new Option(label, label)));
 function cell(text, cls) { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; return td; }
 </script>
+<script src="visits.js"></script>
 <script src="choices.js"></script>
 <script src="contact.js"></script>
 <script src="records.js"></script>

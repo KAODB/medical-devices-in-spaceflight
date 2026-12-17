@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const vm = require('node:vm');
 const {execFileSync} = require('node:child_process');
 const dir = __dirname + '/../skills/space-medtech-review';
 const data = require(dir + '/references/guide.json');
@@ -231,4 +232,49 @@ test('Downloads name the author and license',()=>{
   assert.ok(rows.slice(1).every(row=>credit.test(row)));
   assert.match(read('LICENSE'),/^Attribution 4\.0 International/);
   assert.match(read('README.md'),credit);
+});
+
+test('Visit counts need an ID, the public site and consent in Europe',()=>{
+  const code=fs.readFileSync(__dirname+'/../visits.js','utf8').replace(/const ID='[^']*'/,"const ID='G-TEST123'");
+  const load=({zone='Asia/Taipei',host='kaodb.github.io',saved=null,gpc=false,source=code,search=''}={})=>{
+    const scripts=[],bars=[];
+    const button=()=>({});
+    const window={};
+    const context=vm.createContext({
+      window,URLSearchParams,Date,Set,setTimeout:fn=>fn(),clearTimeout(){},
+      Intl:{DateTimeFormat:()=>({resolvedOptions:()=>({timeZone:zone})})},
+      navigator:{globalPrivacyControl:gpc},
+      location:{hostname:host,origin:'https://'+host,pathname:'/medical-devices-in-spaceflight/',search},
+      localStorage:{getItem:()=>saved,setItem:(k,v)=>{saved=v}},
+      document:{getElementById:()=>null,referrer:'https://example.org/a?name=x#y',cookie:'',head:{append:s=>scripts.push(s.src)},body:{append:b=>bars.push(b)},
+        createElement:()=>({setAttribute(){},remove(){},buttons:[button(),button()],querySelectorAll(){return this.buttons}})}
+    });
+    Object.defineProperty(context,'dataLayer',{get:()=>window.dataLayer});
+    vm.runInContext(source,context);
+    const events=()=>Array.from(window.dataLayer||[],a=>a[0]==='event'&&a[2].search_term).filter(Boolean);
+    return {window,scripts,bars,events};
+  };
+  const live=fs.readFileSync(__dirname+'/../visits.js','utf8');
+  assert.match(live,/const ID='(G-[A-Z0-9]+)?';/);
+  assert.equal(load({source:live.replace(/const ID='[^']*'/,"const ID=''")}).scripts.length,0);
+  assert.equal(load({host:'127.0.0.1'}).scripts.length,0);
+  assert.equal(load({gpc:true}).scripts.length,0);
+  assert.equal(load({saved:'off'}).scripts.length,0);
+
+  const taipei=load({search:'?device=ultrasound&market=us&utm_source=linkedin'});
+  assert.equal(taipei.scripts.length,1);
+  assert.equal(taipei.bars.length,0);
+  assert.equal(Array.from(taipei.window.dataLayer.find(a=>a[0]==='consent'))[2].ad_storage,'denied');
+  for(const text of ['Insulin  Pump','insulin pump','ab','jo@example.org','0912-345-678','https://x.org/a','LIFEPAK 2000','']) taipei.window.visits.missed(text);
+  assert.deepEqual(taipei.events(),['insulin pump','lifepak 2000']);
+
+  const berlin=load({zone:'Europe/Berlin'});
+  assert.equal(berlin.scripts.length,0);
+  assert.equal(berlin.bars.length,1);
+  berlin.window.visits.missed('insulin pump');
+  assert.deepEqual(berlin.events(),[]);
+  berlin.bars[0].buttons[1].onclick();
+  assert.equal(berlin.scripts.length,1);
+  berlin.window.visits.choose(false);
+  assert.equal(berlin.window['ga-disable-G-TEST123'],true);
 });

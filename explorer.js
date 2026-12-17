@@ -439,6 +439,7 @@ function render(){
   $('more').hidden=end>=total;
   $('more').textContent='Show '+Math.min(20,total-end)+' more ↓';
   $('empty').hidden=!!total;
+  window.visits?.missed(total||active?'':$('q').value);
   const related=$('related-search');
   related.replaceChildren();
   if(!total&&query){
