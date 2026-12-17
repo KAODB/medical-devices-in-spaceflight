@@ -1,8 +1,8 @@
-# Medical Devices in Spaceflight
+# SpaceMed database
 
 A free, searchable database of 136 records on medical devices and procedures in spaceflight. Each record states what the sources report, what they leave out and where to read them.
 
-**[Search the database](https://kaodb.github.io/medical-devices-in-spaceflight/#database)** · [Plan a review](https://kaodb.github.io/medical-devices-in-spaceflight/requirements/) · [Download the CSV](medical-devices-in-spaceflight-index-v0.1.csv) · [Read the report](medical-devices-in-spaceflight-report-v0.1.pdf)
+**[Search SpaceMed database](https://kaodb.github.io/medical-devices-in-spaceflight/#database)** · [Plan a review](https://kaodb.github.io/medical-devices-in-spaceflight/requirements/) · [Download the CSV](medical-devices-in-spaceflight-index-v0.1.csv) · [Read the report](medical-devices-in-spaceflight-report-v0.1.pdf)
 
 [![Record A-03, the Butterfly iQ ultrasound on the International Space Station, with findings and numbered source links](assets/readme-record.webp)](https://kaodb.github.io/medical-devices-in-spaceflight/#record-A-03)
 
@@ -10,7 +10,7 @@ A free, searchable database of 136 records on medical devices and procedures in 
 
 | You want to | Go to |
 | --- | --- |
-| Look up a device or a task | [Database](https://kaodb.github.io/medical-devices-in-spaceflight/#database). Everyday words work, such as "eye scan" or "blood test". |
+| Look up a device or a task | [SpaceMed database](https://kaodb.github.io/medical-devices-in-spaceflight/#database). Everyday words work, such as "eye scan" or "blood test". |
 | Learn from earlier flights | [18 case notes](https://kaodb.github.io/medical-devices-in-spaceflight/#cases), including ground and design work |
 | Prepare a device for a mission | [Planning tool](https://kaodb.github.io/medical-devices-in-spaceflight/requirements/). Choose a task, a flight and the countries involved to get review questions and official sources. |
 | Run a planning session | [Nine worksheets (ZIP)](worksheets/Spaceflight-preparation-kit.zip) |
