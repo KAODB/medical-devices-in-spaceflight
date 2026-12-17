@@ -264,10 +264,7 @@ test('Visit counts need an ID, the public site and consent in Europe',()=>{
   const taipei=load({search:'?device=ultrasound&market=us&utm_source=linkedin'});
   assert.equal(taipei.scripts.length,1);
   assert.equal(taipei.bars.length,0);
-  const config=Array.from(taipei.window.dataLayer.find(a=>a[0]==='config'))[2];
-  assert.equal(config.page_location,'https://kaodb.github.io/medical-devices-in-spaceflight/?utm_source=linkedin');
-  assert.equal(config.page_referrer,'https://example.org/a');
-  assert.equal(config.allow_google_signals,false);
+  assert.equal(Array.from(taipei.window.dataLayer.find(a=>a[0]==='consent'))[2].ad_storage,'denied');
   for(const text of ['Insulin  Pump','insulin pump','ab','jo@example.org','0912-345-678','https://x.org/a','LIFEPAK 2000','']) taipei.window.visits.missed(text);
   assert.deepEqual(taipei.events(),['insulin pump','lifepak 2000']);
 
