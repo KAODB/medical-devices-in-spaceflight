@@ -1,4 +1,5 @@
 'use strict';
+const NOTIFY=document.getElementById('notify-link').href;
 
 // A comparison can draw on a separate publication without changing a v0.1 verdict.
 const updates = {
@@ -440,6 +441,9 @@ function render(){
   $('more').textContent='Show '+Math.min(20,total-end)+' more ↓';
   $('empty').hidden=!!total;
   window.visits?.missed(total||active?'':$('q').value);
+  // Prefill the form's device field with the search, unless it looks like an email, link or phone number (same rule as visits.js).
+  const term=$('q').value.trim().slice(0,60);
+  $('notify-link').href=NOTIFY+(term&&!/@|:\/\/|www\.|\d(?:[\s().-]*\d){6}/.test(term)?'&entry.115737555='+encodeURIComponent(term):'');
   const related=$('related-search');
   related.replaceChildren();
   if(!total&&query){
