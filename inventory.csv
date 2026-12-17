@@ -24,7 +24,7 @@ B-11,Operational Bioinstrumentation System (OBS; incl. Apollo BIS),Equipment gro
 B-12,BP/ECG (ISS blood pressure and ECG monitoring set),Equipment group,B-12,Monitoring & wearables,ISS,Not found
 B-13,"HRM2 (second-generation heart rate monitor, Polar)",Equipment group,B-13,Monitoring & wearables,ISS,Not found
 B-14,Basic vital-signs items in ISS medical kit,Mixed list,,Monitoring & wearables,ISS,Not found
-B-15,BEAT / Wireless Compose-2 SmartTex ballistocardiography garment,Equipment group,B-15,Monitoring & wearables,ISS (SpX-24),One-time flight
+B-15,BEAT / Wireless Compose-2 SmartTex ballistocardiography garment,Equipment group,B-15,Monitoring & wearables,ISS (SpX-24),One-time flight (inferred)
 B-16,"MetabolicSpace (portable metabolic, heart rate, core temperature)",Equipment group,B-16,Monitoring & wearables,ISS,One-time flight (inferred)
 B-17,PhysioTool (CNES waist-worn multi-parameter portable monitoring set),Equipment group,B-17,Monitoring & wearables,ISS (inferred),Not found
 C-01,Portable Clinical Blood Analyzer (PCBA; CARDIOLAB: PBAD),Equipment group,C-01,Lab tests & sample handling,Space Shuttle (STS-94; STS-107); ISS,Not found
@@ -118,20 +118,20 @@ H-08,SENSIMED Triggerfish smart contact lens (Polaris Dawn),Equipment group,H-08
 H-09,QuickSee handheld wavefront autorefractor (Polaris Dawn),Equipment group,H-09,Crew equipment & human factors,Crew Dragon (Polaris Dawn),One-time flight
 H-10,"Tempus Pro monitor, ultrasound and telemedicine (Polaris Dawn)",Equipment group,H-10,Software & remote care,Crew Dragon (Polaris Dawn),One-time flight
 H-11,Hytro wearable blood flow restriction (BFR) shorts/cuffs,Equipment group,H-11,Crew equipment & human factors,Crew Dragon (Polaris Dawn); Crew Dragon (Fram2),One-time flight on each of two missions
-H-12,Delfi active blood flow restriction system (model to be verified),Equipment group,H-12,Crew equipment & human factors,Crew Dragon (Fram2),One-time flight
+H-12,Delfi active blood flow restriction system (model to be verified),Equipment group,H-12,Crew equipment & human factors,Crew Dragon (Fram2),Planned (in-flight use not confirmed)
 H-13,Suite Ride: insulin pens and continuous glucose monitoring (Ax-4),Mixed list,,Monitoring & wearables,ISS (Axiom Mission 4),One-time flight
 H-14,brain.space Sensei dry-electrode EEG headset (Ax-1 Neurowellness),Equipment group,H-14,Monitoring & wearables,ISS (Axiom Mission 1),One-time flight
 H-15,Healthy.io phone/tablet urinalysis kit (Ax-1 Urinalysis in Space),Equipment group,H-15,Lab tests & sample handling,ISS (Axiom Mission 1),One-time flight
 H-16,SlitTrek head-mounted eye imaging platform (Ax-1 Ocular Imaging),Equipment group,H-16,Other imaging,ISS (Axiom Mission 1),One-time flight
 H-17,AstroRad personal radiation shielding vest,Equipment group,H-17,Crew equipment & human factors,"ISS (CHARGE human factors evaluation); ISS (Axiom Mission 1); Orion (Artemis I, uncrewed)",Not found
-H-18,"EMSi EMG-monitoring compression garment (Ax-3, Italy REA)",Equipment group,H-18,Crew equipment & human factors,ISS (Axiom Mission 3),One-time flight
-H-19,"END-SANS nanofiber ocular insert (Ax-4, Hungary HUNOR)",Equipment group,H-19,Crew equipment & human factors,ISS (Axiom Mission 4),One-time flight
+H-18,"EMSi EMG-monitoring compression garment (Ax-3, Italy REA)",Equipment group,H-18,Crew equipment & human factors,ISS (Axiom Mission 3),Planned (in-flight use not confirmed)
+H-19,"END-SANS nanofiber ocular insert (Ax-4, Hungary HUNOR)",Equipment group,H-19,Crew equipment & human factors,ISS (Axiom Mission 4),Planned (in-flight use not confirmed)
 H-20,"Garmin smartwatches (TRISH EXPAND, multiple missions)",Equipment group,H-20,Monitoring & wearables,Crew Dragon (Polaris Dawn); Crew Dragon (Fram2),Reused across missions
 H-21,BioIntelliSense BioButton multiparameter patch (TRISH EXPAND; Fram2),Equipment group,H-21,Monitoring & wearables,Crew Dragon (Fram2),Reused across missions (inferred)
 H-22,Polaris Dawn handheld ultrasound and Dexcom G6 (mission level only),Mixed list,,Other or not yet defined,Crew Dragon (Polaris Dawn),Not found
 H-23,"Oura Ring with onboard edge computing (Ax-4, Booz Allen demo)",Equipment group,H-23,Monitoring & wearables,ISS (Axiom Mission 4),One-time flight
-H-24,Hormona test and app (Fram2; specimen and metrics to be verified),Equipment group,H-24,Lab tests & sample handling,Crew Dragon (Fram2),One-time flight
+H-24,Hormona test and app (Fram2; specimen and metrics to be verified),Equipment group,H-24,Lab tests & sample handling,Crew Dragon (Fram2),Planned (in-flight use not confirmed)
 H-25,Other Ax-4 studies with human measurement devices (brief notes),Mixed list,,Other or not yet defined,ISS (Axiom Mission 4),Not found
 H-26,Reflective Eye Test tablet visual function test (Ax-1),Equipment group,H-26,Software & remote care,ISS (Axiom Mission 1),One-time flight
-H-27,MIT gravity loading countermeasure Skinsuit (Ax-2),Equipment group,H-27,Crew equipment & human factors,ISS (Axiom Mission 2),One-time flight
+H-27,MIT gravity loading countermeasure Skinsuit (Ax-2),Equipment group,H-27,Crew equipment & human factors,ISS (Axiom Mission 2),One-time flight (inferred)
 H-28,Other Fram2 equipment (mission level only),Mixed list,,Other or not yet defined,Crew Dragon (Fram2),Not found

@@ -5905,7 +5905,7 @@
     ],
     "B-15": [
       "ISS (SpX-24)",
-      "One-time flight",
+      "One-time flight (inferred)",
       "Equipment group",
       "B-15"
     ],
@@ -6469,7 +6469,7 @@
     ],
     "H-12": [
       "Crew Dragon (Fram2)",
-      "One-time flight",
+      "Planned (in-flight use not confirmed)",
       "Equipment group",
       "H-12"
     ],
@@ -6505,13 +6505,13 @@
     ],
     "H-18": [
       "ISS (Axiom Mission 3)",
-      "One-time flight",
+      "Planned (in-flight use not confirmed)",
       "Equipment group",
       "H-18"
     ],
     "H-19": [
       "ISS (Axiom Mission 4)",
-      "One-time flight",
+      "Planned (in-flight use not confirmed)",
       "Equipment group",
       "H-19"
     ],
@@ -6541,7 +6541,7 @@
     ],
     "H-24": [
       "Crew Dragon (Fram2)",
-      "One-time flight",
+      "Planned (in-flight use not confirmed)",
       "Equipment group",
       "H-24"
     ],
@@ -6559,7 +6559,7 @@
     ],
     "H-27": [
       "ISS (Axiom Mission 2)",
-      "One-time flight",
+      "One-time flight (inferred)",
       "Equipment group",
       "H-27"
     ],
